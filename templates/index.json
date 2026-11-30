@@ -247,7 +247,8 @@
       "type": "isoa-banner",
       "custom_css": [],
       "settings": {
-        "image_desktop": "shopify://shop_images/WhatsApp_Image_2026-12-01_at_1.55.39_AM.jpg",
+        "image_desktop": "shopify://shop_images/46b58a71-51fe-4ff4-9eb5-aed23641117c.png",
+        "image_mobile": "shopify://shop_images/2fe93088-ff30-48bb-88d5-931bbe5328a6.png",
         "bundled": "bubbles",
         "image_alt": "Drops of serum beside an open bottle",
         "heading": "one of everything really good",
