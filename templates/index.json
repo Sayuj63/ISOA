@@ -62,6 +62,7 @@
       "name": "t:names.hero",
       "settings": {
         "media_type_1": "image",
+        "image_1": "shopify://shop_images/04c567d2-f370-4496-b761-4029f3c79246.jpg",
         "media_type_2": "image",
         "stack_media_on_mobile": false,
         "custom_mobile_media": true,
@@ -1058,6 +1059,7 @@
         "navigation_pt": 20,
         "navigation_pt_mobile": 12,
         "navigation_border_thickness": 1,
+        "swipe_cursor": false,
         "arrow_size": 24,
         "arrow_size_mobile": 24,
         "button_color": "#000000",
