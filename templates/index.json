@@ -1140,7 +1140,7 @@
         "body_gap_mobile": 12,
         "image": "shopify://shop_images/hp-spotwear-footer_2480x_5a4e6c5e-67a4-4400-9bea-3739962f4d15.webp",
         "image_url": "",
-        "image_position": "right",
+        "image_position": "left",
         "image_position_mobile": "top",
         "image_radius": 24,
         "image_border_thickness": 0,
