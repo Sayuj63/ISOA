@@ -448,7 +448,7 @@
           "static": true,
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/hp-spotwear-tertiary-1_2480x_5d7e866c-ba83-44ba-8d8b-b0f19032a6fa.webp",
+            "image": "shopify://shop_images/83f8f2cd-772e-464e-9fca-f8f86fa58c66.png",
             "link": "",
             "video_loop": true,
             "video_autoplay": false,
@@ -473,7 +473,7 @@
                 "image": "shopify://shop_images/Breaking_Out_Free_Tag_line.png",
                 "link": "",
                 "image_ratio": "adapt",
-                "width": "fill",
+                "width": "fit-content",
                 "custom_width": 100,
                 "width_mobile": "fill",
                 "custom_width_mobile": 100,
@@ -640,7 +640,7 @@
       ],
       "name": "t:names.editorial",
       "settings": {
-        "media_position": "left",
+        "media_position": "right",
         "media_width": "medium",
         "media_height": "auto",
         "section_width": "page-width",
@@ -797,7 +797,7 @@
       ],
       "name": "SS - Image with text #1",
       "settings": {
-        "layout": "content_image",
+        "layout": "image_content",
         "layout_mobile": "image_content",
         "layout_advanced": true,
         "layout_gap": 24,
@@ -808,7 +808,7 @@
         "content_align": "left",
         "content_align_mobile": "left",
         "content_vertical_align": "center",
-        "image": "shopify://shop_images/hp-spotwear-secondary_2480x_cd704dbe-6009-4400-b708-eb400752b901.webp",
+        "image": "shopify://shop_images/33a3b7d0-abab-4bd3-a4ee-937da0e61e39.png",
         "image_url": "",
         "image_radius": 10,
         "image_border_thickness": 0,
@@ -1138,7 +1138,7 @@
       "settings": {
         "body_gap": 24,
         "body_gap_mobile": 12,
-        "image": "shopify://shop_images/hp-spotwear-footer_2480x_5a4e6c5e-67a4-4400-9bea-3739962f4d15.webp",
+        "image": "shopify://shop_images/Gemini_Generated_Image_5k60c5k60c5k60c5-Photoroom.png",
         "image_url": "",
         "image_position": "left",
         "image_position_mobile": "top",
