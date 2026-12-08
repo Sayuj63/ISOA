@@ -743,7 +743,7 @@
         "inside_box_padding": 0,
         "inside_box_padding_mobile": 0,
         "content_radius": 10,
-        "image": "shopify://shop_images/3d91a6f1-f297-4366-8f9c-ef672ed58b02.jpg",
+        "image": "shopify://shop_images/IMG_9775.png",
         "image_radius": 10,
         "image_ratio": "landscape",
         "image_size": "fill",
@@ -1217,7 +1217,7 @@
       "type": "ss-packaging",
       "name": "Packaging",
       "settings": {
-        "image": "shopify://shop_images/spotwear-recycling-desktop_2000x_ac757d77-e957-45e7-aeaa-23904a779c25.png",
+        "image": "shopify://shop_images/11ec967b-11fb-4ab6-b2a5-0fe9f3dbd650.jpg",
         "section_width": 120,
         "section_radius": 10,
         "section_border": 0,
