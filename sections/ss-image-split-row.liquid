@@ -1,8 +1,8 @@
 {%- assign image_size_desktop = '' -%}
 {%- if section.settings.image_size != blank and section.settings.image_size != 'fill' -%}
-  {%- capture image_size_desktop -%}{%- render 'isoa-image-ratio', ratio: section.settings.image_size, image: section.settings.image, custom_width: section.settings.image_size_w, custom_height: section.settings.image_size_h, fallback: '4 / 5' -%}{%- endcapture -%}
+  {%- capture image_size_desktop -%}{%- render 'isoa-image-ratio', ratio: section.settings.image_size, video: section.settings.video, image: section.settings.image, custom_width: section.settings.image_size_w, custom_height: section.settings.image_size_h, fallback: '4 / 5' -%}{%- endcapture -%}
 {%- endif -%}
-{%- capture image_size_mobile -%}{%- render 'isoa-image-ratio', ratio: section.settings.image_size_mobile, image: section.settings.image, custom_width: section.settings.image_size_mobile_w, custom_height: section.settings.image_size_mobile_h, fallback: '1 / 1' -%}{%- endcapture -%}
+{%- capture image_size_mobile -%}{%- render 'isoa-image-ratio', ratio: section.settings.image_size_mobile, video: section.settings.video, image: section.settings.image, custom_width: section.settings.image_size_mobile_w, custom_height: section.settings.image_size_mobile_h, fallback: '1 / 1' -%}{%- endcapture -%}
 
 {% comment %}
 =========================================================
@@ -159,6 +159,7 @@ assign inside_box_padding_mobile = section.settings.inside_box_padding_mobile
 }
 
 .feature-image-{{ section.id }} img,
+.feature-image-{{ section.id }} video,
 .feature-image-{{ section.id }} svg {
   width: 100%;
   height: 100%;
@@ -304,6 +305,7 @@ assign inside_box_padding_mobile = section.settings.inside_box_padding_mobile
      desktop row to ~840px, past the hero height it should match. Cover, so
      every Image size choice is filled edge to edge instead of letterboxed. */
   .feature-image-{{ section.id }} img,
+  .feature-image-{{ section.id }} video,
   .feature-image-{{ section.id }} svg {
     position: absolute;
     inset: 0;
@@ -408,7 +410,11 @@ assign inside_box_padding_mobile = section.settings.inside_box_padding_mobile
 
       <div class="feature-image-{{ section.id }}">
 
-        {% if image != blank %}
+        {% if section.settings.video != blank %}
+
+          {% render 'isoa-video', video: section.settings.video, alt: section.settings.heading %}
+
+        {% elsif image != blank %}
 
           {{
             image
@@ -639,6 +645,7 @@ assign inside_box_padding_mobile = section.settings.inside_box_padding_mobile
       "id": "image",
       "label": "Image"
     },
+    { "type": "video", "id": "video", "label": "Video", "info": "Plays muted on loop in place of the image." },
     {
       "type": "range",
       "id": "image_radius",

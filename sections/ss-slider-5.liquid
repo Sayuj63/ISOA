@@ -202,6 +202,7 @@ For inquiries or permissions, contact daniel@section.store
     }
 
     .slider-image-{{ section.id }} img,
+    .slider-image-{{ section.id }} video,
     .slider-image-{{ section.id }} svg {
         display: block;
         width: 100%;
@@ -834,16 +835,31 @@ For inquiries or permissions, contact daniel@section.store
             <div class="swiper-wrapper">
                 {% for block in section.blocks %}
                     <{% if block.settings.url != blank %}a href="{{ block.settings.url }}"{% else %}div{% endif %} class="slider-slide-{{ section.id }} swiper-slide">
+                        {%- liquid
+                            assign has_second = false
+                            if block.settings.second_image != blank or block.settings.second_video != blank
+                                assign has_second = true
+                            endif
+                            assign first_class = ''
+                            assign second_class = 'slider-second-image-' | append: section.id
+                            if has_second
+                                assign first_class = 'slider-first-image-' | append: section.id
+                            endif
+                        -%}
                         <div class="slider-image-{{ section.id }}">
-                            {% if block.settings.image != blank %}
-                                <img src="{{ block.settings.image | image_url }}" alt="{{ block.settings.image.alt }}" {% if lazy %}loading="lazy"{% endif %} {% if block.settings.second_image != blank %}class="slider-first-image-{{ section.id }}"{% endif %}>
+                            {% if block.settings.video != blank %}
+                                {% render 'isoa-video', video: block.settings.video, class: first_class %}
+                            {% elsif block.settings.image != blank %}
+                                <img src="{{ block.settings.image | image_url }}" alt="{{ block.settings.image.alt }}" {% if lazy %}loading="lazy"{% endif %} {% if has_second %}class="{{ first_class }}"{% endif %}>
                             {% elsif block.settings.image_url != blank %}
                                 <img src="{{ block.settings.image_url }}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
                             {% else %}
                                 {{ 'image' | placeholder_svg_tag }}
                             {% endif %}
 
-                            {% if block.settings.second_image != blank %}
+                            {% if block.settings.second_video != blank %}
+                                {% render 'isoa-video', video: block.settings.second_video, class: second_class %}
+                            {% elsif block.settings.second_image != blank %}
                                 <img src="{{ block.settings.second_image | image_url }}" alt="{{ block.settings.second_image.alt }}" {% if lazy %}loading="lazy"{% endif %} class="slider-second-image-{{ section.id }}">
                             {% endif %}
                         </div>
@@ -1722,11 +1738,13 @@ For inquiries or permissions, contact daniel@section.store
                     "id": "image",
                     "label": "Image"
                 },
+                { "type": "video", "id": "video", "label": "Video", "info": "Plays muted on loop in place of the image." },
                 {
                     "type": "image_picker",
                     "id": "second_image",
                     "label": "Second Image"
                 },
+                { "type": "video", "id": "second_video", "label": "Second video", "info": "Shows on hover in place of the second image." },
                 {
                     "type": "text",
                     "id": "image_url",

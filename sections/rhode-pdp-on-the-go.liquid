@@ -25,20 +25,23 @@
   assign image_bg = section.settings.image_bg_color | default: '#e5e3df'
   assign active_color = section.settings.active_circle_color | default: '#e29fc8'
   assign first_image = section.blocks.first.settings.image
+  assign first_video = section.blocks.first.settings.video
 -%}
 {%- comment -%} Without block images the built-in 1320×1440 photos show, so "Original" uses their proportions. {%- endcomment -%}
 {%- assign image_size_desktop = '' -%}
 {%- if section.settings.image_size != blank and section.settings.image_size != 'fill' -%}
-  {%- capture image_size_desktop -%}{%- render 'isoa-image-ratio', ratio: section.settings.image_size, image: first_image, custom_width: section.settings.image_size_w, custom_height: section.settings.image_size_h, fallback: '1320 / 1440' -%}{%- endcapture -%}
+  {%- capture image_size_desktop -%}{%- render 'isoa-image-ratio', ratio: section.settings.image_size, video: first_video, image: first_image, custom_width: section.settings.image_size_w, custom_height: section.settings.image_size_h, fallback: '1320 / 1440' -%}{%- endcapture -%}
 {%- endif -%}
-{%- capture image_size_mobile -%}{%- render 'isoa-image-ratio', ratio: section.settings.image_size_mobile, image: first_image, custom_width: section.settings.image_size_mobile_w, custom_height: section.settings.image_size_mobile_h, fallback: '1320 / 1440' -%}{%- endcapture -%}
+{%- capture image_size_mobile -%}{%- render 'isoa-image-ratio', ratio: section.settings.image_size_mobile, video: first_video, image: first_image, custom_width: section.settings.image_size_mobile_w, custom_height: section.settings.image_size_mobile_h, fallback: '1320 / 1440' -%}{%- endcapture -%}
 
 <section class="rh-otg" id="rh-otg-{{ sid }}" data-rh-otg style="--rh-otg-active: 0;">
   <div class="rh-otg__grid">
     <div class="rh-otg__media">
       {%- for block in section.blocks -%}
         <div class="rh-otg__slide" style="--i: {{ forloop.index0 }};" {{ block.shopify_attributes }}>
-          {%- if block.settings.image != blank -%}
+          {%- if block.settings.video != blank -%}
+            {%- render 'isoa-video', video: block.settings.video, alt: block.settings.product_name -%}
+          {%- elsif block.settings.image != blank -%}
             {{
               block.settings.image
               | image_url: width: 1600
@@ -73,7 +76,9 @@
       <div class="rh-otg__stage">
         {%- for block in section.blocks -%}
           <div class="rh-otg__item{% if forloop.first %} is-active{% endif %}" style="--i: {{ forloop.index0 }};">
-            {%- if block.settings.graphic != blank -%}
+            {%- if block.settings.graphic_video != blank -%}
+              {%- render 'isoa-video', video: block.settings.graphic_video, class: 'rh-otg__swatch' -%}
+            {%- elsif block.settings.graphic != blank -%}
               {{
                 block.settings.graphic
                 | image_url: width: 1200
@@ -157,7 +162,8 @@
     transform: translateY(calc((var(--i) - var(--rh-otg-active)) * 100%));
     transition: transform var(--rh-otg-dur) var(--rh-otg-ease);
   }
-  #rh-otg-{{ sid }} .rh-otg__slide img {
+  #rh-otg-{{ sid }} .rh-otg__slide img,
+  #rh-otg-{{ sid }} .rh-otg__slide video {
     display: block;
     width: 100%;
     height: 100%;
@@ -486,6 +492,7 @@
           "id": "image",
           "label": "Model / lifestyle image"
         },
+        { "type": "video", "id": "video", "label": "Model / lifestyle video", "info": "Plays muted on loop in place of the image." },
         {
           "type": "text",
           "id": "label",
@@ -508,7 +515,8 @@
           "type": "image_picker",
           "id": "graphic",
           "label": "Product graphic (small illustration on the right)"
-        }
+        },
+        { "type": "video", "id": "graphic_video", "label": "Product graphic video", "info": "Plays muted on loop in place of the graphic." }
       ]
     }
   ],

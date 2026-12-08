@@ -6,12 +6,13 @@ FULLY FIXED + SHOPIFY 2.0
 {% endcomment %}
 
 {%- assign first_image = section.blocks.first.settings.image -%}
+{%- assign first_video = section.blocks.first.settings.video -%}
 {%- capture ratio_mobile -%}
-  {%- render 'isoa-image-ratio', ratio: section.settings.image_ratio_mobile, image: first_image, custom_width: section.settings.image_ratio_mobile_w, custom_height: section.settings.image_ratio_mobile_h, fallback: '1 / 1' -%}
+  {%- render 'isoa-image-ratio', ratio: section.settings.image_ratio_mobile, video: first_video, image: first_image, custom_width: section.settings.image_ratio_mobile_w, custom_height: section.settings.image_ratio_mobile_h, fallback: '1 / 1' -%}
 {%- endcapture -%}
 {%- assign image_size_desktop = '' -%}
 {%- if section.settings.image_size != blank and section.settings.image_size != 'fill' -%}
-  {%- capture image_size_desktop -%}{%- render 'isoa-image-ratio', ratio: section.settings.image_size, image: first_image, custom_width: section.settings.image_size_w, custom_height: section.settings.image_size_h, fallback: '4 / 5' -%}{%- endcapture -%}
+  {%- capture image_size_desktop -%}{%- render 'isoa-image-ratio', ratio: section.settings.image_size, video: first_video, image: first_image, custom_width: section.settings.image_size_w, custom_height: section.settings.image_size_h, fallback: '4 / 5' -%}{%- endcapture -%}
 {%- endif -%}
 
 <section id="benefits-{{ section.id }}" class="rh-benefits" style="--rh-ratio-mobile: {{ ratio_mobile | strip }};">
@@ -33,7 +34,9 @@ FULLY FIXED + SHOPIFY 2.0
             {{ block.shopify_attributes }}
           >
 
-            {% if image != blank %}
+            {% if block.settings.video != blank %}
+              {% render 'isoa-video', video: block.settings.video, alt: block.settings.heading %}
+            {% elsif image != blank %}
               <img
                 src="{{ image | image_url: width: 2200 }}"
                 srcset="
@@ -197,7 +200,8 @@ FULLY FIXED + SHOPIFY 2.0
   z-index:2;
 }
 
-#benefits-{{ section.id }} .rh-media img{
+#benefits-{{ section.id }} .rh-media img,
+#benefits-{{ section.id }} .rh-media video{
 
   width:100%;
 
@@ -1089,6 +1093,7 @@ document.addEventListener('DOMContentLoaded', function(){
           "id":"image",
           "label":"Image"
         },
+        { "type": "video", "id": "video", "label": "Video", "info": "Plays muted on loop in place of the image." },
 
         {
           "type":"text",

@@ -1016,7 +1016,8 @@ main#MainContent {
     overflow: hidden;
     background: #e5e3df;
   }
-  main#MainContent [class^="featured-mobile-thumb-"] img {
+  main#MainContent [class^="featured-mobile-thumb-"] img,
+  main#MainContent [class^="featured-mobile-thumb-"] video {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -1028,7 +1029,8 @@ main#MainContent {
     overflow: hidden;
     background: #e5e3df;
   }
-  main#MainContent [class^="featured-mobile-main-"] img {
+  main#MainContent [class^="featured-mobile-main-"] img,
+  main#MainContent [class^="featured-mobile-main-"] video {
     width: 100%;
     height: 100%;
     object-fit: cover;

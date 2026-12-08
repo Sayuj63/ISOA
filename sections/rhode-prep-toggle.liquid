@@ -1,10 +1,10 @@
 {%- assign step_blocks = section.blocks | where: 'type', 'step' | sort: 'settings.index' -%}
 {%- capture ratio_mobile -%}
-  {%- render 'isoa-image-ratio', ratio: section.settings.image_ratio_mobile, image: step_blocks.first.settings.image, custom_width: section.settings.image_ratio_mobile_w, custom_height: section.settings.image_ratio_mobile_h, fallback: '2 / 1' -%}
+  {%- render 'isoa-image-ratio', ratio: section.settings.image_ratio_mobile, video: step_blocks.first.settings.video, image: step_blocks.first.settings.image, custom_width: section.settings.image_ratio_mobile_w, custom_height: section.settings.image_ratio_mobile_h, fallback: '2 / 1' -%}
 {%- endcapture -%}
 {%- assign image_size_desktop = '' -%}
 {%- if section.settings.image_size != blank and section.settings.image_size != 'fill' -%}
-  {%- capture image_size_desktop -%}{%- render 'isoa-image-ratio', ratio: section.settings.image_size, image: step_blocks.first.settings.image, custom_width: section.settings.image_size_w, custom_height: section.settings.image_size_h, fallback: '4 / 5' -%}{%- endcapture -%}
+  {%- capture image_size_desktop -%}{%- render 'isoa-image-ratio', ratio: section.settings.image_size, video: step_blocks.first.settings.video, image: step_blocks.first.settings.image, custom_width: section.settings.image_size_w, custom_height: section.settings.image_size_h, fallback: '4 / 5' -%}{%- endcapture -%}
 {%- endif -%}
 <style>
   .section-{{ section.id }} {
@@ -66,7 +66,8 @@
     justify-content: center;
     overflow: hidden;
   }
-  .rh-prep-image-slide-{{ section.id }} img {
+  .rh-prep-image-slide-{{ section.id }} img,
+  .rh-prep-image-slide-{{ section.id }} video {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -334,7 +335,9 @@
           <div class="rh-prep-image-track-{{ section.id }}">
             {%- for step in step_blocks -%}
               <div class="rh-prep-image-slide-{{ section.id }}" data-rh-prep-image="{{ step.settings.index }}">
-                {%- if step.settings.image != blank -%}
+                {%- if step.settings.video != blank -%}
+                  {%- render 'isoa-video', video: step.settings.video, alt: step.settings.title -%}
+                {%- elsif step.settings.image != blank -%}
                   {{ step.settings.image | image_url: width: 1600 | image_tag:
                     loading: 'lazy',
                     widths: '400,600,800,1000,1200,1400,1600',
@@ -592,6 +595,7 @@
           "id": "image",
           "label": "Product image (slides in when active)"
         },
+        { "type": "video", "id": "video", "label": "Product video (slides in when active)", "info": "Plays muted on loop in place of the image." },
         {
           "type": "product",
           "id": "product",

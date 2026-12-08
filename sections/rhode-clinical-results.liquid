@@ -1,8 +1,8 @@
 {%- assign image_size_desktop = '' -%}
 {%- if section.settings.image_size != blank and section.settings.image_size != 'fill' -%}
-  {%- capture image_size_desktop -%}{%- render 'isoa-image-ratio', ratio: section.settings.image_size, image: section.settings.portrait, custom_width: section.settings.image_size_w, custom_height: section.settings.image_size_h, fallback: '220 / 240' -%}{%- endcapture -%}
+  {%- capture image_size_desktop -%}{%- render 'isoa-image-ratio', ratio: section.settings.image_size, video: section.settings.portrait_video, image: section.settings.portrait, custom_width: section.settings.image_size_w, custom_height: section.settings.image_size_h, fallback: '220 / 240' -%}{%- endcapture -%}
 {%- endif -%}
-{%- capture image_size_mobile -%}{%- render 'isoa-image-ratio', ratio: section.settings.image_size_mobile, image: section.settings.portrait, custom_width: section.settings.image_size_mobile_w, custom_height: section.settings.image_size_mobile_h, fallback: '220 / 240' -%}{%- endcapture -%}
+{%- capture image_size_mobile -%}{%- render 'isoa-image-ratio', ratio: section.settings.image_size_mobile, video: section.settings.portrait_video, image: section.settings.portrait, custom_width: section.settings.image_size_mobile_w, custom_height: section.settings.image_size_mobile_h, fallback: '220 / 240' -%}{%- endcapture -%}
 <style>
   .section-{{ section.id }} {
     margin: 0;
@@ -161,7 +161,8 @@
   /* Pinned, not height: 100% — in flow the photo's own proportions set the
      row height (~724px at 1440, growing with the viewport), and Safari
      resolves a % height against the uncapped mobile box. */
-  .rh-clin-image-{{ section.id }} img {
+  .rh-clin-image-{{ section.id }} img,
+  .rh-clin-image-{{ section.id }} video {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -402,7 +403,9 @@
       </div>
 
       <div class="rh-clin-image-{{ section.id }}">
-        {%- if section.settings.portrait != blank -%}
+        {%- if section.settings.portrait_video != blank -%}
+          {%- render 'isoa-video', video: section.settings.portrait_video, alt: 'clinical results' -%}
+        {%- elsif section.settings.portrait != blank -%}
           {{ section.settings.portrait | image_url: width: 1400 | image_tag:
             loading: 'lazy',
             widths: '400,600,900,1200,1400',
@@ -455,6 +458,7 @@
       "id": "portrait",
       "label": "Portrait image (right column)"
     },
+    { "type": "video", "id": "portrait_video", "label": "Portrait video (right column)", "info": "Plays muted on loop in place of the image." },
     { "type": "header", "content": "Image size" },
     { "type": "select", "id": "image_size", "label": "Image size (desktop)", "options": [
       { "value": "fill", "label": "Match text card" },

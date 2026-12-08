@@ -8,6 +8,7 @@
       "id": "image",
       "label": "Image"
     },
+    { "type": "video", "id": "video", "label": "Video", "info": "Plays muted on loop in place of the image." },
 
     {
       "type": "range",
@@ -270,6 +271,7 @@
       "id": "recycle_image",
       "label": "Recycling image"
     },
+    { "type": "video", "id": "recycle_video", "label": "Recycling video", "info": "Plays muted on loop in place of the image." },
 
     {
       "type": "range",
@@ -376,7 +378,7 @@
 
 {%- if section.settings.image_ratio != 'fixed' -%}
   {%- capture packaging_ratio -%}
-    {%- render 'isoa-image-ratio', ratio: section.settings.image_ratio, image: section.settings.image, custom_width: section.settings.image_ratio_w, custom_height: section.settings.image_ratio_h, fallback: '4 / 3' -%}
+    {%- render 'isoa-image-ratio', ratio: section.settings.image_ratio, video: section.settings.video, image: section.settings.image, custom_width: section.settings.image_ratio_w, custom_height: section.settings.image_ratio_h, fallback: '4 / 3' -%}
   {%- endcapture -%}
 {%- endif -%}
 
@@ -412,7 +414,9 @@
       </div>
 
       <div class="packaging-right{% if packaging_ratio != blank %} packaging-right--ratio{% endif %}"{% if packaging_ratio != blank %} style="aspect-ratio: {{ packaging_ratio | strip }};"{% endif %}>
-        {% if section.settings.image != blank %}
+        {% if section.settings.video != blank %}
+          {% render 'isoa-video', video: section.settings.video, alt: section.settings.heading %}
+        {% elsif section.settings.image != blank %}
           <img
             src="{{ section.settings.image | image_url: width: 1600 }}"
             alt=""
@@ -429,7 +433,11 @@
           <h2>{{ section.settings.recycle_heading }}</h2>
           <div class="packaging-recycle__body">{{ section.settings.recycle_body }}</div>
         </div>
-        {%- if section.settings.recycle_image != blank -%}
+        {%- if section.settings.recycle_video != blank -%}
+          <div class="packaging-recycle__media">
+            {%- render 'isoa-video', video: section.settings.recycle_video, alt: section.settings.recycle_heading -%}
+          </div>
+        {%- elsif section.settings.recycle_image != blank -%}
           <div class="packaging-recycle__media">
             {{ section.settings.recycle_image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400, 600, 800, 1200', sizes: '(min-width: 990px) 36vw, 100vw', alt: section.settings.recycle_image.alt }}
           </div>
@@ -544,7 +552,8 @@
   justify-content:center;
 }
 
-.packaging-{{ section.id }} .packaging-right img{
+.packaging-{{ section.id }} .packaging-right img,
+.packaging-{{ section.id }} .packaging-right video{
   width:100%;
   height:100%;
   object-fit:contain;
@@ -561,7 +570,8 @@
 
 /* Pinned rather than height:100%, which Safari resolves against the
    uncapped height once the max-height cap kicks in. */
-.packaging-{{ section.id }} .packaging-right--ratio img{
+.packaging-{{ section.id }} .packaging-right--ratio img,
+.packaging-{{ section.id }} .packaging-right--ratio video{
   position:absolute;
   inset:0;
   object-fit:cover;
@@ -748,7 +758,8 @@
   overflow:hidden;
   border-radius:{{ section.settings.image_radius }}px;
 }
-.packaging-{{ section.id }} .packaging-recycle__media img{
+.packaging-{{ section.id }} .packaging-recycle__media img,
+.packaging-{{ section.id }} .packaging-recycle__media video{
   display:block;
   width:100%;
   height:100%;

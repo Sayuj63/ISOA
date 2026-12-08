@@ -257,6 +257,7 @@
   }
 
   .featured-thumbnail-{{ section.id }} img,
+  .featured-thumbnail-{{ section.id }} video,
   .featured-thumbnail-{{ section.id }} svg {
     width: 100%;
     height: 100%;
@@ -406,6 +407,7 @@
   }
 
   .featured-slide-image-{{ section.id }} img,
+  .featured-slide-image-{{ section.id }} video,
   .featured-slide-image-{{ section.id }} svg {
     display: block;
     width: 100%;
@@ -1121,7 +1123,7 @@
       <div class="featured-mobile-static-{{ section.id }}">
         <div class="featured-mobile-thumbs-{{ section.id }}">
           <div class="featured-mobile-thumb-{{ section.id }}">
-            {% if section.settings.mobile_thumb_1 != blank %}
+            {% if section.settings.mobile_thumb_1_video != blank %}{% render 'isoa-video', video: section.settings.mobile_thumb_1_video, alt: '' %}{% elsif section.settings.mobile_thumb_1 != blank %}
               {{
                 section.settings.mobile_thumb_1
                 | image_url: width: 750
@@ -1136,7 +1138,7 @@
             {% endif %}
           </div>
           <div class="featured-mobile-thumb-{{ section.id }}">
-            {% if section.settings.mobile_thumb_2 != blank %}
+            {% if section.settings.mobile_thumb_2_video != blank %}{% render 'isoa-video', video: section.settings.mobile_thumb_2_video, alt: '' %}{% elsif section.settings.mobile_thumb_2 != blank %}
               {{
                 section.settings.mobile_thumb_2
                 | image_url: width: 750
@@ -1152,7 +1154,7 @@
           </div>
         </div>
         <div class="featured-mobile-main-{{ section.id }}">
-          {% if section.settings.mobile_main != blank %}
+          {% if section.settings.mobile_main_video != blank %}{% render 'isoa-video', video: section.settings.mobile_main_video, alt: '' %}{% elsif section.settings.mobile_main != blank %}
             {{
               section.settings.mobile_main
               | image_url: width: 1200
@@ -1210,7 +1212,7 @@
                 data-slide-index="{{ forloop.index0 }}"
                 data-id="{{ block.id }}"
               >
-                {% if block.settings.thumbnail_image != blank %}
+                {% if block.settings.thumbnail_video != blank %}{% render 'isoa-video', video: block.settings.thumbnail_video, alt: block.settings.title %}{% elsif block.settings.thumbnail_image != blank %}
                   {{
                     block.settings.thumbnail_image
                     | image_url: width: 375
@@ -1328,7 +1330,7 @@
                   {{ block.shopify_attributes }}
                 >
                   <div class="featured-slide-image-{{ section.id }}">
-                    {% if block.settings.main_image != blank %}
+                    {% if block.settings.main_video != blank %}{% render 'isoa-video', video: block.settings.main_video, alt: block.settings.title %}{% elsif block.settings.main_image != blank %}
                       {{
                         block.settings.main_image
                         | image_url: width: 1500
@@ -1638,16 +1640,19 @@
       "id": "mobile_thumb_1",
       "label": "Mobile thumbnail 1 (top-left)"
     },
+    { "type": "video", "id": "mobile_thumb_1_video", "label": "Mobile thumbnail 1 video", "info": "Plays muted on loop in place of the image." },
     {
       "type": "image_picker",
       "id": "mobile_thumb_2",
       "label": "Mobile thumbnail 2 (top-right)"
     },
+    { "type": "video", "id": "mobile_thumb_2_video", "label": "Mobile thumbnail 2 video", "info": "Plays muted on loop in place of the image." },
     {
       "type": "image_picker",
       "id": "mobile_main",
       "label": "Mobile main image (below thumbnails)"
     },
+    { "type": "video", "id": "mobile_main_video", "label": "Mobile main video", "info": "Plays muted on loop in place of the image." },
     {
       "type": "header",
       "content": "Content"
@@ -2837,12 +2842,14 @@
           "id": "thumbnail_image",
           "label": "Thumbnail"
         },
+        { "type": "video", "id": "thumbnail_video", "label": "Thumbnail video", "info": "Plays muted on loop in place of the image." },
         {"type": "paragraph", "content": "Recommended upload: 1320 × 1650 px (4:5), JPG under 1 MB. Fills the large desktop image next to the steps with no cropping. Keep the subject about 8% in from every edge."},
         {
           "type": "image_picker",
           "id": "main_image",
           "label": "Main image"
         },
+        { "type": "video", "id": "main_video", "label": "Main video", "info": "Plays muted on loop in place of the image." },
         {
           "type": "text",
           "id": "title",

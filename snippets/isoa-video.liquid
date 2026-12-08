@@ -1,0 +1,25 @@
+{%- doc -%}
+  A video that stands in for a photo: muted, looping and inline, with no
+  controls, so it plays like a moving image. Pass the image's own class so the
+  video picks up the same position, size and crop rules.
+
+  @param {video} video - Shopify video from a "video" setting
+  @param {string} [class] - classes of the image it replaces
+  @param {string} [alt] - fallback description when the video has no alt text
+
+  @example
+  {% render 'isoa-video', video: section.settings.image_video, class: 'rh-faq__image' %}
+{%- enddoc -%}
+{{
+  video
+  | video_tag:
+    autoplay: true,
+    loop: true,
+    muted: true,
+    playsinline: true,
+    controls: false,
+    preload: 'metadata',
+    image_size: '1200x',
+    class: class,
+    alt: video.alt | default: alt
+}}

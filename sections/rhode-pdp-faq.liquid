@@ -14,20 +14,21 @@
   endif
   assign questions = section.blocks | where: 'type', 'question'
   # Without a picked photo, the product's own image keeps the card + photo split.
+  assign faq_video = section.settings.video
   assign faq_image = section.settings.image
-  if faq_image == blank and product
+  if faq_image == blank and faq_video == blank and product
     assign faq_image = product.featured_image
   endif
 -%}
 
 {%- capture ratio_desktop -%}
-  {%- render 'isoa-image-ratio', ratio: section.settings.image_ratio, image: faq_image, custom_width: section.settings.image_ratio_w, custom_height: section.settings.image_ratio_h, fallback: '1 / 1' -%}
+  {%- render 'isoa-image-ratio', ratio: section.settings.image_ratio, video: faq_video, image: faq_image, custom_width: section.settings.image_ratio_w, custom_height: section.settings.image_ratio_h, fallback: '1 / 1' -%}
 {%- endcapture -%}
 {%- if section.settings.image_ratio_mobile == 'same' -%}
   {%- assign ratio_mobile = ratio_desktop -%}
 {%- else -%}
   {%- capture ratio_mobile -%}
-    {%- render 'isoa-image-ratio', ratio: section.settings.image_ratio_mobile, image: faq_image, custom_width: section.settings.image_ratio_mobile_w, custom_height: section.settings.image_ratio_mobile_h, fallback: '1 / 1' -%}
+    {%- render 'isoa-image-ratio', ratio: section.settings.image_ratio_mobile, video: faq_video, image: faq_image, custom_width: section.settings.image_ratio_mobile_w, custom_height: section.settings.image_ratio_mobile_h, fallback: '1 / 1' -%}
   {%- endcapture -%}
 {%- endif -%}
 
@@ -36,8 +37,12 @@
   aria-labelledby="RhFaqTitle-{{ sid }}"
   style="--rh-faq-ratio: {{ ratio_desktop | strip }}; --rh-faq-ratio-mobile: {{ ratio_mobile | strip }};"
 >
-  <div class="rh-faq__grid{% if faq_image == blank %} rh-faq__grid--no-image{% endif %}">
-    {%- if faq_image != blank -%}
+  <div class="rh-faq__grid{% if faq_image == blank and faq_video == blank %} rh-faq__grid--no-image{% endif %}">
+    {%- if faq_video != blank -%}
+      <div class="rh-faq__media">
+        {%- render 'isoa-video', video: faq_video, class: 'rh-faq__image', alt: section.settings.heading -%}
+      </div>
+    {%- elsif faq_image != blank -%}
       <div class="rh-faq__media">
         {{
           faq_image
@@ -305,6 +310,7 @@
   "settings": [
     {"type": "paragraph", "content": "Recommended upload: 1400 × 1500 px (14:15), JPG under 1 MB. Matches the default desktop size (Custom 14 × 15) and mobile Original with no cropping. Keep the subject about 8% in from every edge. If you change Image size: Square 1440 × 1440, Portrait 1320 × 1650, Landscape 1440 × 810."},
     { "type": "image_picker", "id": "image", "label": "Image", "info": "Leave empty to use the product's featured image." },
+    { "type": "video", "id": "video", "label": "Video", "info": "Plays muted on loop in place of the image." },
     {
       "type": "select",
       "id": "image_ratio",
