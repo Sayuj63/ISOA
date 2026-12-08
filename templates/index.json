@@ -953,7 +953,7 @@
         "slide_w3iFEY": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/hp-strawberry-ugc-1_2480x_0f1e45ae-0d81-4434-b496-4a11455d2ead.webp",
+            "image": "shopify://shop_images/69b9a16a-6455-468b-8e88-be3a0913d3ad.jpg",
             "image_url": "",
             "text": "",
             "url": ""
@@ -962,7 +962,7 @@
         "slide_rYNQLB": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/hp-strawberry-ugc-3_2480x_a7255253-7fc6-4e61-8cb5-115cd4066886.webp",
+            "image": "shopify://shop_images/632ded09-903f-4701-8c02-e8c359bc1f4d.jpg",
             "image_url": "",
             "text": "",
             "url": ""
@@ -971,7 +971,7 @@
         "slide_nJND8b": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/hp-strawberry-ugc-4_2480x_908c3c46-168e-49d8-9ea2-2adf955f14ae.webp",
+            "image": "shopify://shop_images/ae68198f-12d3-4d87-a6f3-9e352f13c174.jpg",
             "image_url": "",
             "text": "",
             "url": ""
@@ -980,7 +980,7 @@
         "slide_LwPWA7": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/hp-strawberry-ugc-5_2480x_c2196d17-b951-4809-9fe6-0cd682d06aaa.webp",
+            "image": "shopify://shop_images/bcaf63c8-ba54-4ef4-9b9e-0a54333e62ef.jpg",
             "image_url": "",
             "text": "",
             "url": ""
@@ -989,16 +989,7 @@
         "slide_dW96nF": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/hp-strawberry-ugc-6_2480x_eaa0fbf2-dfd0-439a-b956-ddbcda9d1cb6.webp",
-            "image_url": "",
-            "text": "",
-            "url": ""
-          }
-        },
-        "slide_WY6PMD": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/hp-pretzel-carousel-6_2480x_b74cc15d-ca4d-4a40-b012-ecd2cd2b67a4.webp",
+            "image": "shopify://shop_images/a7c9115a-8de0-4e3a-8ecf-44bb8fd9438c.jpg",
             "image_url": "",
             "text": "",
             "url": ""
@@ -1010,8 +1001,7 @@
         "slide_rYNQLB",
         "slide_nJND8b",
         "slide_LwPWA7",
-        "slide_dW96nF",
-        "slide_WY6PMD"
+        "slide_dW96nF"
       ],
       "name": "SS - Slider #5",
       "settings": {
