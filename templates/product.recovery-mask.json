@@ -541,6 +541,10 @@
       ],
       "settings": {
         "shipping_text": "Free shipping on prepaid orders",
+        "delivery_min": 5,
+        "delivery_max": 7,
+        "skip_sundays": true,
+        "skip_saturdays": false,
         "offer_tag": "Sitewide",
         "offer_text": "Free shipping pan India on prepaid orders."
       }
@@ -551,7 +555,7 @@
         "slide_gkYkj4": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/spotwear-benefits-1_2480x_4ca5e71e-9381-4dbc-bc8b-7909bf5f32aa.jpg",
+            "image": "shopify://shop_images/69b9a16a-6455-468b-8e88-be3a0913d3ad.jpg",
             "image_url": "",
             "text": "",
             "url": ""
@@ -560,7 +564,7 @@
         "slide_tgfeWR": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/spotwear-benefits-2_2480x_9ab8ef0a-1b63-49be-ac58-7cee57eaa8ed.jpg",
+            "image": "shopify://shop_images/632ded09-903f-4701-8c02-e8c359bc1f4d.jpg",
             "image_url": "",
             "text": "",
             "url": ""
@@ -569,7 +573,7 @@
         "slide_BKfkNg": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/spotwear-carousel-1_36d1a278-3a24-4a24-ae30-4c2efcdd2817_102.jpg",
+            "image": "shopify://shop_images/ae68198f-12d3-4d87-a6f3-9e352f13c174.jpg",
             "image_url": "",
             "text": "",
             "url": ""
@@ -578,7 +582,7 @@
         "slide_76TPQM": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/spotwear-carousel-5_1024x_832a22ad-2180-4903-b881-c1b8c754fbf2.jpg",
+            "image": "shopify://shop_images/bcaf63c8-ba54-4ef4-9b9e-0a54333e62ef.jpg",
             "image_url": "",
             "text": "",
             "url": ""
@@ -587,7 +591,7 @@
         "slide_FabkjX": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/spotwear-carousel-3_medium_f32c5e63-172d-4865-9ffd-ea5f98071cdf.jpg",
+            "image": "shopify://shop_images/a7c9115a-8de0-4e3a-8ecf-44bb8fd9438c.jpg",
             "image_url": "",
             "text": "",
             "url": ""
@@ -650,6 +654,7 @@
         "navigation_pt": 20,
         "navigation_pt_mobile": 12,
         "navigation_border_thickness": 1,
+        "swipe_cursor": true,
         "arrow_size": 24,
         "arrow_size_mobile": 24,
         "button_color": "#000000",
@@ -679,8 +684,7 @@
         "content_width": 140,
         "border_thickness": 0,
         "section_radius": 10,
-        "lazy": true,
-        "swipe_cursor": true
+        "lazy": true
       }
     },
     "ss_image_split_row_TniKMq": {
@@ -742,6 +746,12 @@
         "image": "shopify://shop_images/spotwear-featured_2480x_c88cd919-cea2-4d6d-9edf-de18cf8a7c86.jpg",
         "image_radius": 10,
         "image_ratio": "landscape",
+        "image_size": "fill",
+        "image_size_w": 4,
+        "image_size_h": 5,
+        "image_size_mobile": "square",
+        "image_size_mobile_w": 1,
+        "image_size_mobile_h": 1,
         "heading": "<h2>Clinically-proven PATCHES for SPOT CARE on the go.</h2>",
         "heading_size": 40,
         "heading_size_mobile": 22,
@@ -809,6 +819,12 @@
         "padding_side_mobile": 16,
         "image_height_desktop": 500,
         "image_height_mobile": 500,
+        "image_size": "fill",
+        "image_size_w": 4,
+        "image_size_h": 5,
+        "image_ratio_mobile": "square",
+        "image_ratio_mobile_w": 1,
+        "image_ratio_mobile_h": 1,
         "image_radius_desktop": 10,
         "image_radius_mobile": 10,
         "text_font": "inter_n4",
@@ -1110,11 +1126,24 @@
       ],
       "settings": {
         "heading": "clinical results",
+        "image_size": "fill",
+        "image_size_w": 4,
+        "image_size_h": 5,
+        "image_size_mobile": "original",
+        "image_size_mobile_w": 3,
+        "image_size_mobile_h": 2,
         "footnote": "<p>*Based on a 31-subject clinical study after immediate and 8 hours of use.</p>",
         "tab1_label": "consumer study results",
         "tab1_content": "<p>Consumer study results.</p>",
         "tab2_label": "clinical results",
         "tab2_content": "<p>Clinical results.</p>",
+        "consumer_label": "After 8 hours",
+        "consumer_footnote": "",
+        "tab3_label": "community results",
+        "community_quote": "",
+        "community_author": "",
+        "community_label": "",
+        "community_footnote": "",
         "padding_top": 0,
         "padding_bottom": 0
       }
@@ -1171,6 +1200,12 @@
         "slide_prep"
       ],
       "settings": {
+        "image_size": "fill",
+        "image_size_w": 4,
+        "image_size_h": 5,
+        "image_size_mobile": "custom",
+        "image_size_mobile_w": 4,
+        "image_size_mobile_h": 3,
         "title": "Take your rhode ON THE GO.",
         "subtitle": "Essentials to throw in your purse or pocket.",
         "card_bg_color": "#f1f0ed",
@@ -1195,6 +1230,9 @@
         "side_width": 88,
         "side_width_mobile": 64,
         "image_radius": 12,
+        "image_ratio": "fixed",
+        "image_ratio_w": 4,
+        "image_ratio_h": 3,
         "image_height": 460,
         "image_height_mobile": 320,
         "heading": "ready-to-wear skincare",
@@ -1204,6 +1242,11 @@
         "material_2_title": "Pouch",
         "material_2_text": "Aluminum",
         "vertical_text": "packaging",
+        "side_cta": "CLICK HERE",
+        "back_label": "packaging",
+        "back_cta": "SEE DETAILS",
+        "recycle_heading": "how to recycle",
+        "recycle_body": "",
         "heading_size": 36,
         "heading_size_mobile": 24,
         "text_size": 16,
@@ -1225,7 +1268,8 @@
             "index": "1",
             "label": "HIGHLIGHT",
             "title": "highlight milk",
-            "subtitle": "MULTIPURPOSE LUMINIZER"
+            "subtitle": "MULTIPURPOSE LUMINIZER",
+            "product": ""
           }
         },
         "step_2": {
@@ -1234,7 +1278,8 @@
             "index": "2",
             "label": "PREP",
             "title": "prep hydrator",
-            "subtitle": "HYDRATING SKIN PRIMER"
+            "subtitle": "HYDRATING SKIN PRIMER",
+            "product": ""
           }
         },
         "row_1_1": {
@@ -1333,6 +1378,12 @@
         "row_2_5"
       ],
       "settings": {
+        "image_size": "fill",
+        "image_size_w": 4,
+        "image_size_h": 5,
+        "image_ratio_mobile": "custom",
+        "image_ratio_mobile_w": 2,
+        "image_ratio_mobile_h": 1,
         "padding_top": 0,
         "padding_bottom": 24
       }
@@ -1846,6 +1897,64 @@
         "lazy": true
       }
     },
+    "rhode_pdp_faq": {
+      "type": "rhode-pdp-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "How do I apply it?",
+            "answer": "<p>Apply to a clean, dry spot with no skincare underneath. Press gently to seal and wear for 6–8 hours, then remove, cleanse and follow with your skincare.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "How often can I use it?",
+            "answer": "<p>Use as needed, or twice a week. Wear it during the day for spot care on the go, or overnight.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I wear it while working out?",
+            "answer": "<p>Yes. It is sweatproof for up to 30 minutes and waterproof, with a comfy, second-skin feel that stays on all day.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Is it suitable for sensitive skin?",
+            "answer": "<p>Yes. Hydrocolloid is friendly for all skin types, whether your skin is sensitive or spot-prone. It is designed for surface-level spots.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "What results can I expect?",
+            "answer": "<p>Clinically proven to minimise the look of spots, leaving breakouts looking smaller, flatter and less red. Based on a 31-subject clinical study after immediate and 8 hours of use.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/spotwear-app-case_2480x_04adf7dd-e119-4ab7-b259-19cd50ab053a.jpg",
+        "image_ratio": "custom",
+        "image_ratio_w": 14,
+        "image_ratio_h": 15,
+        "image_ratio_mobile": "original",
+        "image_ratio_mobile_w": 1,
+        "image_ratio_mobile_h": 1,
+        "heading": "FAQ",
+        "subheading": ""
+      }
+    },
     "section_store_featured_collection_6_hnPVwp": {
       "type": "section-store-featured-collection-6",
       "blocks": {
@@ -2009,64 +2118,6 @@
         "cta_bg_color": "#4b342c",
         "cta_hover_bg_color": "#36231d",
         "cta_text_color": "#ffffff"
-      }
-    },
-    "rhode_pdp_faq": {
-      "type": "rhode-pdp-faq",
-      "blocks": {
-        "question_1": {
-          "type": "question",
-          "settings": {
-            "question": "How do I apply it?",
-            "answer": "<p>Apply to a clean, dry spot with no skincare underneath. Press gently to seal and wear for 6–8 hours, then remove, cleanse and follow with your skincare.</p>"
-          }
-        },
-        "question_2": {
-          "type": "question",
-          "settings": {
-            "question": "How often can I use it?",
-            "answer": "<p>Use as needed, or twice a week. Wear it during the day for spot care on the go, or overnight.</p>"
-          }
-        },
-        "question_3": {
-          "type": "question",
-          "settings": {
-            "question": "Can I wear it while working out?",
-            "answer": "<p>Yes. It is sweatproof for up to 30 minutes and waterproof, with a comfy, second-skin feel that stays on all day.</p>"
-          }
-        },
-        "question_4": {
-          "type": "question",
-          "settings": {
-            "question": "Is it suitable for sensitive skin?",
-            "answer": "<p>Yes. Hydrocolloid is friendly for all skin types, whether your skin is sensitive or spot-prone. It is designed for surface-level spots.</p>"
-          }
-        },
-        "question_5": {
-          "type": "question",
-          "settings": {
-            "question": "What results can I expect?",
-            "answer": "<p>Clinically proven to minimise the look of spots, leaving breakouts looking smaller, flatter and less red. Based on a 31-subject clinical study after immediate and 8 hours of use.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "question_1",
-        "question_2",
-        "question_3",
-        "question_4",
-        "question_5"
-      ],
-      "settings": {
-        "image_ratio": "custom",
-        "image_ratio_w": 14,
-        "image_ratio_h": 15,
-        "image_ratio_mobile": "original",
-        "image_ratio_mobile_w": 1,
-        "image_ratio_mobile_h": 1,
-        "heading": "FAQ",
-        "subheading": "",
-        "image": "shopify://shop_images/spotwear-app-case_2480x_04adf7dd-e119-4ab7-b259-19cd50ab053a.jpg"
       }
     }
   },
