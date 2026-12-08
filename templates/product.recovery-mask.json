@@ -785,14 +785,14 @@
         "item_QcFhYc": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/spotwear-benefits-2_2480x_9ab8ef0a-1b63-49be-ac58-7cee57eaa8ed.jpg",
+            "image": "shopify://shop_images/89efe288-d3bc-459b-afbc-f7407040f8ae.png",
             "heading": "flatter"
           }
         },
         "item_GFb3Qe": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/spotwear-flower-hover_2480x_8b9331b8-7531-4595-976d-ba70afeffc95.jpg",
+            "image": "shopify://shop_images/1c855892-f910-44d2-9517-1c580456b16a.png",
             "heading": "less red"
           }
         }
@@ -1066,7 +1066,7 @@
       ],
       "name": "SS Whats Inside",
       "settings": {
-        "image": "shopify://shop_images/1c855892-f910-44d2-9517-1c580456b16a.png",
+        "image": "shopify://shop_images/11ec967b-11fb-4ab6-b2a5-0fe9f3dbd650.jpg",
         "side_title": "what's inside",
         "max_width": 1400,
         "desktop_gap": 32,
@@ -1155,7 +1155,7 @@
         "slide_spotwear": {
           "type": "product",
           "settings": {
-            "image": "shopify://shop_images/WhatsApp_Image_2026-12-08_at_11.56.13_PM_1.jpg",
+            "image": "shopify://shop_images/11ec967b-11fb-4ab6-b2a5-0fe9f3dbd650.jpg",
             "label": "SPOT",
             "product_name": "spotwear",
             "description": "create a comfy, protective bubble to leave spots looking smaller, flatter, and less red"
