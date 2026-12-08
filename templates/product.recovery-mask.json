@@ -1271,7 +1271,8 @@
             "label": "HIGHLIGHT",
             "title": "highlight milk",
             "subtitle": "MULTIPURPOSE LUMINIZER",
-            "product": ""
+            "image": "shopify://shop_images/b0afa2e8-20bf-43ab-afaf-a564529961b2.jpg",
+            "product": "recovery-mask"
           }
         },
         "step_2": {
@@ -1281,7 +1282,8 @@
             "label": "PREP",
             "title": "prep hydrator",
             "subtitle": "HYDRATING SKIN PRIMER",
-            "product": ""
+            "image": "shopify://shop_images/15b1fb41-03ae-4b08-8fc5-22aa6447ed60.jpg",
+            "product": "barrier-milk"
           }
         },
         "row_1_1": {
