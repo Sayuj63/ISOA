@@ -2010,6 +2010,55 @@
         "cta_hover_bg_color": "#36231d",
         "cta_text_color": "#ffffff"
       }
+    },
+    "rhode_pdp_faq": {
+      "type": "rhode-pdp-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "What does it do for my lips?",
+            "answer": "<p>Its peptide, palmitoyl tripeptide-1, is a short chain of amino acids that hydrates, smooths and plumps lips while reducing the look of fine lines.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "How do I use it?",
+            "answer": "<p>Swipe it on anytime to hydrate lips with a glossy, high-shine finish. Reapply throughout the day as needed.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "What else is in the formula?",
+            "answer": "<p>It is also made with shea butter, babassu and cupuaçu for soft, cushioned lips.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "I have a question about an ingredient.",
+            "answer": "<p>We are happy to help. <a href=\"/pages/contact\">Contact our team</a> about any ingredient in the formula.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4"
+      ],
+      "settings": {
+        "image_ratio": "custom",
+        "image_ratio_w": 14,
+        "image_ratio_h": 15,
+        "image_ratio_mobile": "original",
+        "image_ratio_mobile_w": 1,
+        "image_ratio_mobile_h": 1,
+        "heading": "FAQ",
+        "subheading": ""
+      }
     }
   },
   "order": [
@@ -2028,6 +2077,7 @@
     "ss_image_with_text_9EpeQg",
     "ss_image_with_text_4PncMc",
     "ss_featured_collection_13_RrkUFQ",
+    "rhode_pdp_faq",
     "section_store_featured_collection_6_hnPVwp",
     "rhode_sticky_atc"
   ]

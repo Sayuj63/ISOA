@@ -2010,6 +2010,64 @@
         "cta_hover_bg_color": "#36231d",
         "cta_text_color": "#ffffff"
       }
+    },
+    "rhode_pdp_faq": {
+      "type": "rhode-pdp-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "How do I apply it?",
+            "answer": "<p>Apply to a clean, dry spot with no skincare underneath. Press gently to seal and wear for 6–8 hours, then remove, cleanse and follow with your skincare.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "How often can I use it?",
+            "answer": "<p>Use as needed, or twice a week. Wear it during the day for spot care on the go, or overnight.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I wear it while working out?",
+            "answer": "<p>Yes. It is sweatproof for up to 30 minutes and waterproof, with a comfy, second-skin feel that stays on all day.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Is it suitable for sensitive skin?",
+            "answer": "<p>Yes. Hydrocolloid is friendly for all skin types, whether your skin is sensitive or spot-prone. It is designed for surface-level spots.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "What results can I expect?",
+            "answer": "<p>Clinically proven to minimise the look of spots, leaving breakouts looking smaller, flatter and less red. Based on a 31-subject clinical study after immediate and 8 hours of use.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5"
+      ],
+      "settings": {
+        "image_ratio": "custom",
+        "image_ratio_w": 14,
+        "image_ratio_h": 15,
+        "image_ratio_mobile": "original",
+        "image_ratio_mobile_w": 1,
+        "image_ratio_mobile_h": 1,
+        "heading": "FAQ",
+        "subheading": "",
+        "image": "shopify://shop_images/spotwear-app-case_2480x_04adf7dd-e119-4ab7-b259-19cd50ab053a.jpg"
+      }
     }
   },
   "order": [
@@ -2028,6 +2086,7 @@
     "ss_image_with_text_9EpeQg",
     "ss_image_with_text_4PncMc",
     "ss_featured_collection_13_RrkUFQ",
+    "rhode_pdp_faq",
     "section_store_featured_collection_6_hnPVwp",
     "rhode_sticky_atc"
   ]
