@@ -264,7 +264,7 @@
             "heading_height": 130,
             "heading_mt": 0,
             "heading_mt_mobile": 0,
-            "heading_color": "#67645E"
+            "heading_color": "#67645e"
           }
         },
         "text_4k3Uy7": {
@@ -279,7 +279,7 @@
             "text_height": 150,
             "text_mt": 12,
             "text_mt_mobile": 12,
-            "text_color": "#67645E"
+            "text_color": "#67645e"
           }
         }
       },
@@ -473,6 +473,7 @@
       "block_order": [
         "text_YgKVfw"
       ],
+      "disabled": true,
       "custom_css": [
         ".hero {padding: 1.5vw; border-radius: 10px; overflow: hidden;}",
         ".hero__media-wrapper {border-radius: 10px; overflow: hidden;}",
@@ -664,6 +665,7 @@
         "slide_HqTLTk",
         "slide_kMEBWy"
       ],
+      "disabled": true,
       "name": "SECTION STORE - Featured Collection #6",
       "settings": {
         "collection": "frontpage",
@@ -832,6 +834,7 @@
         "slide_pVm3A4",
         "slide_AgNeqn"
       ],
+      "disabled": true,
       "name": "SS - Slider #5",
       "settings": {
         "heading": "<p><strong>research-backed ingredients</strong></p>",
@@ -881,6 +884,7 @@
         "navigation_pt": 20,
         "navigation_pt_mobile": 12,
         "navigation_border_thickness": 1,
+        "swipe_cursor": false,
         "arrow_size": 16,
         "arrow_size_mobile": 16,
         "button_color": "#000000",
@@ -892,8 +896,8 @@
         "image_border_color": "#000000",
         "text_color": "#ffffff",
         "navigation_border_color": "#000000",
-        "arrow_color": "#67645E",
-        "arrow_hover_color": "#67645E",
+        "arrow_color": "#67645e",
+        "arrow_hover_color": "#67645e",
         "heading_color": "#67645e",
         "background_color": "#f1f0ed",
         "background_gradient": "",
@@ -973,6 +977,7 @@
         "text_KMzjdX",
         "text_BHVUBn"
       ],
+      "disabled": true,
       "custom_css": [
         "{margin-inline: 3.1vw; padding: 2vw; border-radius: 10px; overflow: hidden;}",
         "@media screen and (max-width: 749px) {{margin-inline: 16px; padding: 16px; }}"
@@ -1459,6 +1464,7 @@
         "group_8QmLHp",
         "group_QUA3ed"
       ],
+      "disabled": true,
       "custom_css": [
         "{margin-inline: 3.1vw; padding: 2vw; border-radius: 10px; overflow: hidden;}",
         "@media screen and (max-width: 749px) {{margin-inline: 16px; padding: 16px; }}"
