@@ -1910,36 +1910,50 @@
         "question_1": {
           "type": "question",
           "settings": {
-            "question": "How do I apply it?",
-            "answer": "<p>Apply to a clean, dry spot with no skincare underneath. Press gently to seal and wear for 6–8 hours, then remove, cleanse and follow with your skincare.</p>"
+            "question": "WHAT RESULTS CAN I EXPECT?",
+            "answer": "<p>In an 8-hour consumer perception study involving 31 participants, 94% agreed the patch helped minimise the appearance of spots, while 90% agreed their spots looked smaller, flatter and less red.</p><p>Individual results may vary depending on the type of blemish and your skin.</p>"
           }
         },
         "question_2": {
           "type": "question",
           "settings": {
-            "question": "How often can I use it?",
-            "answer": "<p>Use as needed, or twice a week. Wear it during the day for spot care on the go, or overnight.</p>"
+            "question": "IS IT SUITABLE FOR SENSITIVE SKIN?",
+            "answer": "<p>The fragrance-free hydrocolloid patch is designed for surface-level blemishes and is suitable for many skin types, including sensitive and spot-prone skin.</p><p>As everyone's skin is different, we recommend testing on a small area first if you have sensitive or reactive skin. Avoid applying to open, infected or severely irritated areas.</p>"
           }
         },
         "question_3": {
           "type": "question",
           "settings": {
-            "question": "Can I wear it while working out?",
-            "answer": "<p>Yes. It is sweatproof for up to 30 minutes and waterproof, with a comfy, second-skin feel that stays on all day.</p>"
+            "question": "WILL IT WORK ON HORMONAL OR CYSTIC ACNE?",
+            "answer": "<p>Hydrocolloid works best on surface-level blemishes that contain fluid, such as whiteheads and spots that have come to a head.</p><p>It helps absorb fluid and cover the affected area, but it does not treat hormonal causes of acne, deep cystic breakouts or closed comedones.</p>"
           }
         },
         "question_4": {
           "type": "question",
           "settings": {
-            "question": "Is it suitable for sensitive skin?",
-            "answer": "<p>Yes. Hydrocolloid is friendly for all skin types, whether your skin is sensitive or spot-prone. It is designed for surface-level spots.</p>"
+            "question": "HOW DO I APPLY IT?",
+            "answer": "<p>Start with clean, completely dry skin. Avoid applying serums, moisturisers or other skincare underneath the patch.</p><p>Apply the upper and lower pieces to the areas you want to cover, then gently press along the surface and edges to secure them. Leave on for 6–8 hours before slowly peeling away. Continue with the rest of your skincare routine.</p>"
           }
         },
         "question_5": {
           "type": "question",
           "settings": {
-            "question": "What results can I expect?",
-            "answer": "<p>Clinically proven to minimise the look of spots, leaving breakouts looking smaller, flatter and less red. Based on a 31-subject clinical study after immediate and 8 hours of use.</p>"
+            "question": "HOW OFTEN CAN I USE IT?",
+            "answer": "<p>Use a fresh set once a week for four weeks, wearing it for the recommended 6–8 hours per application. You can wear it during the day or overnight, whenever it fits into your routine.</p>"
+          }
+        },
+        "question_txghpG": {
+          "type": "question",
+          "settings": {
+            "question": "CAN I WEAR IT WHILE Doing chores or WORKING OUT?",
+            "answer": "<p>The patch is designed to stay in place during wear, but sweat, moisture and movement can affect adhesion.</p><p>For the best hold, apply it to completely clean, dry skin. We recommend avoiding intense workouts or excessive sweating while wearing it.</p>"
+          }
+        },
+        "question_jm3CrA": {
+          "type": "question",
+          "settings": {
+            "question": "WHY DOES THE PATCH TURN WHITE?",
+            "answer": "<p>That's a normal part of how hydrocolloid works. As the patch absorbs moisture, it forms a gel-like layer that can appear white or opaque.</p><p>Some areas may turn whiter than others depending on how much fluid they absorb. Once you've worn it for the recommended 6–8 hours, gently peel away both pieces and dispose of them.</p>"
           }
         }
       },
@@ -1948,7 +1962,9 @@
         "question_2",
         "question_3",
         "question_4",
-        "question_5"
+        "question_5",
+        "question_txghpG",
+        "question_jm3CrA"
       ],
       "settings": {
         "image": "shopify://shop_images/83f8f2cd-772e-464e-9fca-f8f86fa58c66.png",
