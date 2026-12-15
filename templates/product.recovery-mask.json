@@ -552,58 +552,53 @@
     "ss_slider_5_m7VKpN": {
       "type": "ss-slider-5",
       "blocks": {
-        "slide_gkYkj4": {
+        "slide_HkdPLK": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/1c855892-f910-44d2-9517-1c580456b16a.png",
             "image_url": "",
-            "text": "",
+            "text": "<p>Collection title</p>",
             "url": ""
           }
         },
-        "slide_tgfeWR": {
+        "slide_K84tFT": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/89efe288-d3bc-459b-afbc-f7407040f8ae.png",
             "image_url": "",
-            "text": "",
+            "text": "<p>Collection title</p>",
             "url": ""
           }
         },
-        "slide_BKfkNg": {
+        "slide_ye9DMU": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/4c590567-ed41-40f2-b0c1-fa6d00dfec2b.png",
             "image_url": "",
-            "text": "",
+            "text": "<p>Collection title</p>",
             "url": ""
           }
         },
-        "slide_76TPQM": {
+        "slide_wckBqn": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/b5ab5aec-a0d0-45db-bdbd-f1fd653ca2fe.jpg",
             "image_url": "",
-            "text": "",
+            "text": "<p>Collection title</p>",
             "url": ""
           }
         },
-        "slide_FabkjX": {
+        "slide_aiUYbT": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/b0afa2e8-20bf-43ab-afaf-a564529961b2.jpg",
             "image_url": "",
-            "text": "",
+            "text": "<p>Collection title</p>",
             "url": ""
           }
         }
       },
       "block_order": [
-        "slide_gkYkj4",
-        "slide_tgfeWR",
-        "slide_BKfkNg",
-        "slide_76TPQM",
-        "slide_FabkjX"
+        "slide_HkdPLK",
+        "slide_K84tFT",
+        "slide_ye9DMU",
+        "slide_wckBqn",
+        "slide_aiUYbT"
       ],
       "name": "SS - Slider #5",
       "settings": {
@@ -743,7 +738,6 @@
         "inside_box_padding": 0,
         "inside_box_padding_mobile": 0,
         "content_radius": 10,
-        "image": "shopify://shop_images/IMG_9775.png",
         "image_radius": 10,
         "image_ratio": "landscape",
         "image_size": "fill",
@@ -778,21 +772,18 @@
         "item_qB8tpU": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/b5ab5aec-a0d0-45db-bdbd-f1fd653ca2fe.jpg",
             "heading": "smaller"
           }
         },
         "item_QcFhYc": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/89efe288-d3bc-459b-afbc-f7407040f8ae.png",
             "heading": "flatter"
           }
         },
         "item_GFb3Qe": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/1c855892-f910-44d2-9517-1c580456b16a.png",
             "heading": "less red"
           }
         }
@@ -894,8 +885,6 @@
         "slide_4mVBGh": {
           "type": "slide",
           "settings": {
-            "thumbnail_image": "shopify://shop_images/a3beee2e-2ebf-44d8-a62d-375047f5f6bc.png",
-            "main_image": "shopify://shop_images/a3beee2e-2ebf-44d8-a62d-375047f5f6bc.png",
             "title": "For best results, apply to a clean, dry spot.",
             "description": "",
             "url": ""
@@ -904,8 +893,6 @@
         "slide_JMQmVR": {
           "type": "slide",
           "settings": {
-            "thumbnail_image": "shopify://shop_images/9249ea35-7508-48ee-9a42-0724754446f5.png",
-            "main_image": "shopify://shop_images/9249ea35-7508-48ee-9a42-0724754446f5.png",
             "title": "Wear for 6-8 hours before removing.",
             "description": "",
             "url": ""
@@ -914,8 +901,6 @@
         "slide_z6jyAL": {
           "type": "slide",
           "settings": {
-            "thumbnail_image": "shopify://shop_images/606d6f2b-e8ef-44f5-8d6d-45d6fd77c63c.png",
-            "main_image": "shopify://shop_images/606d6f2b-e8ef-44f5-8d6d-45d6fd77c63c.png",
             "title": "rhode trick: Mix and match Spotwear shapes and colors to complement your outfit and glam.",
             "description": "",
             "url": ""
@@ -936,8 +921,6 @@
         "layout_gap": 32,
         "layout_gap_mobile": 16,
         "image_width": 50,
-        "mobile_thumb_1": "shopify://shop_images/606d6f2b-e8ef-44f5-8d6d-45d6fd77c63c.png",
-        "mobile_thumb_2": "shopify://shop_images/9249ea35-7508-48ee-9a42-0724754446f5.png",
         "mobile_main": "shopify://shop_images/a3beee2e-2ebf-44d8-a62d-375047f5f6bc.png",
         "content_radius": 10,
         "content_border_thickness": 0,
@@ -1069,7 +1052,6 @@
       ],
       "name": "SS Whats Inside",
       "settings": {
-        "image": "shopify://shop_images/11ec967b-11fb-4ab6-b2a5-0fe9f3dbd650.jpg",
         "side_title": "what's inside",
         "max_width": 1400,
         "desktop_gap": 32,
@@ -1129,7 +1111,6 @@
       ],
       "settings": {
         "heading": "clinical results",
-        "portrait": "shopify://shop_images/b5ab5aec-a0d0-45db-bdbd-f1fd653ca2fe.jpg",
         "image_size": "fill",
         "image_size_w": 4,
         "image_size_h": 5,
@@ -1155,23 +1136,6 @@
     "rhode_pdp_on_the_go": {
       "type": "rhode-pdp-on-the-go",
       "blocks": {
-        "slide_spotwear": {
-          "type": "product",
-          "settings": {
-            "image": "shopify://shop_images/3d91a6f1-f297-4366-8f9c-ef672ed58b02.jpg",
-            "label": "SPOT",
-            "product_name": "spotwear",
-            "description": "create a comfy, protective bubble to leave spots looking smaller, flatter, and less red"
-          }
-        },
-        "slide_depuff": {
-          "type": "product",
-          "settings": {
-            "label": "DEPUFF",
-            "product_name": "peptide eye prep",
-            "description": "depuff and brighten whenever your under-eyes need a little wake-up"
-          }
-        },
         "slide_mist": {
           "type": "product",
           "settings": {
@@ -1198,8 +1162,6 @@
         }
       },
       "block_order": [
-        "slide_spotwear",
-        "slide_depuff",
         "slide_mist",
         "slide_nourish",
         "slide_prep"
@@ -1222,7 +1184,6 @@
       "type": "ss-packaging",
       "name": "Packaging",
       "settings": {
-        "image": "shopify://shop_images/11ec967b-11fb-4ab6-b2a5-0fe9f3dbd650.jpg",
         "section_width": 120,
         "section_radius": 10,
         "section_border": 0,
