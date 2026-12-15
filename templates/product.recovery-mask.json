@@ -242,6 +242,20 @@
               },
               "blocks": {}
             },
+            "variant_picker_NL7xBF": {
+              "type": "variant-picker",
+              "name": "t:names.product_variant_picker",
+              "settings": {
+                "variant_style": "buttons",
+                "show_swatches": true,
+                "alignment": "left",
+                "padding-block-start": 0,
+                "padding-block-end": 8,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
             "isoa_direct_buy": {
               "type": "isoa-direct-buy",
               "settings": {},
@@ -527,6 +541,7 @@
             "group_tGCQbn",
             "text_aEtTtq",
             "price_pe7BCR",
+            "variant_picker_NL7xBF",
             "isoa_direct_buy",
             "buy_buttons_eYQEYi",
             "rhode_cyr_pdp",
