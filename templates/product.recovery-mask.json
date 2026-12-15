@@ -433,6 +433,45 @@
                     "text_GqXfJT"
                   ]
                 },
+                "accordion_row_KUTzbg": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "WHAT’S IN THE POUCH",
+                    "open_by_default": false,
+                    "icon": "none",
+                    "width": 20
+                  },
+                  "blocks": {
+                    "text_RkMAcx": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>HYDROCOLLOID —  a clinically trusted, gel-like material widely used in advanced wound care to absorb fluids while safeguarding the skin. When applied to acne-prone skin, it draws out excess oil and impurities from congested pores and creates a protective barrier. This barrier shields the skin from stressors and supports gentle, irritation-free recovery.</p>",
+                        "width": "100%",
+                        "max_width": "none",
+                        "alignment": "left",
+                        "type_preset": "rte",
+                        "font": "var(--font-body--family)",
+                        "font_size": "1rem",
+                        "line_height": "normal",
+                        "letter_spacing": "normal",
+                        "case": "none",
+                        "wrap": "pretty",
+                        "color": "var(--color-foreground)",
+                        "background": false,
+                        "background_color": "#00000026",
+                        "corner_radius": 0,
+                        "padding-block-start": 0,
+                        "padding-block-end": 0,
+                        "padding-inline-start": 0,
+                        "padding-inline-end": 0
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_RkMAcx"
+                  ]
+                },
                 "accordion_row_FMV8dz": {
                   "type": "_accordion-row",
                   "disabled": true,
@@ -478,6 +517,7 @@
                 "accordion_row_T8EC9a",
                 "accordion_row_bypDPJ",
                 "accordion_row_HfgbPj",
+                "accordion_row_KUTzbg",
                 "accordion_row_FMV8dz"
               ]
             }
