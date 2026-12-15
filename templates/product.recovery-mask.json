@@ -287,6 +287,7 @@
             },
             "rhode_cyr_pdp": {
               "type": "rhode-complete-your-routine",
+              "disabled": true,
               "settings": {
                 "heading": "COMPLETE YOUR ROUTINE",
                 "products": [],
