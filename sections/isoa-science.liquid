@@ -125,6 +125,10 @@
     --sci-card: #f8f7f4;
     --sci-line: rgba(42, 33, 28, 0.12);
     --sci-yellow: #ffd54f;
+    /* erha's accent trio: the chip yellow above, a deep gold for numbers and
+       underlines, and the pale yellow of its floating pill. */
+    --sci-gold: #e8ad00;
+    --sci-pale: #ffeba8;
     --sci-ink: #3d3d3d;
     --sci-text: #4a4a4a;
     --sci-muted: #5a5a5a;
@@ -151,9 +155,12 @@
   }
 
   .isoa-sci--{{ sid }} .isoa-sci__eyebrow {
-    display: block;
-    margin-bottom: 12px;
-    color: var(--sci-muted);
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--sci-yellow);
+    color: var(--sci-ink);
     font-size: 11px;
     font-weight: 700;
     line-height: 1.5;
@@ -185,6 +192,16 @@
     scroll-margin-top: calc(var(--header-group-height, 0px) + 24px);
   }
 
+  .isoa-sci--{{ sid }} .isoa-sci__row {
+    transition: background-color 0.3s ease;
+  }
+
+  @media (hover: hover) {
+    .isoa-sci--{{ sid }} .isoa-sci__row:hover {
+      background-color: rgba(255, 235, 168, 0.3);
+    }
+  }
+
   .isoa-sci--{{ sid }} .isoa-sci__row + .isoa-sci__row {
     border-top: 1px solid var(--sci-line);
   }
@@ -196,10 +213,10 @@
   }
 
   .isoa-sci--{{ sid }} .isoa-sci__num {
-    color: var(--sci-muted);
-    font-size: 12px;
+    color: var(--sci-gold);
+    font-size: 20px;
     font-weight: 700;
-    letter-spacing: 0.14em;
+    letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
   }
 
@@ -297,6 +314,12 @@
     line-height: 1.43;
     list-style: none;
     cursor: pointer;
+    transition: background-color 0.25s ease;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__more summary:hover,
+  .isoa-sci--{{ sid }} .isoa-sci__more[open] summary {
+    background: var(--sci-pale);
   }
 
   .isoa-sci--{{ sid }} .isoa-sci__more summary::-webkit-details-marker {
@@ -309,7 +332,7 @@
     flex: 0 0 28px;
     height: 28px;
     border-radius: 50%;
-    background: var(--sci-card);
+    background: var(--sci-yellow);
   }
 
   .isoa-sci--{{ sid }} .isoa-sci__more-icon::before,
@@ -347,7 +370,7 @@
   }
 
   .isoa-sci--{{ sid }} .isoa-sci__formula .isoa-sci__eyebrow {
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
 
   .isoa-sci--{{ sid }} .isoa-sci__formula-title {
@@ -376,8 +399,28 @@
     flex-direction: column;
     gap: 12px;
     padding: 24px;
+    border: 1px solid transparent;
     border-radius: 10px;
     background: var(--sci-card);
+    transition: border-color 0.25s ease, transform 0.25s ease;
+  }
+
+  @media (hover: hover) {
+    .isoa-sci--{{ sid }} .isoa-sci__ing:hover {
+      border-color: var(--sci-yellow);
+      transform: translateY(-2px);
+    }
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__ing h3::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: var(--sci-yellow);
+    vertical-align: 0.1em;
   }
 
   .isoa-sci--{{ sid }} .isoa-sci__ing h3 {
@@ -404,12 +447,15 @@
 
   .isoa-sci--{{ sid }} .isoa-sci__cta {
     margin-top: 64px;
+    padding: 56px 32px;
+    border-radius: 10px;
+    background: var(--sci-pale);
     text-align: center;
   }
 
   .isoa-sci--{{ sid }} .isoa-sci__cta-title {
     margin-bottom: 24px;
-    color: var(--sci-muted);
+    color: var(--sci-ink);
     font-size: 30px;
     font-weight: 700;
     line-height: 1.2;
@@ -424,27 +470,37 @@
   }
 
   .isoa-sci--{{ sid }} .isoa-sci__links a {
-    color: var(--sci-muted);
+    color: var(--sci-ink);
     font-size: 14px;
     font-weight: 600;
     line-height: 20px;
     text-decoration: underline;
-    text-underline-offset: 3px;
+    text-decoration-color: var(--sci-gold);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
   }
 
   .isoa-sci--{{ sid }} .isoa-sci__btn {
     display: inline-flex;
     margin-top: 24px;
     padding: 16px 40px;
+    border: 1px solid rgba(169, 67, 8, 0.16);
     border-radius: 999px;
-    background: #424242;
-    color: #faf7e0;
+    background: var(--sci-yellow);
+    color: #2a211c;
     font-size: 12px;
     font-weight: 600;
     line-height: 16px;
     letter-spacing: 0.16em;
     text-decoration: none;
     text-transform: uppercase;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__btn:hover,
+  .isoa-sci--{{ sid }} .isoa-sci__btn:focus-visible {
+    background: #424242;
+    color: var(--sci-yellow);
   }
 
   .isoa-sci--{{ sid }} .isoa-sci__float {
@@ -455,7 +511,7 @@
     padding: 14px 28px;
     border: 1px solid rgba(169, 67, 8, 0.16);
     border-radius: 999px;
-    background: rgba(255, 235, 168, 0.65);
+    background: rgba(255, 213, 79, 0.85);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     color: #2a211c;
@@ -470,6 +526,10 @@
     pointer-events: none;
     transform: translate(-50%, 150%);
     transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.5s ease;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__float:hover {
+    background: var(--sci-yellow);
   }
 
   .isoa-sci--{{ sid }} .isoa-sci__float.is-visible {
@@ -522,6 +582,7 @@
 
     .isoa-sci--{{ sid }} .isoa-sci__cta {
       margin-top: 48px;
+      padding: 40px 20px;
     }
 
     .isoa-sci--{{ sid }} .isoa-sci__float {
