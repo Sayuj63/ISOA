@@ -24,6 +24,18 @@ body {
 main#MainContent > .shopify-section + .shopify-section:not([id$="__rhode_sticky_atc"]):has(*) {
   margin-top: var(--rhode-pdp-gap);
 }
+/* Hero under the fixed header: one PDP gap below the header pill on desktop,
+   flush on mobile (the joined header + gallery, see below). Uses the header's
+   real height; --header-group-height reads a stale 60px here, which left 13px
+   on desktop and hid the gallery's top 7px under the header on mobile. */
+main#MainContent > .shopify-section:first-child {
+  margin-top: calc(var(--ss-header-height, var(--header-group-height, 0px)) + var(--rhode-pdp-gap));
+}
+@media screen and (max-width: 749px) {
+  main#MainContent > .shopify-section:first-child {
+    margin-top: var(--ss-header-height, var(--header-group-height, 0px));
+  }
+}
 /* Footer pill: its own 12px top margin (a site-wide footer setting) gives
    way to the PDP rhythm on this template only. */
 .shopify-section-group-footer-group[id*="__ss_footer_7_"] > div[class^="section-"] {

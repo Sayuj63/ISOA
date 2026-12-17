@@ -1755,6 +1755,8 @@
       header.style.setProperty('--ss-header-bar-height', `${offset}px`);
       // First-section margin-top compensation. Content's natural flow position is at `offset` (right after the announcement section). Header is fixed at top: offset, bottom: offset + header.offsetHeight. So margin-top = header.offsetHeight makes content top = offset + header.offsetHeight = header bottom. Zero gap. -vamshi
       document.documentElement.style.setProperty('--header-group-height', `${header.offsetHeight}px`);
+      // Same value under a name nothing else writes: theme.liquid's header script sets --header-group-height on <body> too (a stale 60px), and body wins for everything inside it.
+      document.documentElement.style.setProperty('--ss-header-height', `${header.getBoundingClientRect().height}px`);
       onscrollThreshold = offset;
     }
 
