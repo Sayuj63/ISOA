@@ -1,0 +1,613 @@
+{% comment %}
+  Formulation / science page, after erha.uk/science: eyebrow + title, one card
+  of numbered rows (title left, copy right, optional chip equation and
+  dropdown), a full-formula card grid, a closing call to action and a floating
+  shop button. It sits in the same grey panel as the header pill, square on
+  top so the two read as one, on the header's 40px rail.
+{% endcomment %}
+
+{%- liquid
+  assign sid = section.id
+  assign rows = section.blocks | where: 'type', 'row'
+  assign ingredients = section.blocks | where: 'type', 'ingredient'
+  assign links = section.blocks | where: 'type', 'link'
+-%}
+
+<section class="isoa-sci isoa-sci--{{ sid }}" aria-labelledby="IsoaSciTitle-{{ sid }}">
+  <div class="isoa-sci__panel">
+    <header class="isoa-sci__hero" data-isoa-sci-hero>
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="isoa-sci__eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+      <h1 id="IsoaSciTitle-{{ sid }}" class="isoa-sci__title">{{ section.settings.heading }}</h1>
+    </header>
+
+    {%- if rows.size > 0 -%}
+      <div class="isoa-sci__card">
+        {%- for block in rows -%}
+          <div class="isoa-sci__row" id="{{ block.settings.title | handle }}" {{ block.shopify_attributes }}>
+            <div class="isoa-sci__row-head">
+              <span class="isoa-sci__num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+              <h2 class="isoa-sci__row-title">{{ block.settings.title }}</h2>
+            </div>
+
+            <div class="isoa-sci__row-body">
+              {%- if block.settings.chip_1 != blank -%}
+                <div class="isoa-sci__chips">
+                  <span class="isoa-sci__chip">{{ block.settings.chip_1 }}</span>
+                  {%- if block.settings.chip_2 != blank -%}
+                    <span class="isoa-sci__op">{{ block.settings.op_1 }}</span>
+                    <span class="isoa-sci__chip">{{ block.settings.chip_2 }}</span>
+                  {%- endif -%}
+                  {%- if block.settings.chip_3 != blank -%}
+                    <span class="isoa-sci__op">{{ block.settings.op_2 }}</span>
+                    <span class="isoa-sci__chip isoa-sci__chip--result">{{ block.settings.chip_3 }}</span>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+              {%- if block.settings.chips_label != blank -%}
+                <p class="isoa-sci__label">{{ block.settings.chips_label }}</p>
+              {%- endif -%}
+
+              {%- if block.settings.dropdown -%}
+                <details class="isoa-sci__more">
+                  <summary>
+                    <span>{{ block.settings.lead }}</span>
+                    <span class="isoa-sci__more-icon" aria-hidden="true"></span>
+                  </summary>
+                  <div class="isoa-sci__more-panel isoa-sci__copy">{{ block.settings.body }}</div>
+                </details>
+              {%- else -%}
+                {%- if block.settings.lead != blank -%}
+                  <p class="isoa-sci__lead">{{ block.settings.lead }}</p>
+                {%- endif -%}
+                <div class="isoa-sci__copy">{{ block.settings.body }}</div>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if ingredients.size > 0 -%}
+      <div class="isoa-sci__formula">
+        {%- if section.settings.formula_eyebrow != blank -%}
+          <span class="isoa-sci__eyebrow">{{ section.settings.formula_eyebrow }}</span>
+        {%- endif -%}
+        <h2 class="isoa-sci__formula-title">{{ section.settings.formula_heading }}</h2>
+        {%- if section.settings.formula_sub != blank -%}
+          <p class="isoa-sci__label">{{ section.settings.formula_sub }}</p>
+        {%- endif -%}
+        <div class="isoa-sci__grid">
+          {%- for block in ingredients -%}
+            <div class="isoa-sci__ing" {{ block.shopify_attributes }}>
+              <div>
+                <h3>{{ block.settings.title }}</h3>
+                {%- if block.settings.label != blank -%}
+                  <p class="isoa-sci__ing-label">{{ block.settings.label }}</p>
+                {%- endif -%}
+              </div>
+              {%- if block.settings.text != blank -%}
+                <p class="isoa-sci__ing-text">{{ block.settings.text }}</p>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    <div class="isoa-sci__cta" data-isoa-sci-cta>
+      {%- if section.settings.cta_heading != blank -%}
+        <h2 class="isoa-sci__cta-title">{{ section.settings.cta_heading }}</h2>
+      {%- endif -%}
+      {%- if links.size > 0 -%}
+        <div class="isoa-sci__links">
+          {%- for block in links -%}
+            <a href="{{ block.settings.href }}" {{ block.shopify_attributes }}>{{ block.settings.label }} &rarr;</a>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a class="isoa-sci__btn" href="{{ section.settings.button_link }}">{{ section.settings.button_label }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if section.settings.floating_button and section.settings.button_label != blank -%}
+    <a class="isoa-sci__float" href="{{ section.settings.button_link }}" data-isoa-sci-float tabindex="-1" aria-hidden="true">{{ section.settings.button_label }}</a>
+  {%- endif -%}
+</section>
+
+<style>
+  .isoa-sci--{{ sid }} {
+    --sci-panel: var(--ss-header-pill-background, #f1f0ed);
+    /* erha's card sits a step lighter than its page; same step off our panel. */
+    --sci-card: #f8f7f4;
+    --sci-line: rgba(42, 33, 28, 0.12);
+    --sci-yellow: #ffd54f;
+    --sci-ink: #3d3d3d;
+    --sci-text: #4a4a4a;
+    --sci-muted: #5a5a5a;
+    padding: 0 var(--page-margin, 40px);
+    color: var(--sci-text);
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__panel {
+    max-width: calc(var(--page-width, 2480px) - var(--page-margin, 40px) * 2);
+    margin-inline: auto;
+    /* Inline padding matches the header pill's, so the title starts under SHOP
+       and the card's edges line up with the nav links. Square top: the panel
+       continues the header pill, which has no bottom radius off the homepage. */
+    padding: 72px 48px 100px;
+    border-radius: 0 0 10px 10px;
+    background: var(--sci-panel);
+  }
+
+  .isoa-sci--{{ sid }} :is(h1, h2, h3, p) {
+    margin: 0;
+    color: inherit;
+    text-transform: none;
+    font-style: normal;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__eyebrow {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--sci-muted);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__title {
+    max-width: 768px;
+    color: var(--sci-muted);
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__card {
+    margin-top: 40px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--sci-card);
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    padding: 32px;
+    scroll-margin-top: calc(var(--header-group-height, 0px) + 24px);
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__row + .isoa-sci__row {
+    border-top: 1px solid var(--sci-line);
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__row-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__num {
+    color: var(--sci-muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__row-title {
+    color: var(--sci-ink);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.375;
+    letter-spacing: -0.025em;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__copy p,
+  .isoa-sci--{{ sid }} .isoa-sci__copy li {
+    font-size: 15px;
+    line-height: 1.625;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__copy p + p,
+  .isoa-sci--{{ sid }} .isoa-sci__copy p + ul,
+  .isoa-sci--{{ sid }} .isoa-sci__copy ul + p {
+    margin-top: 12px;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__copy strong {
+    color: var(--sci-ink);
+    font-weight: 600;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__copy a {
+    color: var(--sci-ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--sci-yellow);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__lead {
+    margin-bottom: 12px;
+    color: var(--sci-ink);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.43;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__chip {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--sci-panel);
+    color: var(--sci-ink);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__chip--result {
+    background: var(--sci-yellow);
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__op {
+    color: var(--sci-muted);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__label {
+    margin-bottom: 12px;
+    color: var(--sci-muted);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__more summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: var(--sci-panel);
+    color: var(--sci-ink);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.43;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__more summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Plus that loses its upright when open, on a card-coloured disc. */
+  .isoa-sci--{{ sid }} .isoa-sci__more-icon {
+    position: relative;
+    flex: 0 0 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--sci-card);
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__more-icon::before,
+  .isoa-sci--{{ sid }} .isoa-sci__more-icon::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 1.5px;
+    background: var(--sci-ink);
+    transform: translate(-50%, -50%);
+    transition: transform 0.25s ease;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__more-icon::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__more[open] .isoa-sci__more-icon::after {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__more-panel {
+    margin-top: 16px;
+    padding: 20px;
+    border-radius: 10px;
+    background: var(--sci-panel);
+  }
+
+  /* Lines up with the row content inside the card above, as on erha. */
+  .isoa-sci--{{ sid }} .isoa-sci__formula {
+    margin-top: 56px;
+    padding-inline: 32px;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__formula .isoa-sci__eyebrow {
+    margin-bottom: 8px;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__formula-title {
+    color: var(--sci-ink);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__formula .isoa-sci__label {
+    margin: 8px 0 0;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__ing {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    border-radius: 10px;
+    background: var(--sci-card);
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__ing h3 {
+    color: var(--sci-ink);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__ing-label {
+    margin-top: 6px;
+    color: var(--sci-muted);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__ing-text {
+    font-size: 12px;
+    line-height: 1.625;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__cta {
+    margin-top: 64px;
+    text-align: center;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__cta-title {
+    margin-bottom: 24px;
+    color: var(--sci-muted);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__links a {
+    color: var(--sci-muted);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__btn {
+    display: inline-flex;
+    margin-top: 24px;
+    padding: 16px 40px;
+    border-radius: 999px;
+    background: #424242;
+    color: #faf7e0;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.16em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__float {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 30;
+    padding: 14px 28px;
+    border: 1px solid rgba(169, 67, 8, 0.16);
+    border-radius: 999px;
+    background: rgba(255, 235, 168, 0.65);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    color: #2a211c;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: -0.025em;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 150%);
+    transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.5s ease;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__float.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+  }
+
+  @media screen and (max-width: 749px) {
+    .isoa-sci--{{ sid }} {
+      padding-inline: 16px;
+    }
+
+    /* The phone header pill insets its icons 8px; title and card follow. */
+    .isoa-sci--{{ sid }} .isoa-sci__panel {
+      padding: 40px 8px 64px;
+    }
+
+    .isoa-sci--{{ sid }} .isoa-sci__formula {
+      padding-inline: 20px;
+    }
+
+    .isoa-sci--{{ sid }} .isoa-sci__card {
+      margin-top: 28px;
+    }
+
+    .isoa-sci--{{ sid }} .isoa-sci__row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      padding: 24px 20px;
+    }
+
+    .isoa-sci--{{ sid }} .isoa-sci__copy p,
+    .isoa-sci--{{ sid }} .isoa-sci__copy li {
+      font-size: 14px;
+    }
+
+    .isoa-sci--{{ sid }} .isoa-sci__formula {
+      margin-top: 40px;
+    }
+
+    .isoa-sci--{{ sid }} .isoa-sci__formula-title,
+    .isoa-sci--{{ sid }} .isoa-sci__cta-title {
+      font-size: 24px;
+    }
+
+    .isoa-sci--{{ sid }} .isoa-sci__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .isoa-sci--{{ sid }} .isoa-sci__cta {
+      margin-top: 48px;
+    }
+
+    .isoa-sci--{{ sid }} .isoa-sci__float {
+      bottom: 16px;
+      padding: 12px 24px;
+      font-size: 16px;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    var root = document.querySelector('.isoa-sci--{{ sid }}');
+    var float = root && root.querySelector('[data-isoa-sci-float]');
+    if (!float || !('IntersectionObserver' in window)) return;
+    // Shown once the title has scrolled away, hidden again at the page's own
+    // shop button so the two never sit on screen together.
+    var heroGone = false;
+    var ctaShown = false;
+    var update = function () {
+      var on = heroGone && !ctaShown;
+      float.classList.toggle('is-visible', on);
+      float.setAttribute('aria-hidden', on ? 'false' : 'true');
+      float.tabIndex = on ? 0 : -1;
+    };
+    new IntersectionObserver(function (e) { heroGone = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; update(); })
+      .observe(root.querySelector('[data-isoa-sci-hero]'));
+    new IntersectionObserver(function (e) { ctaShown = e[0].isIntersecting; update(); })
+      .observe(root.querySelector('[data-isoa-sci-cta]'));
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Science page",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The formula" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The science" },
+    { "type": "header", "content": "Full formula" },
+    { "type": "text", "id": "formula_eyebrow", "label": "Eyebrow", "default": "Full formula" },
+    { "type": "text", "id": "formula_heading", "label": "Heading", "default": "Everything in the formulation." },
+    { "type": "text", "id": "formula_sub", "label": "Small caps line under the heading" },
+    { "type": "header", "content": "Closing" },
+    { "type": "text", "id": "cta_heading", "label": "Heading" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop now" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "checkbox", "id": "floating_button", "label": "Floating shop button while scrolling", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Numbered row",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Row title." },
+        { "type": "text", "id": "lead", "label": "Bold first line", "info": "With the dropdown on, this is the dropdown's label." },
+        { "type": "checkbox", "id": "dropdown", "label": "Put the text in a dropdown", "default": false },
+        { "type": "richtext", "id": "body", "label": "Text", "default": "<p>Row copy goes here.</p>" },
+        { "type": "header", "content": "Chip equation", "info": "Optional. The third chip is yellow." },
+        { "type": "text", "id": "chip_1", "label": "Chip 1" },
+        { "type": "text", "id": "op_1", "label": "Sign after chip 1", "default": "+" },
+        { "type": "text", "id": "chip_2", "label": "Chip 2" },
+        { "type": "text", "id": "op_2", "label": "Sign after chip 2", "default": "=" },
+        { "type": "text", "id": "chip_3", "label": "Chip 3 (yellow)" },
+        { "type": "text", "id": "chips_label", "label": "Small caps line under the chips" }
+      ]
+    },
+    {
+      "type": "ingredient",
+      "name": "Formula card",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Ingredient" },
+        { "type": "text", "id": "label", "label": "Small caps line" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    },
+    {
+      "type": "link",
+      "name": "Closing link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Read more" },
+        { "type": "text", "id": "href", "label": "Link", "info": "A page URL, or #row-title to jump to a row (the row's title, lower case, spaces as dashes).", "default": "#" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Science page" }],
+  "enabled_on": { "templates": ["page"] }
+}
+{% endschema %}

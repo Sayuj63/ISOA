@@ -1,0 +1,172 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "isoa-science",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "title": "Meet hydrocolloid.",
+            "body": "<p>Hydrocolloid is a moisture-absorbing material used in protective wound dressings and blemish patches. It has been used in wound care for decades for its ability to absorb fluid and form a soft gel.</p><p>When it comes into contact with moisture, hydrocolloid absorbs fluid from the covered area, creating a gel-like layer that helps protect the skin.</p><p>It's a well-established technology with a straightforward purpose: absorption and protection.</p>"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "title": "Why full-face coverage?",
+            "body": "<p>Breakouts don't always appear one at a time. Traditional pimple patches are designed to cover individual spots, requiring multiple applications across different areas.</p><p>We wanted to rethink that approach.</p><p>Our two-piece design brings hydrocolloid coverage to the upper and lower face, making it easier to cover multiple breakout-prone areas in one application.</p><p>The same familiar technology. A more considered approach to coverage.</p>"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "title": "Hydrocolloid, in action.",
+            "lead": "Two-piece full-face coverage.",
+            "body": "<p>Hydrocolloid works through moisture absorption. As it takes in fluid from the covered area, it forms a soft gel.</p><p>You may notice the material turning white or opaque during wear. This is a normal part of the absorption process.</p><p>Beyond absorption, the patch creates a physical barrier between your skin and external contact, helping protect covered blemishes and discourage picking.</p><p>Absorption meets protection, in one application.</p>"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "title": "A formula with a purpose.",
+            "body": "<p>We believe good formulations don't need unnecessary complexity.</p><p>Our formulation combines hydrocolloid with polyisobutene and cellulose gum. Each ingredient has a specific role in creating the patch material, supporting its structure and helping it adhere to the skin.</p><p>No added fragrance. No unnecessary extras.</p><p>Just three listed ingredients, each serving a purpose.</p>"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "title": "Designed to stay. Made to protect.",
+            "lead": "Recommended wear time: 6–8 hours.",
+            "body": "<p>A hydrocolloid patch works passively while it is in contact with the covered area.</p><p>As it absorbs moisture, the material gradually forms a gel-like layer. The patch also provides a physical covering that helps minimise external contact and discourages habitual touching and picking.</p><p>No active steps required. Just apply, wear and remove.</p>"
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "title": "Two pieces. Thoughtful coverage.",
+            "chip_1": "Upper piece: Forehead and nose",
+            "op_1": "+",
+            "chip_2": "Lower piece: Cheeks and chin",
+            "op_2": "=",
+            "chip_3": "Upper and lower face",
+            "chips_label": "Full-face application, made more straightforward.",
+            "body": "<p>The two-piece format follows the natural layout of your face, allowing you to cover multiple breakout-prone areas without placing individual patches one by one.</p><p>One considered design. Coverage across the face.</p>"
+          }
+        },
+        "row_7": {
+          "type": "row",
+          "settings": {
+            "title": "Hydrocolloid, under the microscope.",
+            "lead": "The science behind the material.",
+            "dropdown": true,
+            "body": "<p>Hydrocolloid belongs to a category of materials known for their moisture-management properties.</p><p>When exposed to fluid, its absorbent components take up moisture and form a hydrated gel. This gel formation is central to how hydrocolloid dressings manage fluid at the skin's surface.</p><p>The resulting covering helps maintain a protected environment over the application area while reducing direct external contact.</p><p>This is why hydrocolloid has an established place in protective wound dressings and has also become widely used in blemish patches.</p><p>At ISOUA, we've taken this familiar material and rethought how it is applied: extending individual spot coverage into a two-piece, full-face format.</p>"
+          }
+        },
+        "card_1": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Hydrocolloid",
+            "text": "A moisture-absorbing material that takes up fluid and forms a soft gel-like layer, helping create a protective covering over the skin."
+          }
+        },
+        "card_2": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Polyisobutene",
+            "text": "A polymer-based formulation ingredient that contributes to the adhesive properties of the patch, helping it stay in place during wear."
+          }
+        },
+        "card_3": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Cellulose Gum",
+            "text": "A cellulose-derived ingredient that supports the structure and consistency of the formulation."
+          }
+        },
+        "card_4": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Format",
+            "label": "Two-piece full-face coverage — upper and lower face."
+          }
+        },
+        "card_5": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Recommended wear time",
+            "label": "6–8 hours."
+          }
+        },
+        "card_6": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Fragrance",
+            "label": "No added fragrance."
+          }
+        },
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Meet hydrocolloid",
+            "href": "#meet-hydrocolloid"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Why full-face coverage?",
+            "href": "#why-full-face-coverage"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Hydrocolloid, under the microscope",
+            "href": "#hydrocolloid-under-the-microscope"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6",
+        "row_7",
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4",
+        "card_5",
+        "card_6",
+        "link_1",
+        "link_2",
+        "link_3"
+      ],
+      "settings": {
+        "eyebrow": "The formula",
+        "heading": "The Science: Full-Face Hydrocolloid Technology",
+        "formula_eyebrow": "Full formula",
+        "formula_heading": "Everything in the formulation.",
+        "formula_sub": "",
+        "cta_heading": "Established technology. Reconsidered coverage.",
+        "button_label": "Shop recovery mask",
+        "button_link": "shopify://products/recovery-mask",
+        "floating_button": true
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
