@@ -67,7 +67,8 @@
 
   .isoa-pdp-trust-{{ section.id }} .isoa-pdp-trust__inner {
     max-width: min(calc(var(--page-width) - var(--page-margin) * 2), calc(100% - var(--page-margin) * 2));
-    margin: 16px auto 0;
+    /* No top margin: the PDP's section gap (rhode-pdp.css) already spaces it. */
+    margin: 0 auto;
     padding: 28px 32px 0;
     border-radius: 10px;
     background: #f1f0ed;
@@ -164,7 +165,6 @@
 
   @media (max-width: 749px) {
     .isoa-pdp-trust-{{ section.id }} .isoa-pdp-trust__inner {
-      margin-top: 12px;
       padding: 20px 16px 0;
     }
 

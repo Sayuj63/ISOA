@@ -8,6 +8,21 @@ For inquiries or permissions, contact daniel@section.store
 ---------------------------------------------------------
 {% endcomment %}
 
+{%- liquid
+  # Every picked product unpublished or deleted and no collection: output
+  # nothing, so the empty slider takes no section gap.
+  assign fc6_has_items = false
+  if section.settings.collection != blank and section.settings.collection.products_count > 0
+    assign fc6_has_items = true
+  endif
+  for block in section.blocks
+    if block.settings.product != blank
+      assign fc6_has_items = true
+    endif
+  endfor
+-%}
+{%- if fc6_has_items -%}
+
 <link
   rel="stylesheet"
   href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
@@ -1100,6 +1115,8 @@ For inquiries or permissions, contact daniel@section.store
      document.addEventListener('shopify:section:load', initScrollingProducts);
   }
 </script>
+
+{%- endif -%}
 
 {% schema %}
   {

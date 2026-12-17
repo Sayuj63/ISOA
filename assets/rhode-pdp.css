@@ -19,7 +19,9 @@ body {
 }
 /* The sticky add-to-cart section is position: fixed inside a zero-height
    wrapper; spacing that wrapper would only add dead space above the footer. */
-main#MainContent > .shopify-section + .shopify-section:not([id$="__rhode_sticky_atc"]) {
+/* :has(*) skips sections that rendered nothing (e.g. a cross-sell whose
+   products are all unpublished), so they leave no extra gap. */
+main#MainContent > .shopify-section + .shopify-section:not([id$="__rhode_sticky_atc"]):has(*) {
   margin-top: var(--rhode-pdp-gap);
 }
 /* Footer pill: its own 12px top margin (a site-wide footer setting) gives
