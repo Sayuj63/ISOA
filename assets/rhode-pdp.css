@@ -994,13 +994,6 @@ main#MainContent {
     padding-top: 8px !important;
   }
 
-  /* 11 · ss-featured-products-4 — mobile step title. Section CSS hardcodes
-     `.featured-title font-weight: 700` producing chunky bold. Rhode's
-     equivalent is 26.38px w400. Override weight (size handled via JSON). */
-  main#MainContent [class^="featured-title-"] {
-    font-weight: 400 !important;
-  }
-
   /* 11.05 · Application section mobile layout — one unified grey card that
      holds 2 thumbs + wide main + step text. Outer wrapper carries the beige
      background + radius; children stay transparent/radius-less so the card
@@ -1077,11 +1070,8 @@ main#MainContent {
   main#MainContent [class^="featured-mobile-eyebrow-"] {
     margin: 0 0 12px;
     padding-inline: 12px;
-    font-size: 12px !important;
-    letter-spacing: 0.3px !important;
     text-transform: uppercase !important;
     color: #67645e !important;
-    font-weight: 700 !important;
   }
   main#MainContent [class^="featured-mobile-track-"] {
     display: flex;
@@ -1101,10 +1091,6 @@ main#MainContent {
   main#MainContent [class^="featured-mobile-step-title-"] {
     max-width: calc(100% - 56px);
     margin: 0;
-    font-size: 26px;
-    font-weight: 300;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
     color: #67645e;
   }
   main#MainContent [class^="featured-mobile-step-number-"] {
@@ -1236,9 +1222,6 @@ main#MainContent .product-details .accordion .icon-plus path {
    display face (DM Sans 800, same as the product name). */
 main#MainContent .ss-whats-inside-content .ss-side-title,
 main#MainContent .ss-whats-inside-content .ss-heading {
-  font-family: 'DM Sans', var(--font-heading--family);
-  font-weight: 800;
-  letter-spacing: -0.03em;
   color: #67645e;
 }
 main#MainContent .ss-whats-inside-content .ss-heading {
@@ -1294,9 +1277,6 @@ main#MainContent .ss-side-title--on-image {
     display: block;
     top: 20px;
     left: 20px;
-    font-family: 'DM Sans', var(--font-heading--family);
-    font-weight: 800;
-    letter-spacing: -0.03em;
     color: #ffffff;
     filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.35));
   }

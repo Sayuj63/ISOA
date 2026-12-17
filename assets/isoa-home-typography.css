@@ -364,12 +364,36 @@ body footer [class*="footer-newsletter-submit-"] {
 }
 
 /* =============================================================================
-   Rhode PDP — compact SF hierarchy, tuned section by section
+   Rhode PDP — one type system, taken from the hero
    -----------------------------------------------------------------------------
-   Each feature keeps its own visual role: small utility copy, readable body
-   copy, restrained section headings, and a larger animated result statement.
-   These selectors intentionally target the active custom PDP section IDs only.
+   The hero sets the scale and every section below reuses it, so the page
+   reads as one font:
+     heading — the product title's 800 weight and tight tracking, a size down
+     sub     — the same at card-heading size
+     label   — the accordion's 700 small caps tracking
+     body    — the description's size and 1.6 line height
+   Each role's size is set once per breakpoint in the custom properties.
+   Display type keeps its own size on purpose: the title, the result words,
+   the percentages, the packaging side tab and the icon captions.
+   Selectors match any instance of a section ([id*=]), not a single id, so a
+   section re-added in the editor keeps its type.
    ============================================================================= */
+body.template-product main#MainContent {
+  --pdp-heading: 32px;
+  --pdp-sub: 24px;
+  --pdp-label: 14px;
+  --pdp-body: 12px;
+}
+
+@media screen and (max-width: 749px) {
+  body.template-product main#MainContent {
+    --pdp-heading: 24px;
+    --pdp-sub: 20px;
+    --pdp-label: 12px;
+    --pdp-body: 11px;
+  }
+}
+
 body.template-product main#MainContent .shopify-section :where(
   h1, h2, h3, h4, h5, h6, p, a, button, label, input, textarea, select,
   option, small, strong, em, b, span
@@ -377,7 +401,7 @@ body.template-product main#MainContent .shopify-section :where(
   font-family: var(--isoa-site-font) !important;
 }
 
-/* Product information: title, routine cards, and accordion controls. */
+/* Hero — the reference. */
 body.template-product main#MainContent [id$="__main"] .product-details > .group-block > .group-block-content > .text-block > h1 {
   font-family: var(--isoa-site-font) !important;
   font-size: 44px !important;
@@ -385,135 +409,123 @@ body.template-product main#MainContent [id$="__main"] .product-details > .group-
 }
 
 body.template-product [id$="__main"] .product-details .group-block .group-block .text-block > h1,
-body.template-product [id$="__main"] .product-details .group-block .group-block .text-block > h2 {
-  font-size: 12px !important;
+body.template-product [id$="__main"] .product-details .group-block .group-block .text-block > h2,
+body.template-product [id$="__main"] :is(.rh-cyr__title, .rh-cyr__desc, .rh-cyr__price, .rh-cyr__select-btn) {
+  font-size: var(--pdp-body) !important;
 }
 
 body.template-product [id$="__main"] .rh-cyr__heading {
-  font-size: 14px !important;
-}
-
-body.template-product [id$="__main"] :is(.rh-cyr__title, .rh-cyr__desc, .rh-cyr__price, .rh-cyr__select-btn) {
-  font-size: 12px !important;
+  font-size: var(--pdp-label) !important;
 }
 
 body.template-product [id$="__main"] .product-details .accordion .details__header {
   min-height: 46px;
   padding-block: 12px;
-  font-size: 14px !important;
+  font-size: var(--pdp-label) !important;
 }
 
-/* Social gallery: quiet editorial heading. */
-body.template-product [id$="__ss_slider_5_m7VKpN"] h2 {
-  font-size: 20px !important;
+/* Section headings. */
+body.template-product main#MainContent :is(
+  [id*="__ss_slider_5_"] h2,
+  [id*="__ss_image_split_row_"] [class^="feature-heading-"],
+  [id*="__ss_image_split_row_"] [class^="feature-heading-"] *,
+  [id*="__ss_whats_inside_"] .ss-side-title,
+  [id*="__ss_packaging_"] h2,
+  .rh-otg__title,
+  .rh-faq__title
+) {
+  font-size: var(--pdp-heading) !important;
+  font-weight: 800 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.025em !important;
 }
 
-/* Clinically proven split: statement first, attributes second. */
-body.template-product [id$="__ss_image_split_row_TniKMq"] [class^="feature-heading-"] {
-  font-size: 32px !important;
+/* Card headings: application steps, what's inside, prep, clinical tabs. */
+body.template-product main#MainContent :is(
+  [id*="__ss_featured_products_4_"] [class*="featured-title-desktop-"],
+  [id*="__ss_featured_products_4_"] [class^="featured-mobile-step-title-"],
+  [id*="__ss_whats_inside_"] .ss-heading,
+  [class^="rh-prep-title-"],
+  [class^="rh-clin-tab-"]
+) {
+  font-size: var(--pdp-sub) !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.025em !important;
 }
 
-body.template-product [id$="__ss_image_split_row_TniKMq"] :is([class^="feature-label-"], [class^="feature-value-"]) {
-  font-size: 14px !important;
+/* Small caps labels, at the accordion's size and tracking. */
+body.template-product main#MainContent :is(
+  .isoa-pdp-trust__eyebrow,
+  .isoa-pdp-trust__value,
+  [id*="__ss_image_split_row_"] [class^="feature-label-"],
+  [id*="__ss_targetting_animation_"] .rh-top-heading,
+  [id*="__ss_featured_products_4_"] [class^="featured-text-"] p,
+  [id*="__ss_featured_products_4_"] [class^="featured-mobile-eyebrow-"],
+  [class^="rh-clin-consumer-label-"],
+  [class^="rh-clin-stat-"] span,
+  .rh-otg__product,
+  [class^="rh-prep-subtitle-"],
+  [class^="rh-prep-row-label-"],
+  .rh-faq__q
+) {
+  font-size: var(--pdp-label) !important;
+  letter-spacing: 0.02em !important;
 }
 
-/* Animated result words remain the largest feature type on the page. */
-body.template-product [id$="__ss_targetting_animation_Wqer7m"] .rh-top-heading {
-  font-size: 14px !important;
+body.template-product main#MainContent [id*="__ss_featured_products_4_"] :is([class^="featured-text-"] p, [class^="featured-mobile-eyebrow-"]) {
+  font-weight: 700 !important;
 }
 
-body.template-product [id$="__ss_targetting_animation_Wqer7m"] .rh-text-inner {
+/* Body copy, at the hero description's size and line height. */
+body.template-product main#MainContent :is(
+  [id*="__ss_image_split_row_"] [class^="feature-value-"],
+  [id*="__ss_whats_inside_"] :is(.ss-text, .ss-top-text, .ss-whats-inside-content p),
+  .rh-otg__subtitle,
+  .rh-otg__desc,
+  [id*="__ss_packaging_"] :is(.packaging-description, .packaging-material, h4, p),
+  [class^="rh-prep-row-content-"],
+  .rh-faq__sub,
+  .rh-faq__a
+) {
+  font-size: var(--pdp-body) !important;
+  line-height: 1.6 !important;
+  letter-spacing: 0 !important;
+}
+
+/* Display type: own sizes, the title's weight and tracking. */
+body.template-product [id*="__ss_targetting_animation_"] .rh-text-inner {
   font-family: var(--isoa-site-font) !important;
   font-size: 52px !important;
 }
 
-/* Application carousel: light step copy with compact eyebrow. */
-body.template-product main#MainContent [id$="__ss_featured_products_4_ycPmw7"] [class^="featured-text-"] p {
-  font-size: 12px !important;
-}
-
-body.template-product main#MainContent [id$="__ss_featured_products_4_ycPmw7"] [class^="featured-title-desktop-"],
-body.template-product main#MainContent [id$="__ss_featured_products_4_ycPmw7"] [class*=" featured-title-desktop-"] {
+body.template-product [id*="__rhode_clinical_results_"] [class^="rh-clin-stat-"] strong {
   font-size: 32px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
 }
 
-body.template-product main#MainContent [id$="__ss_featured_products_4_ycPmw7"] [class^="featured-title-desktop-"]::before,
-body.template-product main#MainContent [id$="__ss_featured_products_4_ycPmw7"] [class*=" featured-title-desktop-"]::before {
-  font-size: 13px !important;
-}
-
-/* What's inside: vertical label, ingredient headings, and supporting copy. */
-body.template-product [id$="__ss_whats_inside_8w8VfA"] .ss-side-title {
-  font-family: var(--isoa-site-font) !important;
-  font-size: 28px !important;
-}
-
-body.template-product [id$="__ss_whats_inside_8w8VfA"] .ss-heading {
-  font-family: var(--isoa-site-font) !important;
-  font-size: 26px !important;
-}
-
-body.template-product [id$="__ss_whats_inside_8w8VfA"] .ss-top-text {
-  font-size: 12px !important;
-}
-
-body.template-product [id$="__ss_whats_inside_8w8VfA"] .ss-text {
-  font-size: 14px !important;
-}
-
-/* Clinical results: compact labels with the percentages still dominant. */
-body.template-product [id$="__rhode_clinical_results_new"] [class^="rh-clin-consumer-label-"] {
-  font-size: 13px !important;
-}
-
-body.template-product [id$="__rhode_clinical_results_new"] [class^="rh-clin-stat-"] strong {
-  font-size: 32px !important;
-}
-
-body.template-product [id$="__rhode_clinical_results_new"] [class^="rh-clin-stat-"] span {
-  font-size: 14px !important;
-}
-
-body.template-product [id$="__rhode_clinical_results_new"] [class^="rh-clin-footnote-"] {
+body.template-product [id*="__rhode_clinical_results_"] [class^="rh-clin-footnote-"] {
   font-size: 11px !important;
 }
 
-body.template-product [id$="__rhode_clinical_results_new"] [class^="rh-clin-tab-"] {
-  font-size: 20px !important;
-}
-
-/* On the go: medium feature heading, compact product details and nav labels. */
-body.template-product [id$="__rhode_pdp_on_the_go"] .rh-otg__title {
-  font-size: 28px !important;
-}
-
-body.template-product [id$="__rhode_pdp_on_the_go"] .rh-otg__subtitle,
-body.template-product [id$="__rhode_pdp_on_the_go"] .rh-otg__product {
-  font-size: 14px !important;
-}
-
-body.template-product [id$="__rhode_pdp_on_the_go"] .rh-otg__desc,
-body.template-product [id$="__rhode_pdp_on_the_go"] .rh-otg__circle {
+body.template-product main#MainContent [id*="__ss_featured_products_4_"] [class^="featured-title-desktop-"]::before,
+body.template-product main#MainContent [id*="__ss_featured_products_4_"] [class*=" featured-title-desktop-"]::before {
   font-size: 13px !important;
 }
 
-body.template-product [id$="__rhode_pdp_on_the_go"] .rh-otg__label {
+body.template-product .rh-otg__circle {
+  font-size: 13px !important;
+}
+
+body.template-product .rh-otg__label {
   font-size: 12px !important;
 }
 
-/* Packaging: reduced copy while preserving the vertical tab treatment. */
-body.template-product [id$="__ss_packaging_cUBeaP"] h2 {
-  font-size: 28px !important;
-}
-
-body.template-product [id$="__ss_packaging_cUBeaP"] :is(.packaging-description, .packaging-material, h4, p) {
-  font-size: 14px !important;
-}
-
-/* The side strip's small "CLICK HERE" prompt keeps its own 13px. */
-body.template-product [id$="__ss_packaging_cUBeaP"] [class*="vertical"] span,
-body.template-product [id$="__ss_packaging_cUBeaP"] .packaging-vertical-text span,
-body.template-product [id$="__ss_packaging_cUBeaP"] .packaging-side-text span:not(.packaging-side-text__cta) {
+/* The packaging side tab is a big rotated label, not copy. */
+body.template-product [id*="__ss_packaging_"] [class*="vertical"] span,
+body.template-product [id*="__ss_packaging_"] .packaging-vertical-text span,
+body.template-product [id*="__ss_packaging_"] .packaging-side-text span:not(.packaging-side-text__cta) {
   font-size: 28px !important;
 }
 
@@ -522,108 +534,25 @@ body.template-product [id$="__ss_packaging_cUBeaP"] .packaging-side-text span:no
     font-size: 32px !important;
   }
 
-  body.template-product [id$="__main"] .product-details .group-block .group-block .text-block > h1,
-  body.template-product [id$="__main"] .product-details .group-block .group-block .text-block > h2 {
-    font-size: 11px !important;
-  }
-
-  body.template-product [id$="__main"] .rh-cyr__heading,
-  body.template-product [id$="__main"] .product-details .accordion .details__header {
-    font-size: 12px !important;
-  }
-
-  body.template-product [id$="__main"] :is(.rh-cyr__title, .rh-cyr__desc, .rh-cyr__price, .rh-cyr__select-btn) {
-    font-size: 11px !important;
-  }
-
-  body.template-product [id$="__ss_slider_5_m7VKpN"] h2 {
-    font-size: 18px !important;
-  }
-
-  body.template-product [id$="__ss_image_split_row_TniKMq"] [class^="feature-heading-"] {
-    font-size: 20px !important;
-  }
-
-  body.template-product [id$="__ss_image_split_row_TniKMq"] [class^="feature-label-"] {
-    font-size: 11px !important;
-  }
-
-  body.template-product [id$="__ss_image_split_row_TniKMq"] [class^="feature-value-"] {
-    font-size: 12px !important;
-  }
-
-  body.template-product [id$="__ss_targetting_animation_Wqer7m"] .rh-top-heading {
-    font-size: 12px !important;
-  }
-
-  body.template-product [id$="__ss_targetting_animation_Wqer7m"] .rh-text-inner {
+  body.template-product [id*="__ss_targetting_animation_"] .rh-text-inner {
     font-size: 32px !important;
   }
 
-  body.template-product main#MainContent [id$="__ss_featured_products_4_ycPmw7"] [class^="featured-mobile-eyebrow-"] {
-    font-size: 11px !important;
-  }
-
-  body.template-product main#MainContent [id$="__ss_featured_products_4_ycPmw7"] [class^="featured-mobile-step-title-"] {
-    font-size: 22px !important;
-  }
-
-  body.template-product [id$="__ss_whats_inside_8w8VfA"] .ss-side-title,
-  body.template-product [id$="__ss_whats_inside_8w8VfA"] .ss-heading {
-    font-size: 20px !important;
-  }
-
-  body.template-product [id$="__ss_whats_inside_8w8VfA"] .ss-top-text {
-    font-size: 11px !important;
-  }
-
-  body.template-product [id$="__ss_whats_inside_8w8VfA"] .ss-text {
-    font-size: 12px !important;
-  }
-
-  body.template-product [id$="__rhode_clinical_results_new"] [class^="rh-clin-consumer-label-"] {
-    font-size: 12px !important;
-  }
-
-  body.template-product [id$="__rhode_clinical_results_new"] [class^="rh-clin-stat-"] strong {
+  body.template-product [id*="__rhode_clinical_results_"] [class^="rh-clin-stat-"] strong {
     font-size: 26px !important;
   }
 
-  body.template-product [id$="__rhode_clinical_results_new"] [class^="rh-clin-stat-"] span {
-    font-size: 12px !important;
-  }
-
-  body.template-product [id$="__rhode_clinical_results_new"] [class^="rh-clin-tab-"] {
-    font-size: 16px !important;
-  }
-
-  body.template-product [id$="__rhode_pdp_on_the_go"] .rh-otg__title {
-    font-size: 20px !important;
-  }
-
-  body.template-product [id$="__rhode_pdp_on_the_go"] :is(.rh-otg__subtitle, .rh-otg__product, .rh-otg__desc) {
-    font-size: 12px !important;
-  }
-
-  body.template-product [id$="__rhode_pdp_on_the_go"] .rh-otg__circle {
+  body.template-product .rh-otg__circle {
     font-size: 11px !important;
   }
 
-  body.template-product [id$="__rhode_pdp_on_the_go"] .rh-otg__label {
+  body.template-product .rh-otg__label {
     font-size: 10px !important;
   }
 
-  body.template-product [id$="__ss_packaging_cUBeaP"] h2 {
-    font-size: 20px !important;
-  }
-
-  body.template-product [id$="__ss_packaging_cUBeaP"] :is(.packaging-description, .packaging-material, h4, p) {
-    font-size: 12px !important;
-  }
-
-  body.template-product [id$="__ss_packaging_cUBeaP"] [class*="vertical"] span,
-  body.template-product [id$="__ss_packaging_cUBeaP"] .packaging-vertical-text span,
-  body.template-product [id$="__ss_packaging_cUBeaP"] .packaging-side-text span:not(.packaging-side-text__cta) {
+  body.template-product [id*="__ss_packaging_"] [class*="vertical"] span,
+  body.template-product [id*="__ss_packaging_"] .packaging-vertical-text span,
+  body.template-product [id*="__ss_packaging_"] .packaging-side-text span:not(.packaging-side-text__cta) {
     font-size: 22px !important;
   }
 }
