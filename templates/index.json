@@ -12,6 +12,32 @@
     "hero_gVmLGg": {
       "type": "hero",
       "blocks": {
+        "text_CXyzcD": {
+          "type": "text",
+          "name": "t:names.heading",
+          "settings": {
+            "text": "<h2>WHEN SKINCARE<br/>MEETS REAL SKIN.</h2>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "color": "var(--color-foreground)",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
         "hero_tagline_text": {
           "type": "text",
           "name": "t:names.text",
@@ -42,7 +68,7 @@
           "type": "button",
           "name": "t:names.button",
           "settings": {
-            "label": "ISOUA ROUTINE",
+            "label": "SHOP THE MASK",
             "link": "shopify://collections/all",
             "open_in_new_tab": false,
             "style_class": "button",
@@ -55,6 +81,7 @@
         }
       },
       "block_order": [
+        "text_CXyzcD",
         "hero_tagline_text",
         "hero_routine_button"
       ],
@@ -83,7 +110,7 @@
         "section_width": "page-width",
         "section_height": "custom",
         "section_height_custom": 30,
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-759cdb13-ce5e-4501-bb7c-f78910d5a21b",
         "toggle_overlay": false,
         "overlay_color": "#12121266",
         "overlay_style": "solid",
