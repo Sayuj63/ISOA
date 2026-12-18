@@ -14,7 +14,7 @@
 
 .rhode-mm {
   --rhode-mm-gap: 16px;
-  --rhode-mm-card-radius: 20px;
+  --rhode-mm-card-radius: 12px;
   /* How far the panel pulls in from each edge of the header bar. 0 lines the
      panel up edge to edge with the navbar; a small value like 5px shaves that
      much off both sides while keeping the panel centred on the bar. */
@@ -288,12 +288,13 @@
 }
 
 .rhode-mm-card__media img {
+  /* Our packshots carry their own grey ground, so the photo fills the image
+     area as a rounded tile instead of floating as a grey box in the card. */
   display: block;
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
 }
 
 .rhode-mm-card__body {
@@ -326,8 +327,8 @@
    layout/theme.liquid for exactly this mark. */
 .rhode-mm-card__brand {
   position: absolute;
-  top: 18px;
-  left: 18px;
+  top: 28px;
+  left: 28px;
   z-index: 1;
   font-family: 'DM Sans', var(--font-heading--family, var(--font-body--family));
   font-size: 20px;
@@ -343,8 +344,8 @@
    card's 18px padding so it lines up with it. */
 .rhode-mm-card__badge {
   position: absolute;
-  top: 18px;
-  right: 18px;
+  top: 28px;
+  right: 28px;
   z-index: 1;
   padding: 5px 9px;
   border-radius: 999px;

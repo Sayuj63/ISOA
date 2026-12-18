@@ -36,6 +36,18 @@ main#MainContent > .shopify-section:first-child {
     margin-top: var(--ss-header-height, var(--header-group-height, 0px));
   }
 }
+/* Selected value pack in the accent yellow (the formulation page's #ffd54f),
+   with the BUY button's brown for text: the scheme's black fill made the
+   picker the darkest thing on the page. Set on the picker so only the PDP
+   changes, not every scheme-1 variant picker. */
+main#MainContent .variant-option {
+  --color-selected-variant-background: #ffd54f;
+  --color-selected-variant-border: #ffd54f;
+  --color-selected-variant-text: #4b342c;
+  --color-selected-variant-hover-background: #f5c63a;
+  --color-selected-variant-hover-border: #f5c63a;
+  --color-selected-variant-hover-text: #4b342c;
+}
 /* Footer pill: its own 12px top margin (a site-wide footer setting) gives
    way to the PDP rhythm on this template only. */
 .shopify-section-group-footer-group[id*="__ss_footer_7_"] > div[class^="section-"] {
