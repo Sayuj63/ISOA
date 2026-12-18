@@ -10,6 +10,7 @@
   assign sid = section.id
   assign rows = section.blocks | where: 'type', 'row'
   assign ingredients = section.blocks | where: 'type', 'ingredient'
+  assign facts = section.blocks | where: 'type', 'fact'
   assign links = section.blocks | where: 'type', 'link'
 -%}
 
@@ -69,7 +70,7 @@
       </div>
     {%- endif -%}
 
-    {%- if ingredients.size > 0 -%}
+    {%- if ingredients.size > 0 or facts.size > 0 -%}
       <div class="isoa-sci__formula">
         {%- if section.settings.formula_eyebrow != blank -%}
           <span class="isoa-sci__eyebrow">{{ section.settings.formula_eyebrow }}</span>
@@ -93,6 +94,16 @@
             </div>
           {%- endfor -%}
         </div>
+        {%- if facts.size > 0 -%}
+          <dl class="isoa-sci__specs">
+            {%- for block in facts -%}
+              <div class="isoa-sci__spec" {{ block.shopify_attributes }}>
+                <dt>{{ block.settings.title }}</dt>
+                <dd>{{ block.settings.value }}</dd>
+              </div>
+            {%- endfor -%}
+          </dl>
+        {%- endif -%}
       </div>
     {%- endif -%}
 
@@ -167,7 +178,7 @@
     max-width: 768px;
     color: var(--sci-muted);
     font-size: clamp(30px, 5vw, 48px);
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1.08;
     letter-spacing: -0.025em;
   }
@@ -181,7 +192,9 @@
 
   .isoa-sci--{{ sid }} .isoa-sci__row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    /* erha's split: titles in a ~37% column, copy capped at its ~640px
+       measure so lines stay readable on our wider card. */
+    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
     gap: 32px;
     padding: 32px;
     scroll-margin-top: calc(var(--header-group-height, 0px) + 24px);
@@ -189,6 +202,10 @@
 
   .isoa-sci--{{ sid }} .isoa-sci__row + .isoa-sci__row {
     border-top: 1px solid var(--sci-line);
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__row-body {
+    max-width: 640px;
   }
 
   .isoa-sci--{{ sid }} .isoa-sci__row-head {
@@ -208,7 +225,7 @@
   .isoa-sci--{{ sid }} .isoa-sci__row-title {
     color: var(--sci-ink);
     font-size: 20px;
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1.375;
     letter-spacing: -0.025em;
   }
@@ -355,7 +372,7 @@
   .isoa-sci--{{ sid }} .isoa-sci__formula-title {
     color: var(--sci-ink);
     font-size: 30px;
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1.2;
     letter-spacing: -0.025em;
   }
@@ -404,6 +421,40 @@
     line-height: 1.625;
   }
 
+  .isoa-sci--{{ sid }} .isoa-sci__specs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    margin: 12px 0 0;
+    border-radius: 10px;
+    background: var(--sci-card);
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__spec {
+    padding: 20px 24px;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__spec + .isoa-sci__spec {
+    border-left: 1px solid var(--sci-line);
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__spec dt {
+    margin-bottom: 6px;
+    color: var(--sci-muted);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .isoa-sci--{{ sid }} .isoa-sci__spec dd {
+    margin: 0;
+    color: var(--sci-ink);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
   .isoa-sci--{{ sid }} .isoa-sci__cta {
     margin-top: 64px;
     text-align: center;
@@ -413,7 +464,7 @@
     margin-bottom: 24px;
     color: var(--sci-ink);
     font-size: 30px;
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1.2;
     letter-spacing: -0.025em;
   }
@@ -532,8 +583,14 @@
       font-size: 24px;
     }
 
-    .isoa-sci--{{ sid }} .isoa-sci__grid {
+    .isoa-sci--{{ sid }} .isoa-sci__grid,
+    .isoa-sci--{{ sid }} .isoa-sci__specs {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .isoa-sci--{{ sid }} .isoa-sci__spec + .isoa-sci__spec {
+      border-left: 0;
+      border-top: 1px solid var(--sci-line);
     }
 
     .isoa-sci--{{ sid }} .isoa-sci__cta {
@@ -612,6 +669,14 @@
         { "type": "text", "id": "title", "label": "Title", "default": "Ingredient" },
         { "type": "text", "id": "label", "label": "Small caps line" },
         { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    },
+    {
+      "type": "fact",
+      "name": "Formula fact",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Label", "default": "Format" },
+        { "type": "text", "id": "value", "label": "Value", "default": "Value" }
       ]
     },
     {

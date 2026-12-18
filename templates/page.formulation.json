@@ -93,24 +93,24 @@
           }
         },
         "card_4": {
-          "type": "ingredient",
+          "type": "fact",
           "settings": {
             "title": "Format",
-            "label": "Two-piece full-face coverage — upper and lower face."
+            "value": "Two-piece full-face coverage — upper and lower face."
           }
         },
         "card_5": {
-          "type": "ingredient",
+          "type": "fact",
           "settings": {
             "title": "Recommended wear time",
-            "label": "6–8 hours."
+            "value": "6–8 hours."
           }
         },
         "card_6": {
-          "type": "ingredient",
+          "type": "fact",
           "settings": {
             "title": "Fragrance",
-            "label": "No added fragrance."
+            "value": "No added fragrance."
           }
         },
         "link_1": {
