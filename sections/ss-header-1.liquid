@@ -1562,10 +1562,12 @@
               <div class="header-mm-links-{{ section.id }}">
                 {%- assign mm_links = section.settings.mobile_links_menu -%}
                 {%- if mm_links != blank -%}
+                  {%- comment -%} Every main-menu page except SHOP, which the cards and SHOP ISOUA above already cover (it only let ABOUT through, so FORMULATION never showed on phones). {%- endcomment -%}
                   {%- for link in mm_links.links -%}
-                    {%- if link.title == 'ABOUT' or link.title == 'About' -%}
+                    {%- assign mm_title = link.title | upcase -%}
+                    {%- unless mm_title == 'SHOP' -%}
                       <a href="{{ link.url }}">{{ link.title }}</a>
-                    {%- endif -%}
+                    {%- endunless -%}
                   {%- endfor -%}
                 {%- endif -%}
                 {%- if pages['sustainability'] != blank -%}
