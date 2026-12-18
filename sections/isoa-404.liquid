@@ -1,0 +1,284 @@
+{% comment %}
+  404: "4 0 4" where the 0 is a hydrocolloid patch. It drops in and presses
+  down like a patch being sealed, its gel slowly turns milky the way real
+  hydrocolloid does as it absorbs, and pink spots drift into it on a loop.
+  All SVG + CSS (no GIF), so it stays sharp and light. Sits in the grey panel
+  flush under the header pill, on the header's rail.
+{% endcomment %}
+
+{%- assign sid = section.id -%}
+
+<section class="isoa-404 isoa-404--{{ sid }}" aria-labelledby="Isoa404Title-{{ sid }}">
+  <div class="isoa-404__panel">
+    <p class="isoa-404__code" aria-label="404">
+      <span aria-hidden="true">4</span>
+      <svg class="isoa-404__patch" viewBox="0 0 260 260" aria-hidden="true" focusable="false">
+        <g class="isoa-404__spots">
+          <circle cx="22" cy="60" r="7" style="--dx: 108px; --dy: 70px;"></circle>
+          <circle cx="238" cy="92" r="5" style="--dx: -108px; --dy: 38px; --d: 0.8s;"></circle>
+          <circle cx="52" cy="230" r="6" style="--dx: 78px; --dy: -100px; --d: 1.6s;"></circle>
+          <circle cx="226" cy="214" r="8" style="--dx: -96px; --dy: -84px; --d: 2.4s;"></circle>
+        </g>
+        <g class="isoa-404__drop">
+          <circle class="isoa-404__edge" cx="130" cy="130" r="96"></circle>
+          <circle class="isoa-404__gel" cx="130" cy="130" r="64"></circle>
+          <circle class="isoa-404__ring" cx="130" cy="130" r="80"></circle>
+          <ellipse class="isoa-404__shine" cx="98" cy="86" rx="34" ry="14" transform="rotate(-35 98 86)"></ellipse>
+        </g>
+      </svg>
+      <span aria-hidden="true">4</span>
+    </p>
+
+    <h1 id="Isoa404Title-{{ sid }}" class="isoa-404__title">{{ section.settings.heading }}</h1>
+    {%- if section.settings.text != blank -%}
+      <p class="isoa-404__text">{{ section.settings.text }}</p>
+    {%- endif -%}
+
+    <div class="isoa-404__actions">
+      {%- if section.settings.primary_label != blank -%}
+        <a class="isoa-404__btn" href="{{ section.settings.primary_link | default: routes.all_products_collection_url }}">{{ section.settings.primary_label }}</a>
+      {%- endif -%}
+      {%- if section.settings.secondary_label != blank -%}
+        <a class="isoa-404__btn isoa-404__btn--ghost" href="{{ section.settings.secondary_link | default: routes.root_url }}">{{ section.settings.secondary_label }}</a>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.ticker != blank -%}
+      {%- capture run -%}{%- for i in (1..6) -%}<span>{{ section.settings.ticker }}</span>{%- endfor -%}{%- endcapture -%}
+      <div class="isoa-404__ticker" aria-hidden="true">
+        <div class="isoa-404__ticker-track">{{ run }}{{ run }}</div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .isoa-404--{{ sid }} {
+    --ink: #67645e;
+    --spot: #e29fc8;
+    padding: 0 var(--page-margin, 40px);
+    color: var(--ink);
+  }
+
+  /* Same panel as the formulation page: the header pill's grey, square on
+     top so it continues the pill, on the header's rail. */
+  .isoa-404--{{ sid }} .isoa-404__panel {
+    position: relative;
+    max-width: calc(var(--page-width, 2480px) - var(--page-margin, 40px) * 2);
+    margin-inline: auto;
+    padding: 72px 48px 0;
+    overflow: hidden;
+    border-radius: 0 0 10px 10px;
+    background: var(--ss-header-pill-background, #f1f0ed);
+    text-align: center;
+  }
+
+  .isoa-404--{{ sid }} :is(h1, p) {
+    margin: 0;
+    color: inherit;
+    font-style: normal;
+  }
+
+  .isoa-404--{{ sid }} .isoa-404__code {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.04em;
+    font-size: clamp(120px, 24vw, 300px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .isoa-404--{{ sid }} .isoa-404__patch {
+    width: 0.92em;
+    height: 0.92em;
+    overflow: visible;
+    /* A soft contact shadow so it reads as a sticker on the page. */
+    filter: drop-shadow(0 10px 18px rgba(103, 100, 94, 0.18));
+  }
+
+  .isoa-404--{{ sid }} .isoa-404__drop {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: isoa404Drop 1s cubic-bezier(0.3, 1.4, 0.5, 1) 0.15s both;
+  }
+
+  .isoa-404--{{ sid }} .isoa-404__edge {
+    fill: rgba(255, 255, 255, 0.55);
+    stroke: rgba(103, 100, 94, 0.22);
+    stroke-width: 2;
+  }
+
+  .isoa-404--{{ sid }} .isoa-404__ring {
+    fill: none;
+    stroke: rgba(103, 100, 94, 0.12);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 7;
+  }
+
+  /* The gel turning opaque white as it absorbs, then easing back. */
+  .isoa-404--{{ sid }} .isoa-404__gel {
+    fill: #ffffff;
+    opacity: 0.2;
+    animation: isoa404Absorb 3.6s ease-in-out 1.2s infinite alternate;
+  }
+
+  .isoa-404--{{ sid }} .isoa-404__shine {
+    fill: #ffffff;
+    opacity: 0.75;
+  }
+
+  .isoa-404--{{ sid }} .isoa-404__spots circle {
+    fill: var(--spot);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: isoa404Spot 3.2s cubic-bezier(0.55, 0, 0.45, 1) calc(1.2s + var(--d, 0s)) infinite both;
+  }
+
+  .isoa-404--{{ sid }} .isoa-404__title {
+    margin-top: 8px;
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    text-transform: lowercase;
+  }
+
+  .isoa-404--{{ sid }} .isoa-404__text {
+    max-width: 420px;
+    margin: 12px auto 0;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .isoa-404--{{ sid }} .isoa-404__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  /* The PDP's BUY button. */
+  .isoa-404--{{ sid }} .isoa-404__btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 28px;
+    border: 1px solid #4b342c;
+    border-radius: 999px;
+    background: #4b342c;
+    color: #ffffff;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .isoa-404--{{ sid }} .isoa-404__btn--ghost {
+    background: transparent;
+    color: #4b342c;
+  }
+
+  .isoa-404--{{ sid }} .isoa-404__btn:hover,
+  .isoa-404--{{ sid }} .isoa-404__btn:focus-visible {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #ffffff;
+  }
+
+  .isoa-404--{{ sid }} .isoa-404__ticker {
+    margin: 72px -48px 0;
+    padding: 14px 0;
+    border-top: 1px solid rgba(103, 100, 94, 0.15);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .isoa-404--{{ sid }} .isoa-404__ticker-track {
+    display: inline-flex;
+    animation: isoa404Ticker 30s linear infinite;
+  }
+
+  .isoa-404--{{ sid }} .isoa-404__ticker span {
+    padding-right: 32px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  @keyframes isoa404Drop {
+    0% { opacity: 0; transform: translateY(-70%) rotate(-14deg); }
+    55% { opacity: 1; transform: translateY(0) rotate(3deg) scale(1.04, 0.9); }
+    75% { transform: translateY(-3%) rotate(-1deg) scale(0.98, 1.03); }
+    100% { opacity: 1; transform: none; }
+  }
+
+  @keyframes isoa404Absorb {
+    from { opacity: 0.2; }
+    to { opacity: 0.92; }
+  }
+
+  @keyframes isoa404Spot {
+    0%, 15% { opacity: 1; transform: translate(0, 0) scale(1); }
+    85%, 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
+  }
+
+  @keyframes isoa404Ticker {
+    to { transform: translateX(-50%); }
+  }
+
+  @media screen and (max-width: 749px) {
+    .isoa-404--{{ sid }} {
+      padding-inline: 16px;
+    }
+
+    .isoa-404--{{ sid }} .isoa-404__panel {
+      padding: 48px 20px 0;
+    }
+
+    .isoa-404--{{ sid }} .isoa-404__btn {
+      font-size: 12px;
+    }
+
+    .isoa-404--{{ sid }} .isoa-404__ticker {
+      margin: 48px -20px 0;
+    }
+  }
+
+  /* No motion: the finished state, patch sealed and gel absorbed. */
+  @media (prefers-reduced-motion: reduce) {
+    .isoa-404--{{ sid }} :is(.isoa-404__drop, .isoa-404__gel, .isoa-404__spots circle, .isoa-404__ticker-track) {
+      animation: none;
+    }
+
+    .isoa-404--{{ sid }} .isoa-404__gel {
+      opacity: 0.92;
+    }
+
+    .isoa-404--{{ sid }} .isoa-404__spots {
+      display: none;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "404 patch",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "this page has been patched." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "The link is broken or the page has moved. While it heals, here's where to go next." },
+    { "type": "text", "id": "primary_label", "label": "Main button label", "default": "Shop all" },
+    { "type": "url", "id": "primary_link", "label": "Main button link" },
+    { "type": "text", "id": "secondary_label", "label": "Second button label", "default": "Back home" },
+    { "type": "url", "id": "secondary_link", "label": "Second button link" },
+    { "type": "text", "id": "ticker", "label": "Moving line at the bottom", "default": "page not found ✦ patch applied ✦ absorbing ✦" }
+  ],
+  "presets": [{ "name": "404 patch" }],
+  "enabled_on": { "templates": ["404"] }
+}
+{% endschema %}
