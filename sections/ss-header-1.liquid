@@ -742,7 +742,7 @@
     height: var(--mm-card-height);
     padding-left: 8px;
     background-color: #ffffff;
-    border-radius: 6px;
+    border-radius: 12px;
     text-decoration: none;
   }
 
@@ -751,6 +751,8 @@
     width: var(--mm-thumb);
     height: var(--mm-thumb);
     overflow: hidden;
+    /* Same corners as the cart's upsell photo. */
+    border-radius: 10px;
   }
 
   .header-mm-card-img-{{ section.id }} img {

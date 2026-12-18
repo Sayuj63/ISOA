@@ -661,7 +661,7 @@
   gap: 20px;
   margin: 0 0 17.6px;
   padding: 8px 16px 8px 8px;
-  border-radius: 24px;
+  border-radius: 12px;
   background-color: #ffffff;
 }
 
@@ -682,6 +682,9 @@
   max-height: 100%;
   object-fit: contain;
   mix-blend-mode: multiply;
+  /* The photo has its own grey ground, so square corners showed inside the
+     rounded card. */
+  border-radius: 10px;
 }
 
 /* The reference puts the ADD pill to the right of the name on desktop and
@@ -1093,4 +1096,12 @@
     font-size: 11px;
     letter-spacing: 0.15px;
   }
+}
+
+/* Okendo's floating Reviews tab ships with z-index 9999999, which put it on
+   top of the open header menu. One step under the fixed header (999) keeps it
+   over the page but behind the header, its menu and the drawers (which are
+   <dialog>s in the top layer). Okendo's own stylesheet needs !important. */
+.oke-reviewsTab {
+  z-index: 998 !important;
 }
