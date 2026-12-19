@@ -319,7 +319,7 @@
                 "accordion_row_T8EC9a": {
                   "type": "_accordion-row",
                   "settings": {
-                    "heading": "BENEFITS",
+                    "heading": "DETAILS",
                     "open_by_default": false,
                     "icon": "none",
                     "width": 12
@@ -353,123 +353,6 @@
                   },
                   "block_order": [
                     "text_x6E4qX"
-                  ]
-                },
-                "accordion_row_bypDPJ": {
-                  "type": "_accordion-row",
-                  "settings": {
-                    "heading": "APPLICATION",
-                    "open_by_default": false,
-                    "icon": "none",
-                    "width": 20
-                  },
-                  "blocks": {
-                    "text_bABhBY": {
-                      "type": "text",
-                      "settings": {
-                        "text": "<p>Apply to a clean, dry spot. No skincare underneath. Press gently to seal. Wear for 6–8 hours before removing. Remove and cleanse, then follow with your skincare. Use as needed or twice a week.<br/><br/>*isoua trick: wear it overnight for maximum results.</p>",
-                        "width": "100%",
-                        "max_width": "none",
-                        "alignment": "left",
-                        "type_preset": "rte",
-                        "font": "var(--font-body--family)",
-                        "font_size": "1rem",
-                        "line_height": "normal",
-                        "letter_spacing": "normal",
-                        "case": "none",
-                        "wrap": "pretty",
-                        "color": "var(--color-foreground)",
-                        "background": false,
-                        "background_color": "#00000026",
-                        "corner_radius": 0,
-                        "padding-block-start": 0,
-                        "padding-block-end": 0,
-                        "padding-inline-start": 0,
-                        "padding-inline-end": 0
-                      },
-                      "blocks": {}
-                    }
-                  },
-                  "block_order": [
-                    "text_bABhBY"
-                  ]
-                },
-                "accordion_row_HfgbPj": {
-                  "type": "_accordion-row",
-                  "settings": {
-                    "heading": "KEY INGREDIENTS",
-                    "open_by_default": false,
-                    "icon": "none",
-                    "width": 20
-                  },
-                  "blocks": {
-                    "text_GqXfJT": {
-                      "type": "text",
-                      "settings": {
-                        "text": "<p>HYDROCOLLOID —  a clinically trusted, gel-like material widely used in advanced wound care to absorb fluids while safeguarding the skin. When applied to acne-prone skin, it draws out excess oil and impurities from congested pores and creates a protective barrier. This barrier shields the skin from stressors and supports gentle, irritation-free recovery.</p>",
-                        "width": "100%",
-                        "max_width": "none",
-                        "alignment": "left",
-                        "type_preset": "rte",
-                        "font": "var(--font-body--family)",
-                        "font_size": "1rem",
-                        "line_height": "normal",
-                        "letter_spacing": "normal",
-                        "case": "none",
-                        "wrap": "pretty",
-                        "color": "var(--color-foreground)",
-                        "background": false,
-                        "background_color": "#00000026",
-                        "corner_radius": 0,
-                        "padding-block-start": 0,
-                        "padding-block-end": 0,
-                        "padding-inline-start": 0,
-                        "padding-inline-end": 0
-                      },
-                      "blocks": {}
-                    }
-                  },
-                  "block_order": [
-                    "text_GqXfJT"
-                  ]
-                },
-                "accordion_row_KUTzbg": {
-                  "type": "_accordion-row",
-                  "settings": {
-                    "heading": "WHAT’S IN A POUCH",
-                    "open_by_default": false,
-                    "icon": "none",
-                    "width": 20
-                  },
-                  "blocks": {
-                    "text_RkMAcx": {
-                      "type": "text",
-                      "settings": {
-                        "text": "<p><strong>1 Full-Face Hydrocolloid Mask</strong></p><p>Two pieces. Thoughtful coverage.</p><ul><li><strong>Upper piece:</strong> Forehead and nose.</li><li><strong>Lower piece:</strong> Cheeks and chin.</li></ul><p>Designed to follow your facial contours for effortless full-face coverage, without individual patches.</p><p><strong>3-Year Shelf Life</strong></p>",
-                        "width": "100%",
-                        "max_width": "none",
-                        "alignment": "left",
-                        "type_preset": "rte",
-                        "font": "var(--font-body--family)",
-                        "font_size": "1rem",
-                        "line_height": "normal",
-                        "letter_spacing": "normal",
-                        "case": "none",
-                        "wrap": "pretty",
-                        "color": "var(--color-foreground)",
-                        "background": false,
-                        "background_color": "#00000026",
-                        "corner_radius": 0,
-                        "padding-block-start": 0,
-                        "padding-block-end": 0,
-                        "padding-inline-start": 0,
-                        "padding-inline-end": 0
-                      },
-                      "blocks": {}
-                    }
-                  },
-                  "block_order": [
-                    "text_RkMAcx"
                   ]
                 },
                 "accordion_row_FMV8dz": {
@@ -515,9 +398,6 @@
               },
               "block_order": [
                 "accordion_row_T8EC9a",
-                "accordion_row_bypDPJ",
-                "accordion_row_HfgbPj",
-                "accordion_row_KUTzbg",
                 "accordion_row_FMV8dz"
               ]
             }
@@ -732,29 +612,29 @@
         "feature_KrtPXd": {
           "type": "feature",
           "settings": {
-            "label": "GOOD FOR:",
-            "value": "All skin types"
+            "label": "MADE OF:",
+            "value": "Polymethyl Methacrylate"
           }
         },
         "feature_7HH34A": {
           "type": "feature",
           "settings": {
-            "label": "FEELS LIKE:",
-            "value": "Comfy, second-skin feel that stays on all day"
+            "label": "FINISH:",
+            "value": "Glossy tortoiseshell-effect finish with polished gold-tone metal detailing."
           }
         },
         "feature_J8CJxB": {
           "type": "feature",
           "settings": {
-            "label": "SMELLS LIKE:",
-            "value": "Fragrance-Free"
+            "label": "PERFECT FOR:",
+            "value": "Keeping hair away from your face during skincare, masking + makeup — without leaving creases."
           }
         },
         "feature_H4D8Ya": {
           "type": "feature",
           "settings": {
             "label": "FYI:",
-            "value": "Sweatproof • Waterproof <br>\nCruelty-Free • Vegan • Gluten-Free <br>  \nDermatologist-Tested  • Non-Comedogenic"
+            "value": "Set of Two • Secure Clip Closure • Tortoiseshell Pattern"
           }
         }
       },
@@ -790,7 +670,7 @@
         "image_size_mobile": "square",
         "image_size_mobile_w": 1,
         "image_size_mobile_h": 1,
-        "heading": "<h2>Clinically-proven PATCHES for SPOT CARE on the go.</h2>",
+        "heading": "<p>An ESSENTIAL for your makeup bag.</p>",
         "heading_size": 40,
         "heading_size_mobile": 22,
         "heading_line_height": 120,
