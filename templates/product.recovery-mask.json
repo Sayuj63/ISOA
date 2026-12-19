@@ -1409,6 +1409,7 @@
         "row_2_4",
         "row_2_5"
       ],
+      "disabled": true,
       "settings": {
         "image_size": "fill",
         "image_size_w": 4,
@@ -2221,13 +2222,13 @@
     "ss_whats_inside_8w8VfA",
     "rhode_clinical_results_new",
     "rhode_pdp_on_the_go",
-    "ss_packaging_XWeJgN",
     "rhode_prep_toggle_new",
     "ss_image_with_text_15_rAQEaq",
     "ss_image_with_text_9EpeQg",
     "ss_image_with_text_4PncMc",
     "ss_featured_collection_13_RrkUFQ",
     "rhode_pdp_faq",
+    "ss_packaging_XWeJgN",
     "okendo_reviews",
     "section_store_featured_collection_6_hnPVwp",
     "rhode_sticky_atc"
