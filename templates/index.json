@@ -168,7 +168,7 @@
         "collection": "frontpage",
         "collection_show": 4,
         "slider_view": 2.7,
-        "slider_view_mobile": 1,
+        "slider_view_mobile": 1.2,
         "slider_gap": 16,
         "slider_gap_mobile": 12,
         "slide_padding_vertical": 16,
