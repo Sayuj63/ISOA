@@ -782,10 +782,12 @@ For inquiries or permissions, contact daniel@section.store
 
   /* --- Desktop tweaks ------------------------------------------------------------- */
   @media (min-width: 1024px) {
-    /* Inner pill horizontal padding bumped from 24 to 32px for desktop breathing room. */
+    /* Inner pill horizontal padding bumped from 24 to 32px for desktop breathing room.
+       Homepage: 48px, the header pill's own, so the heading and arrows line up
+       with the header and the other homepage cards. */
     .section-{{ section.id }}-settings {
-      padding-left: 32px !important;
-      padding-right: 32px !important;
+      padding-left: {% if template.name == 'index' %}48px{% else %}32px{% endif %} !important;
+      padding-right: {% if template.name == 'index' %}48px{% else %}32px{% endif %} !important;
       padding-top: 32px !important;
       padding-bottom: 32px !important;
     }

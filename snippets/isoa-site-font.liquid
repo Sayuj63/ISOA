@@ -1,0 +1,31 @@
+{% doc %}
+  The one typeface the whole store renders in.
+
+  isoa-home-typography.css used to name Apple's system font (-apple-system /
+  SF Pro). Only Apple devices have it: Windows fell back to Arial, and to
+  Arial Black for the 800-weight headings, Android to Roboto. This loads the
+  theme's body font (Theme settings › Typography › Body, Inter) from
+  Shopify's font CDN in every weight the CSS uses, and hands it to the type
+  system as --isoa-brand-font. A browser only downloads the weights a page
+  actually uses.
+{% enddoc %}
+
+{%- liquid
+  assign brand_font = settings.type_body_font
+  assign weights = '300,400,500,600,700,800,900' | split: ','
+-%}
+
+<style>
+  {%- for weight in weights -%}
+    {%- assign face = brand_font | font_modify: 'weight', weight -%}
+    {%- if face -%}{{ face | font_face: font_display: 'swap' }}{%- endif -%}
+  {%- endfor -%}
+  {%- assign italic = brand_font | font_modify: 'style', 'italic' -%}
+  {%- if italic -%}{{ italic | font_face: font_display: 'swap' }}{%- endif -%}
+  {%- assign italic_bold = italic | font_modify: 'weight', '700' -%}
+  {%- if italic_bold -%}{{ italic_bold | font_face: font_display: 'swap' }}{%- endif -%}
+
+  :root {
+    --isoa-brand-font: {{ brand_font.family }}, {{ brand_font.fallback_families }};
+  }
+</style>

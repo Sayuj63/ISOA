@@ -1,0 +1,67 @@
+{% comment %}
+  Phone-only floating shop pill — erha.uk's "SHOP POCKET SHOTS" bar,
+  measured 2026-12-20 at 390: hidden while the hero is on screen, slides up
+  (0.3s) once it scrolls away. Unlike erha it also drops away while the
+  footer is in view (so it never covers the footer links or newsletter) and
+  while the theme's cookie banner is open (which sits at the bottom too).
+
+  Lives in the template as a section (not in theme.liquid), so it only
+  appears on pages whose template includes it. Hidden from 750px up.
+  Behaviour: <isoa-sticky-shop> in assets/isoa-home-cards.js.
+{% endcomment %}
+
+{{ 'isoa-home-cards.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'isoa-home-cards.js' | asset_url }}" defer></script>
+
+{%- if section.settings.label != blank -%}
+  <isoa-sticky-shop
+    class="isoa-sticky-shop"
+    style="--isoa-sticky-bg: {{ section.settings.pill_bg }}; --isoa-sticky-ink: {{ section.settings.pill_ink }};"
+  >
+    <a class="isoa-sticky-shop__pill" href="{{ section.settings.link | default: routes.all_products_collection_url }}">
+      {{- section.settings.label -}}
+    </a>
+  </isoa-sticky-shop>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "ISOA sticky shop pill",
+  "class": "isoa-sticky-shop-section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Phones only. Appears once the first section (the hero) has scrolled away, and hides again while the footer or the cookie banner is on screen."
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "SHOP THE RECOVERY MASK"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "color",
+      "id": "pill_bg",
+      "label": "Pill colour",
+      "info": "Shown at 65% over a frosted blur.",
+      "default": "#ffeba8"
+    },
+    {
+      "type": "color",
+      "id": "pill_ink",
+      "label": "Pill text",
+      "default": "#424242"
+    }
+  ],
+  "presets": [
+    {
+      "name": "ISOA sticky shop pill"
+    }
+  ]
+}
+{% endschema %}

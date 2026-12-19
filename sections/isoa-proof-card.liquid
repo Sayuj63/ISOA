@@ -1,0 +1,230 @@
+{% comment %}
+  Numbered proof card — the "NOT TO BRAG, BUT…" section on erha.uk,
+  measured 2026-12-20 at 390 and 1440.
+
+  Phones: heading, illustration centred, then 01 / 02 / 03 rows split by
+  dotted rules, each with tick-bullet lines. From 750px: heading and
+  illustration on the left, rows on the right, numbers in the accent gold.
+  Rows fade up one after another on scroll; the highlighted phrase draws in
+  behind its text; the optional stickers idle with a small wiggle.
+
+  Shares the header-pill rail, type and motion with the other home cards
+  through assets/isoa-home-cards.css.
+{% endcomment %}
+
+{{ 'isoa-home-cards.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'isoa-home-cards.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign s = section.settings
+  assign check_svg = '<svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 5.2 4 7.5l4.5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+-%}
+
+<section
+  class="isoa-hc isoa-proof"
+  {% if s.animate %}data-isoa-motion{% endif %}
+  style="--isoa-hc-bg: {{ s.card_bg }}; --isoa-hc-ink: {{ s.ink }}; --isoa-hc-accent: {{ s.mark }}; --isoa-proof-num: {{ s.number }}; --isoa-proof-chip: {{ s.chip }}; --isoa-proof-rule: {{ s.rule }};"
+>
+  <div class="isoa-hc__card isoa-proof__card">
+    <div class="isoa-proof__intro">
+      {%- if s.heading != blank -%}
+        <h2 class="isoa-hc__heading" data-isoa-reveal>
+          {{- s.heading | escape | newline_to_br | replace: '<br />', ' <br class="isoa-hc__br">' -}}
+        </h2>
+      {%- endif -%}
+
+      {%- if s.show_art -%}
+        <div class="isoa-proof__art" data-isoa-reveal style="--isoa-delay: 0.1s;">
+          {%- if s.art != blank -%}
+            {{ s.art | image_url: width: 900 | image_tag:
+              widths: '300, 450, 600, 900',
+              sizes: '(min-width: 750px) 306px, 168px',
+              loading: 'lazy',
+              alt: s.art.alt
+            }}
+          {%- else -%}
+            {{ 'image' | placeholder_svg_tag: 'isoa-hc__placeholder' }}
+          {%- endif -%}
+          {%- if s.sticker != blank -%}
+            {{ s.sticker | image_url: width: 300 | image_tag:
+              class: 'isoa-proof__sticker isoa-hc-wiggle',
+              loading: 'lazy',
+              alt: ''
+            }}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <ol class="isoa-proof__list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign b = block.settings
+          assign lines = b.items | newline_to_br | split: '<br />'
+        -%}
+        <li
+          class="isoa-proof__point"
+          data-isoa-reveal
+          style="--isoa-delay: {{ forloop.index0 | times: 0.12 }}s;"
+          {{ block.shopify_attributes }}
+        >
+          <span class="isoa-proof__num" aria-hidden="true">
+            {%- if forloop.index < 10 -%}0{%- endif -%}{{ forloop.index }}
+          </span>
+          <div>
+            <h3 class="isoa-proof__title">
+              {{- b.title -}}
+              {%- if b.highlight != blank %} <mark class="isoa-proof__mark">{{ b.highlight }}</mark>{%- endif -%}
+            </h3>
+            {%- assign has_lines = false -%}
+            {%- for line in lines -%}
+              {%- if line != blank -%}{%- assign has_lines = true -%}{%- break -%}{%- endif -%}
+            {%- endfor -%}
+            {%- if has_lines -%}
+              <ul class="isoa-proof__ticks">
+                {%- for line in lines -%}
+                  {%- assign text = line | strip -%}
+                  {%- if text != blank -%}
+                    <li><span class="isoa-proof__tick">{{ check_svg }}</span>{{ text }}</li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </div>
+          {%- if b.sticker != blank -%}
+            {{ b.sticker | image_url: width: 240 | image_tag:
+              class: 'isoa-proof__point-sticker isoa-hc-bob',
+              loading: 'lazy',
+              alt: ''
+            }}
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ISOA proof card",
+  "class": "isoa-hc-section",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Line breaks apply from tablet width up; phones wrap naturally.",
+      "default": "NOT TO BRAG,\nBUT…"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_art",
+      "label": "Show illustration",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "art",
+      "label": "Illustration",
+      "info": "Portrait (3:4) photo or cut-out. Shown centred on phones, under the heading from 750px."
+    },
+    {
+      "type": "image_picker",
+      "id": "sticker",
+      "label": "Sticker on illustration",
+      "info": "Optional small cut-out perched on the illustration's top-right corner. Wiggles gently."
+    },
+    {
+      "type": "header",
+      "content": "Colours"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Card background",
+      "default": "#f8f8f8"
+    },
+    {
+      "type": "color",
+      "id": "ink",
+      "label": "Text",
+      "default": "#5a5a5a"
+    },
+    {
+      "type": "color",
+      "id": "number",
+      "label": "Numbers",
+      "info": "From tablet width up; phones use the text colour.",
+      "default": "#e8ad00"
+    },
+    {
+      "type": "color",
+      "id": "mark",
+      "label": "Highlight",
+      "default": "#fff7c9"
+    },
+    {
+      "type": "color",
+      "id": "chip",
+      "label": "Tick circles",
+      "default": "#edeaea"
+    },
+    {
+      "type": "color",
+      "id": "rule",
+      "label": "Dotted dividers",
+      "default": "#cfc9c2"
+    },
+    {
+      "type": "checkbox",
+      "id": "animate",
+      "label": "Animate on scroll",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Point",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Add a proof point"
+        },
+        {
+          "type": "text",
+          "id": "highlight",
+          "label": "Highlighted words",
+          "info": "Optional. Shown after the title with a highlighter swipe behind them."
+        },
+        {
+          "type": "textarea",
+          "id": "items",
+          "label": "Tick lines",
+          "info": "One per line. Leave empty for a title-only point.",
+          "default": "Add a supporting detail"
+        },
+        {
+          "type": "image_picker",
+          "id": "sticker",
+          "label": "Sticker",
+          "info": "Optional small cut-out at the row's right edge. Bobs gently."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "ISOA proof card",
+      "blocks": [
+        { "type": "point" },
+        { "type": "point" },
+        { "type": "point" }
+      ]
+    }
+  ]
+}
+{% endschema %}

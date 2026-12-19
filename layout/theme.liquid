@@ -155,6 +155,13 @@
         font-weight: 400 !important;
       }
     }
+    /* 750–1023px: the header pill's own padding is 16px there (ss-header-1
+       padding_horizontal_mobile), so the tagline stays level with SHOP. */
+    @media (min-width: 750px) and (max-width: 1023px) {
+      [id*="hero_gVmLGg"] .hero__content-wrapper {
+        padding-inline: 16px !important;
+      }
+    }
     
     .hero {
       width: 100% !important;
@@ -519,6 +526,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     {{ 'isoa-image-zoom.css' | asset_url | stylesheet_tag }}
     {% comment %} Load the shared type system after page-specific styles so it remains the site-wide default. {% endcomment %}
     {{ 'isoa-home-typography.css' | asset_url | stylesheet_tag }}
+    {%- render 'isoa-site-font' -%}
+    {% if template.name == 'index' %}
+      {{ 'isoa-home-rail.css' | asset_url | stylesheet_tag }}
+    {% endif %}
     <script src="{{ 'isoa-image-zoom.js' | asset_url }}" defer></script>
 
     {%- render 'fonts' -%}

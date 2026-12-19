@@ -217,18 +217,34 @@
     border-radius: 0 !important;
   }
 
-  /* 2. Mobile content padding — base.css's grid puts the content into the page-
-        margin-bounded center column, then this file's line 180 sets
-        `padding-inline: 0` for section--page-width on mobile. Net = text touches
-        the central-column left edge (= page-margin = 16px from viewport edge).
-        Override to 24px left / 16px right so text sits a bit further inside the
-        card on mobile (client ask). Desktop's padding-inline-start: page-margin
-        (line 183) is left alone. */
+  /* 2. Content padding — the copy starts on the header pill's inner line, like
+        every other homepage card: 16px inside the page margin (32px from the
+        viewport edge) below 1024px, 48px (88px) from 1024px. On phones the
+        bottom padding is 0, so the gap from the button to the next card is
+        the site's 10px rhythm rather than 10px + the 32px panel padding. */
   @media (max-width: 749px) {
     .media-with-content.section--page-width .media-with-content__content > .group-block-content {
-      padding-inline-start: 24px !important;
-      padding-inline-end: 16px !important;
+      padding-inline: 16px !important;
+      padding-block-end: 0 !important;
     }
+  }
+  @media (min-width: 750px) {
+    .media-with-content.section--page-width.media-with-content--media-right .media-with-content__content > .group-block-content {
+      padding-inline-start: 16px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .media-with-content.section--page-width.media-with-content--media-right .media-with-content__content > .group-block-content {
+      padding-inline-start: 48px;
+    }
+  }
+
+  /* The site-wide scroll zoom (isoa-image-zoom) scales images up while they
+     enter the viewport; a cut-out text artwork has no card to clip it, so it
+     spilled past the left edge. Artwork stays still; the photo keeps zooming
+     inside its rounded card. !important because the zoom states use it. */
+  .media-with-content .image-block__image[data-isoa-zoom] {
+    transform: none !important;
   }
 
   /* 3. Section background rounded outer corners — `.section-background` is a

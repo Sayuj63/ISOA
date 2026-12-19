@@ -99,7 +99,7 @@
         "content_padding_advanced": true,
         "block_padding_vertical": 40,
         "block_padding_vertical_mobile": 28,
-        "block_padding_horizontal": 40,
+        "block_padding_horizontal": 48,
         "block_padding_horizontal_mobile": 16,
         "text": "<p>Breakouts, handled.<br/><br/>Acne care & exclusive drops—curated by Alyssa.<br/><br/></p>",
         "text_custom": false,

@@ -341,15 +341,18 @@ For inquiries or permissions, contact daniel@section.store
      32/48 → 16/24 so the heading sits closer to the card edges (client ask: "reduce
      the padding and close to the edges"). Asymmetric L>R kept from the earlier
      image-8 fix. Desktop padding (64px) unchanged. -vamshi */
+  /* Homepage: horizontal padding = the header pill's own (16px, 48px from
+     1024px), so the copy lines up with the header and the other homepage
+     cards. Other templates keep 16/24 and 64. */
   .image-with-content-{{ section.id }} {
     align-items: flex-start !important;
     justify-content: flex-end !important;
-    padding: 16px 16px 16px 24px !important;
+    padding: {% if template.name == 'index' %}16px{% else %}16px 16px 16px 24px{% endif %} !important;
   }
 
   @media(min-width: 1024px) {
     .image-with-content-{{ section.id }} {
-      padding: 64px !important;
+      padding: {% if template.name == 'index' %}64px 48px{% else %}64px{% endif %} !important;
     }
   }
 

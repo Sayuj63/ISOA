@@ -344,9 +344,11 @@ For inquiries or permissions, contact daniel@section.store
     padding-right: 20px;
   }
 
+  /* Homepage: 16px, so the copy starts on the header pill's inner line (32px
+     from the viewport edge), like every other homepage card. */
   .image-text-content-{{ section.id }} {
-    padding-left: 24px;
-    padding-right: 24px;
+    padding-left: {% if template.name == 'index' %}16px{% else %}24px{% endif %};
+    padding-right: {% if template.name == 'index' %}16px{% else %}24px{% endif %};
   }
 }
 

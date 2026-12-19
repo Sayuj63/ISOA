@@ -20,7 +20,7 @@
   background: #f1f0ed;
   box-shadow: 0 8px 32px rgb(0 0 0 / 0.12);
   color: #67645e;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--isoa-site-font);
   font-size: 13px;
   line-height: 1.45;
 }

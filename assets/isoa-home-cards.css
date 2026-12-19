@@ -1,0 +1,726 @@
+/* =============================================================================
+   ISOA home cards — shared rail, type and motion for the erha.uk-style
+   homepage sections: isoa-proof-card, isoa-compare-card, isoa-bts-steps,
+   isoa-sticky-shop.
+
+   Sizes, spacing and colours are erha.uk's, measured at 390 and 1440 on
+   2026-12-20; only the horizontal edges are ISOUA's own, so every card sits
+   on the header pill:
+   - outer edge = the pill formula (16px from the viewport edge under 750px,
+     40px from 750px up), the same rule as isoa-banner and the ss-* cards;
+   - copy starts on the pill's inner line (ss-header-1 padding: 16px under
+     1024px, 48px from 1024px) — 32px / 88px from the viewport edge;
+   - 10px corners, like every other homepage card.
+   Colours are section settings so real brand assets can replace the erha
+   palette without code.
+   ============================================================================= */
+
+.isoa-hc {
+  --isoa-hc-ink: #5a5a5a;
+  --isoa-hc-bg: #f8f8f8;
+  --isoa-hc-accent: #fff7c9;
+  --isoa-hc-pad-x: 16px;
+  --isoa-hc-pad-y: 28px;
+  --isoa-hc-radius: 10px;
+  --isoa-hc-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  padding-block: var(--isoa-section-half-gap, 5px);
+}
+
+@media screen and (min-width: 1024px) {
+  .isoa-hc {
+    --isoa-hc-pad-x: 48px;
+  }
+}
+
+.isoa-hc__card {
+  position: relative;
+  max-width: min(
+    calc(var(--page-width) - var(--page-margin) * 2),
+    calc(100% - var(--page-margin) * 2)
+  );
+  margin-inline: auto;
+  padding: var(--isoa-hc-pad-y) var(--isoa-hc-pad-x);
+  border-radius: var(--isoa-hc-radius);
+  background-color: var(--isoa-hc-bg);
+  color: var(--isoa-hc-ink);
+}
+
+/* Zero-specificity resets (:where) so the component rules below can set
+   their own margins without fighting them. */
+.isoa-hc :where(h2, h3, p, ol, ul, dl, dd, figure) {
+  margin: 0;
+}
+
+.isoa-hc :where(ol, ul) {
+  padding: 0;
+  list-style: none;
+}
+
+.isoa-hc__eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.isoa-hc__heading {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: inherit;
+}
+
+/* Line breaks typed into a heading apply from 750px; phones let it wrap. */
+.isoa-hc__br {
+  display: none;
+}
+
+.isoa-hc__vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media screen and (min-width: 750px) {
+  .isoa-hc__eyebrow {
+    font-size: 12px;
+    line-height: 16px;
+  }
+  .isoa-hc__br {
+    display: inline;
+  }
+}
+
+/* Image slots left empty in the theme editor. */
+.isoa-hc__placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: color-mix(in srgb, var(--isoa-hc-ink) 10%, var(--isoa-hc-bg));
+  fill: color-mix(in srgb, var(--isoa-hc-ink) 35%, transparent);
+}
+
+/* ---------------------------------------------------------------- motion -- */
+
+/* Reveal on scroll: erha's fadeInUp — 30px rise, 0.7s, expo-out, staggered by
+   --isoa-delay. The hidden state only applies once JS has added
+   .isoa-hc--motion, so without JS (or with reduced motion) nothing is hidden. */
+.isoa-hc--motion [data-isoa-reveal] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.7s var(--isoa-hc-ease) var(--isoa-delay, 0s),
+    transform 0.7s var(--isoa-hc-ease) var(--isoa-delay, 0s);
+}
+
+.isoa-hc--motion [data-isoa-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Idle loops for the small sticker illustrations. */
+@keyframes isoa-hc-wiggle {
+  0%, 38%, 100% { transform: rotate(-9deg) translateY(0); }
+  14% { transform: rotate(-3deg) translateY(-3px); }
+  26% { transform: rotate(-10deg) translateY(0); }
+}
+
+@keyframes isoa-hc-ring {
+  0%, 32%, 100% { transform: rotate(6deg); }
+  4%, 12%, 20% { transform: rotate(2deg) translateX(-1px); }
+  8%, 16%, 24% { transform: rotate(10deg) translateX(1px); }
+  28% { transform: rotate(4deg); }
+}
+
+@keyframes isoa-hc-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.isoa-hc-wiggle {
+  transform-origin: 50% 80%;
+  animation: isoa-hc-wiggle 4.8s ease-in-out infinite;
+}
+
+.isoa-hc-ring {
+  transform-origin: 50% 60%;
+  animation: isoa-hc-ring 2.2s ease-in-out infinite;
+}
+
+.isoa-hc-bob {
+  animation: isoa-hc-bob 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .isoa-hc--motion [data-isoa-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .isoa-hc-wiggle,
+  .isoa-hc-ring,
+  .isoa-hc-bob {
+    animation: none;
+  }
+}
+
+/* ============================================================ proof card == */
+
+/* erha "NOT TO BRAG, BUT…": 674px tall at 390, 584px at 1440. */
+.isoa-proof {
+  --isoa-proof-num: #e8ad00;
+  --isoa-proof-chip: #edeaea;
+  --isoa-proof-rule: #cfc9c2;
+}
+
+.isoa-proof__art {
+  position: relative;
+  width: 168px;
+  margin: 12px auto 0;
+}
+
+.isoa-proof__art > img,
+.isoa-proof__art > .isoa-hc__placeholder {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--isoa-hc-radius);
+}
+
+/* Sticker perched on the illustration's top-right corner, like erha's
+   capsule mascot climbing out of the pocket. */
+.isoa-proof__sticker {
+  position: absolute;
+  top: -12%;
+  right: -18%;
+  width: 46%;
+  height: auto;
+  pointer-events: none;
+}
+
+.isoa-proof__list {
+  margin-top: 12px;
+  border-top: 2px dotted var(--isoa-proof-rule);
+}
+
+.isoa-proof__point {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: baseline;
+  padding: 20px 0 22px;
+  border-bottom: 2px dotted var(--isoa-proof-rule);
+}
+
+.isoa-proof__num {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.isoa-proof__title {
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: inherit;
+}
+
+/* Highlighter band under the lower half of the phrase (erha's
+   transparent 55% / #fff7c9 55% gradient); draws in when the row reveals. */
+.isoa-proof__mark {
+  padding-inline: 2px;
+  color: inherit;
+  background-color: transparent;
+  background-image: linear-gradient(transparent 55%, var(--isoa-hc-accent) 55%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.isoa-hc--motion .isoa-proof__mark {
+  background-size: 0% 100%;
+  transition: background-size 0.8s var(--isoa-hc-ease) calc(var(--isoa-delay, 0s) + 0.35s);
+}
+
+.isoa-hc--motion .is-in .isoa-proof__mark {
+  background-size: 100% 100%;
+}
+
+.isoa-proof__ticks {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.isoa-proof__ticks li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.isoa-proof__tick {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--isoa-proof-chip);
+}
+
+.isoa-proof__tick svg {
+  width: 10px;
+  height: 10px;
+}
+
+.isoa-proof__point-sticker {
+  position: absolute;
+  right: 12%;
+  bottom: 8px;
+  width: 64px;
+  height: auto;
+  pointer-events: none;
+}
+
+@media screen and (min-width: 750px) {
+  .isoa-proof {
+    --isoa-hc-pad-y: 40px;
+  }
+  .isoa-proof__card {
+    display: grid;
+    grid-template-columns: minmax(0, 501fr) minmax(0, 691fr);
+    column-gap: 40px;
+    align-items: start;
+  }
+  .isoa-proof__art {
+    width: min(100%, 306px);
+    margin: 36px 0 0;
+  }
+  .isoa-proof__list {
+    margin-top: 0;
+  }
+  .isoa-proof__point {
+    grid-template-columns: 64px minmax(0, 1fr);
+    padding: 24px 0 26px;
+  }
+  .isoa-proof__num {
+    color: var(--isoa-proof-num);
+  }
+  .isoa-proof__title {
+    font-size: 22px;
+  }
+  .isoa-proof__ticks li {
+    font-size: 15px;
+  }
+  .isoa-proof__point-sticker {
+    right: 46%;
+    width: 96px;
+  }
+}
+
+/* ========================================================== compare card == */
+
+/* erha "LOSE THE BOTTLE. KEEP THE GINGER.": 489px tall at 390, 460px at
+   1440, where the copy is one centred 856px block. */
+.isoa-compare {
+  --isoa-hc-pad-y: 24px;
+  --isoa-compare-rule: color-mix(in srgb, var(--isoa-hc-ink) 10%, transparent);
+}
+
+.isoa-compare__head {
+  position: relative;
+}
+
+.isoa-compare .isoa-hc__heading {
+  line-height: 1.05;
+}
+
+.isoa-compare__sticker {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 56px;
+  height: auto;
+  pointer-events: none;
+}
+
+.isoa-compare__rows {
+  margin-top: 24px;
+}
+
+.isoa-compare__row {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: baseline;
+  padding-block: 16px;
+  border-top: 1px solid var(--isoa-compare-rule);
+}
+
+.isoa-compare__label {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+.isoa-compare__old {
+  display: inline;
+  font-size: 14px;
+  line-height: 1.375;
+  text-decoration: none;
+  opacity: 0.5;
+  /* Drawn strike rather than text-decoration so it can be animated. */
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 58% / 100% 1px;
+}
+
+.isoa-hc--motion .isoa-compare__old {
+  background-size: 0% 1px;
+  transition: background-size 0.6s var(--isoa-hc-ease) calc(var(--isoa-delay, 0s) + 0.35s);
+}
+
+.isoa-hc--motion .is-in .isoa-compare__old {
+  background-size: 100% 1px;
+}
+
+.isoa-compare__new {
+  display: block;
+  margin-top: 2px;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  text-transform: lowercase;
+}
+
+.isoa-compare__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: inherit;
+}
+
+.isoa-compare__link span {
+  transition: transform 0.2s ease;
+}
+
+.isoa-compare__link:hover span,
+.isoa-compare__link:focus-visible span {
+  transform: translateX(4px);
+}
+
+@media screen and (min-width: 750px) {
+  .isoa-compare {
+    --isoa-hc-pad-y: 48px;
+  }
+  .isoa-compare__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 212fr) minmax(0, 580fr);
+    column-gap: 64px;
+    align-items: start;
+    max-width: 856px;
+    margin-inline: auto;
+  }
+  .isoa-compare__head {
+    grid-row: span 2;
+  }
+  .isoa-compare__sticker {
+    position: static;
+    display: block;
+    width: 96px;
+    margin-top: 24px;
+  }
+  .isoa-compare__rows {
+    margin-top: 0;
+  }
+  .isoa-compare__row {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+  .isoa-compare__label {
+    font-size: 13px;
+  }
+  .isoa-compare__old {
+    font-size: 15px;
+  }
+  .isoa-compare__new {
+    font-size: 22px;
+  }
+  .isoa-compare__link {
+    grid-column: 2;
+  }
+}
+
+/* ============================================================= bts steps == */
+
+/* erha "BTS OF CREATING THE …": 658px tall at 390, 662px at 1440. */
+.isoa-bts__steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 12px;
+  margin-top: 24px;
+}
+
+.isoa-bts__step {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Desktop timeline marker; phones show the number as a badge on the photo. */
+.isoa-bts__marker {
+  display: none;
+}
+
+.isoa-bts__tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: var(--isoa-hc-radius);
+  background-color: color-mix(in srgb, var(--isoa-hc-ink) 10%, var(--isoa-hc-bg));
+}
+
+.isoa-bts__track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.isoa-bts__track::-webkit-scrollbar {
+  display: none;
+}
+
+.isoa-bts__slide {
+  flex: 0 0 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.isoa-bts__slide > :is(img, video, .isoa-hc__placeholder) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.isoa-bts__badge,
+.isoa-bts__pager {
+  position: absolute;
+  z-index: 1;
+  border-radius: 999px;
+  background-color: var(--isoa-hc-accent);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--isoa-hc-ink);
+}
+
+.isoa-bts__badge {
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.isoa-bts__pager {
+  bottom: 10px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  transform: translateX(-50%);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.isoa-bts__pager button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.isoa-bts__pager button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.isoa-bts__pager svg {
+  width: 8px;
+  height: 8px;
+}
+
+/* Padding, not margin: Horizon zeroes margin-block-end on a last-child <p>. */
+.isoa-bts__label {
+  padding-top: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  text-align: center;
+}
+
+@media screen and (min-width: 750px) {
+  .isoa-bts {
+    --isoa-hc-pad-y: 48px;
+  }
+
+  /* Four 244px columns, 48px apart, centred: erha's timeline. */
+  .isoa-bts__steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 48px;
+    max-width: 1120px;
+    margin: 40px auto 0;
+  }
+
+  /* Numbered timeline: circles joined by a dashed line, label beneath, then
+     the photo — tilted and staggered. */
+  .isoa-bts__marker {
+    position: relative;
+    display: grid;
+    place-items: center;
+    order: -2;
+    height: 44px;
+  }
+  .isoa-bts__step:not(:last-child) .isoa-bts__marker::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: calc(50% + 22px);
+    width: calc(100% + 48px - 44px);
+    border-top: 2px dashed color-mix(in srgb, var(--isoa-hc-ink) 25%, transparent);
+    transform: translateY(-50%);
+  }
+  .isoa-bts__num {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid color-mix(in srgb, var(--isoa-hc-ink) 20%, transparent);
+    border-radius: 50%;
+    background-color: var(--isoa-hc-accent);
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .isoa-bts__label {
+    order: -1;
+    padding: 12px 0 0;
+    font-size: 18px;
+  }
+  .isoa-bts__badge {
+    display: none;
+  }
+  .isoa-bts__tile {
+    width: var(--isoa-tile-w, 88%);
+    margin: var(--isoa-drop, 28px) auto 0;
+    aspect-ratio: var(--isoa-tile-ratio, 4 / 5);
+    transform: rotate(var(--isoa-tilt, 0deg));
+    transition: transform 0.4s var(--isoa-hc-ease);
+  }
+  .isoa-bts__tile[data-shape="tall"] {
+    --isoa-tile-w: 99%;
+    --isoa-tile-ratio: 3 / 4;
+  }
+  .isoa-bts__tile[data-shape="square"] {
+    --isoa-tile-w: 90%;
+    --isoa-tile-ratio: 1;
+  }
+  .isoa-bts__tile:hover {
+    transform: rotate(0deg) scale(1.02);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .isoa-bts__tile {
+    transition: none;
+  }
+}
+
+/* ========================================================== sticky shop == */
+
+/* Phones only: erha's floating frosted pill. Slides up once the hero has
+   scrolled away; drops out of the way for the footer and the cookie banner. */
+.isoa-sticky-shop {
+  display: none;
+}
+
+@media screen and (max-width: 749px) {
+  .isoa-sticky-shop {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 15;
+    display: flex;
+    justify-content: center;
+    padding: 0 20px max(24px, env(safe-area-inset-bottom));
+    pointer-events: none;
+    transform: translateY(calc(100% + 8px));
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .isoa-sticky-shop.is-visible {
+    transform: none;
+  }
+  .isoa-sticky-shop__pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 51px;
+    padding: 12px 24px;
+    border-radius: 999px;
+    background-color: color-mix(in srgb, var(--isoa-sticky-bg, #ffeba8) 65%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    color: var(--isoa-sticky-ink, #424242);
+    pointer-events: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .isoa-sticky-shop {
+    transition: none;
+  }
+}

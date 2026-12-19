@@ -1,0 +1,83 @@
+/* =============================================================================
+   ISOUA homepage — vertical rhythm and header-pill rail for the existing
+   sections that can't express them through their own settings.
+   Loaded on the homepage only (layout/theme.liquid).
+
+   1. Gaps. Every pair of homepage cards is 10px apart: each section pads
+      --isoa-section-half-gap (5px) top and bottom (the contract in
+      isoua-button-overrides.css). ss-* sections scale their padding x0.75 on
+      phones and Horizon sections scale theirs too, so 5px can't be typed into
+      their settings exactly. Their outer padding is 0 in templates/index.json
+      and their section wrapper adds the 5px here instead. The isoa-* cards
+      pad themselves. The hero can't pad: layout/theme.liquid pins its
+      wrapper's padding and margin with !important for the full-bleed
+      trick, and the header pill overlays its top. So the section after it
+      takes the whole 10px. The footer's own 12px top margin (ss-footer-7
+      margin_top, shared by every page) is 5px here.
+
+   2. Store slider. Two product cards fill the rail edge to edge (index.json
+      slider_view 2); their copy starts on the header pill's inner line, 16px
+      in, 48px from 1024px (ss-header-1 padding), and the 7/6 frame keeps the
+      row at the height it had at 2.7 cards per view. 10px corners like every
+      other homepage card.
+   ============================================================================= */
+
+body.template-index :is(
+  [id$="__ss_featured_collection_6_new_FjMQdk"],
+  [id$="__media_with_content_6PehFB"],
+  [id$="__ss_image_with_text_dJnLFQ"],
+  [id$="__ss_slider_5_4PzGG9"],
+  [id$="__ss_image_with_text_15_aE3G3D"]
+).shopify-section {
+  padding-block: var(--isoa-section-half-gap);
+}
+
+body.template-index [id$="__hero_gVmLGg"] + .shopify-section {
+  padding-top: var(--isoa-section-gap);
+}
+
+body.template-index [id$="__ss_footer_7_MGqMrt"] > [class*="__ss_footer_7_MGqMrt"] {
+  margin-top: var(--isoa-section-half-gap);
+}
+
+body.template-index .isoa-fc6-slide {
+  --isoa-rc-inset: 16px;
+}
+
+body.template-index .isoa-fc6-slide .isoa-rc-card {
+  border-radius: 10px;
+}
+
+body.template-index .isoa-fc6-slide .isoa-rc-brand {
+  left: var(--isoa-rc-inset);
+}
+
+body.template-index .isoa-fc6-slide .isoa-rc-badge {
+  right: var(--isoa-rc-inset);
+}
+
+@media screen and (max-width: 749px) {
+  body.template-index .isoa-fc6-slide :is(.isoa-rc-info, .isoa-rc-cta) {
+    left: var(--isoa-rc-inset);
+    right: var(--isoa-rc-inset);
+  }
+}
+
+@media screen and (min-width: 750px) {
+  body.template-index .isoa-fc6-slide .isoa-rc-frame {
+    aspect-ratio: 7 / 6;
+  }
+  body.template-index .isoa-fc6-slide .isoa-rc-info {
+    padding-inline: var(--isoa-rc-inset);
+  }
+  body.template-index .isoa-fc6-slide .isoa-rc-cta {
+    left: var(--isoa-rc-inset);
+    right: var(--isoa-rc-inset);
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  body.template-index .isoa-fc6-slide {
+    --isoa-rc-inset: 48px;
+  }
+}

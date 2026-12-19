@@ -167,7 +167,7 @@
       "settings": {
         "collection": "frontpage",
         "collection_show": 4,
-        "slider_view": 2.7,
+        "slider_view": 2,
         "slider_view_mobile": 1.2,
         "slider_gap": 16,
         "slider_gap_mobile": 12,
@@ -175,7 +175,7 @@
         "slide_padding_vertical_mobile": 12,
         "slide_padding_horizontal": 16,
         "slide_padding_horizontal_mobile": 12,
-        "slide_radius": 12,
+        "slide_radius": 10,
         "slide_border_thickness": 0,
         "slide_ratio": "portrait",
         "slide_ratio_mobile": "portrait",
@@ -260,8 +260,8 @@
         "margin_bottom": 0,
         "margin_horizontal": 0,
         "margin_horizontal_mobile": 0,
-        "padding_top": 24,
-        "padding_bottom": 24,
+        "padding_top": 0,
+        "padding_bottom": 0,
         "padding_horizontal": 2,
         "padding_horizontal_mobile": 1.5,
         "full_width": true,
@@ -674,8 +674,8 @@
         "section_width": "page-width",
         "extend_media": false,
         "color_scheme": "scheme-1",
-        "padding-block-start": 24,
-        "padding-block-end": 24
+        "padding-block-start": 0,
+        "padding-block-end": 0
       }
     },
     "product_hotspots_7xKcFa": {
@@ -855,7 +855,7 @@
         "margin_horizontal": 0.5,
         "margin_horizontal_mobile": 0,
         "padding_top": 0,
-        "padding_bottom": 24,
+        "padding_bottom": 0,
         "padding_horizontal": 2,
         "padding_horizontal_mobile": 1,
         "width": "page",
@@ -1213,8 +1213,8 @@
         "margin_bottom": 0,
         "margin_horizontal": 0,
         "margin_horizontal_mobile": 0,
-        "padding_top": 24,
-        "padding_bottom": 12,
+        "padding_top": 0,
+        "padding_bottom": 0,
         "padding_horizontal": 5,
         "padding_horizontal_mobile": 1.5,
         "full_width": true,
@@ -1223,19 +1223,185 @@
         "section_radius": 0,
         "lazy": true
       }
+    },
+    "isoa_proof_card": {
+      "type": "isoa-proof-card",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "Our recovery mask is",
+            "highlight": "",
+            "items": "Vegan\nCruelty free\nNon-comedogenic"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "Minimal ingredients list",
+            "highlight": "",
+            "items": "Only 3 listed ingredients"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "Designed for",
+            "highlight": "acne-prone skin",
+            "items": ""
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "heading": "NOT TO BRAG,\nBUT…",
+        "show_art": true,
+        "art": "shopify://shop_images/a7c9115a-8de0-4e3a-8ecf-44bb8fd9438c.jpg",
+        "card_bg": "#f8f8f8",
+        "ink": "#5a5a5a",
+        "number": "#e8ad00",
+        "mark": "#fff7c9",
+        "chip": "#edeaea",
+        "rule": "#cfc9c2",
+        "animate": true
+      }
+    },
+    "isoa_compare_card": {
+      "type": "isoa-compare-card",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "label": "Coverage",
+            "before": "one spot at a time",
+            "after": "upper + lower face"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "label": "Apply",
+            "before": "multiple applications",
+            "after": "one application"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "label": "Format",
+            "before": "individual patches",
+            "after": "two-piece sheet"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "label": "Areas",
+            "before": "placed one by one",
+            "after": "forehead to chin"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4"
+      ],
+      "settings": {
+        "eyebrow": "SAME TECH. NEW SHAPE",
+        "heading": "ONE SHEET.\nWHOLE FACE.",
+        "before_name": "Pimple patches",
+        "after_name": "isoua recovery mask",
+        "link_label": "READ THE FULL FORMULATION",
+        "link": "shopify://pages/formulation",
+        "card_bg": "#fff7c9",
+        "ink": "#5a5a5a",
+        "animate": true
+      }
+    },
+    "isoa_bts_steps": {
+      "type": "isoa-bts-steps",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "label": "we design",
+            "shape": "portrait",
+            "image_1": "shopify://shop_images/Photoroom_20261012_023345.png",
+            "image_2": "shopify://shop_images/Photoroom_20261018_053417.png"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "label": "we create",
+            "shape": "tall",
+            "image_1": "shopify://shop_images/Photoroom_20261023_094110.png"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "label": "we test",
+            "shape": "square",
+            "image_1": "shopify://shop_images/IMG_9775.png"
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "label": "we approve",
+            "shape": "portrait",
+            "image_1": "shopify://shop_images/b0afa2e8-20bf-43ab-afaf-a564529961b2.jpg",
+            "image_2": "shopify://shop_images/bcaf63c8-ba54-4ef4-9b9e-0a54333e62ef.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ],
+      "settings": {
+        "eyebrow": "BTS OF CREATING THE",
+        "heading": "FULL-FACE HYDROCOLLOID RECOVERY MASK",
+        "card_bg": "#f8f8f8",
+        "ink": "#5a5a5a",
+        "accent": "#fff7c9",
+        "animate": true
+      }
+    },
+    "isoa_sticky_shop": {
+      "type": "isoa-sticky-shop",
+      "settings": {
+        "label": "SHOP THE RECOVERY MASK",
+        "link": "shopify://products/recovery-mask",
+        "pill_bg": "#ffeba8",
+        "pill_ink": "#424242"
+      }
     }
   },
   "order": [
     "hero_gVmLGg",
     "ss_featured_collection_6_new_FjMQdk",
+    "isoa_proof_card",
     "isoa_banner_bubbles",
     "hero_hLYCmb",
     "ss_featured_collection_13_mbQxXN",
     "media_with_content_6PehFB",
+    "isoa_compare_card",
     "product_hotspots_7xKcFa",
     "ss_image_with_text_dJnLFQ",
     "ss_image_with_text_qPqKib",
+    "isoa_bts_steps",
     "ss_slider_5_4PzGG9",
-    "ss_image_with_text_15_aE3G3D"
+    "ss_image_with_text_15_aE3G3D",
+    "isoa_sticky_shop"
   ]
 }

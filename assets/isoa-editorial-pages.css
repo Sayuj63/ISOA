@@ -109,7 +109,7 @@ body.page-contact-us .shopify-section button[class*="ai-contact-form-submit-"] {
   border-radius: 999px !important;
   background-color: transparent !important;
   color: #67645e !important;
-  font: 500 14px/30px -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif !important;
+  font: 500 14px/30px var(--isoa-site-font) !important;
   letter-spacing: 0.04em !important;
   text-align: center !important;
   text-transform: uppercase !important;

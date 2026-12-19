@@ -1,0 +1,197 @@
+{% comment %}
+  Before / after comparison card — the "LOSE THE BOTTLE. KEEP THE GINGER."
+  section on erha.uk, measured 2026-12-20 at 390 and 1440.
+
+  Phones: eyebrow + heading, then rows of LABEL | struck-through old way /
+  bold new way, then a link. From 750px: one centred 856px block, heading
+  on the left, rows and link on the right. Rows fade up one after another;
+  each strike draws across once its row is in. Screen readers hear each
+  value with its name ("Pimple patches: …", "isoua recovery mask: …").
+
+  Shares the header-pill rail, type and motion with the other home cards
+  through assets/isoa-home-cards.css.
+{% endcomment %}
+
+{{ 'isoa-home-cards.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'isoa-home-cards.js' | asset_url }}" defer></script>
+
+{%- assign s = section.settings -%}
+
+<section
+  class="isoa-hc isoa-compare"
+  {% if s.animate %}data-isoa-motion{% endif %}
+  style="--isoa-hc-bg: {{ s.card_bg }}; --isoa-hc-ink: {{ s.ink }};"
+>
+  <div class="isoa-hc__card">
+    <div class="isoa-compare__inner">
+      <div class="isoa-compare__head" data-isoa-reveal>
+        {%- if s.eyebrow != blank -%}
+          <p class="isoa-hc__eyebrow">{{ s.eyebrow }}</p>
+        {%- endif -%}
+        {%- if s.heading != blank -%}
+          <h2 class="isoa-hc__heading">
+            {{- s.heading | escape | newline_to_br -}}
+          </h2>
+        {%- endif -%}
+        {%- if s.sticker != blank -%}
+          {{ s.sticker | image_url: width: 300 | image_tag:
+            class: 'isoa-compare__sticker isoa-hc-ring',
+            loading: 'lazy',
+            alt: ''
+          }}
+        {%- endif -%}
+      </div>
+
+      {%- if section.blocks.size > 0 -%}
+        <dl class="isoa-compare__rows">
+          {%- for block in section.blocks -%}
+            <div
+              class="isoa-compare__row"
+              data-isoa-reveal
+              style="--isoa-delay: {{ forloop.index0 | times: 0.1 }}s;"
+              {{ block.shopify_attributes }}
+            >
+              <dt class="isoa-compare__label">{{ block.settings.label }}</dt>
+              <dd>
+                {%- if block.settings.before != blank -%}
+                  <s class="isoa-compare__old">
+                    {%- if s.before_name != blank -%}<span class="isoa-hc__vh">{{ s.before_name }}: </span>{%- endif -%}
+                    {{- block.settings.before -}}
+                  </s>
+                {%- endif -%}
+                <span class="isoa-compare__new">
+                  {%- if s.after_name != blank -%}<span class="isoa-hc__vh">{{ s.after_name }}: </span>{%- endif -%}
+                  {{- block.settings.after -}}
+                </span>
+              </dd>
+            </div>
+          {%- endfor -%}
+        </dl>
+      {%- endif -%}
+
+      {%- if s.link_label != blank -%}
+        <a
+          class="isoa-compare__link"
+          href="{{ s.link | default: routes.all_products_collection_url }}"
+          data-isoa-reveal
+          style="--isoa-delay: 0.3s;"
+        >
+          {{- s.link_label }} <span aria-hidden="true">&rarr;</span>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ISOA compare card",
+  "class": "isoa-hc-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "SAME TECH. NEW SHAPE"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Line breaks are kept at every width.",
+      "default": "ONE SHEET.\nWHOLE FACE."
+    },
+    {
+      "type": "image_picker",
+      "id": "sticker",
+      "label": "Sticker",
+      "info": "Optional small cut-out by the heading. Rings gently."
+    },
+    {
+      "type": "text",
+      "id": "before_name",
+      "label": "Old way is",
+      "info": "Read out to screen readers before each struck-through value.",
+      "default": "Pimple patches"
+    },
+    {
+      "type": "text",
+      "id": "after_name",
+      "label": "New way is",
+      "info": "Read out to screen readers before each bold value.",
+      "default": "isoua recovery mask"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "READ THE FULL FORMULATION"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Colours"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Card background",
+      "default": "#fff7c9"
+    },
+    {
+      "type": "color",
+      "id": "ink",
+      "label": "Text",
+      "default": "#5a5a5a"
+    },
+    {
+      "type": "checkbox",
+      "id": "animate",
+      "label": "Animate on scroll",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Label"
+        },
+        {
+          "type": "text",
+          "id": "before",
+          "label": "Old way (struck through)",
+          "default": "The old way"
+        },
+        {
+          "type": "text",
+          "id": "after",
+          "label": "New way (bold)",
+          "default": "The new way"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "ISOA compare card",
+      "blocks": [
+        { "type": "row" },
+        { "type": "row" },
+        { "type": "row" },
+        { "type": "row" }
+      ]
+    }
+  ]
+}
+{% endschema %}
