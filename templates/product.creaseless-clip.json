@@ -185,18 +185,11 @@
                     "padding-inline-end": 0
                   },
                   "blocks": {}
-                },
-                "okendo_star_rating": {
-                  "type": "shopify://apps/okendo/blocks/star-rating/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
-                  "settings": {
-                    "product": "{{product}}"
-                  }
                 }
               },
               "block_order": [
                 "text_UCV8Qn",
-                "text_A96qDa",
-                "okendo_star_rating"
+                "text_A96qDa"
               ]
             },
             "text_aEtTtq": {
