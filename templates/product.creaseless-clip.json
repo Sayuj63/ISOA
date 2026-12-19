@@ -249,20 +249,6 @@
               },
               "blocks": {}
             },
-            "variant_picker_NL7xBF": {
-              "type": "variant-picker",
-              "name": "t:names.product_variant_picker",
-              "settings": {
-                "variant_style": "buttons",
-                "show_swatches": true,
-                "alignment": "left",
-                "padding-block-start": 0,
-                "padding-block-end": 8,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
             "isoa_direct_buy": {
               "type": "isoa-direct-buy",
               "settings": {},
@@ -548,7 +534,6 @@
             "group_tGCQbn",
             "text_aEtTtq",
             "price_pe7BCR",
-            "variant_picker_NL7xBF",
             "isoa_direct_buy",
             "buy_buttons_eYQEYi",
             "rhode_cyr_pdp",
@@ -577,6 +562,7 @@
       "blocks": {
         "trust_vegan": {
           "type": "badge",
+          "disabled": true,
           "settings": {
             "icon": "vegan",
             "label": "Vegan"
@@ -584,6 +570,7 @@
         },
         "trust_cruelty_free": {
           "type": "badge",
+          "disabled": true,
           "settings": {
             "icon": "cruelty_free",
             "label": "Cruelty Free"
@@ -591,6 +578,7 @@
         },
         "trust_non_comedogenic": {
           "type": "badge",
+          "disabled": true,
           "settings": {
             "icon": "non_comedogenic",
             "label": "Non Comedogenic"
@@ -856,6 +844,7 @@
         "item_QcFhYc",
         "item_GFb3Qe"
       ],
+      "disabled": true,
       "name": "Interactive Benefits",
       "settings": {
         "top_heading": "LEAVES SPOTS LOOKING",
@@ -977,6 +966,7 @@
         "slide_JMQmVR",
         "slide_z6jyAL"
       ],
+      "disabled": true,
       "name": "SS - Featured products #4",
       "settings": {
         "layout": "content_image",
@@ -1113,6 +1103,7 @@
         "item_FXwneF",
         "item_dhccJh"
       ],
+      "disabled": true,
       "name": "SS Whats Inside",
       "settings": {
         "side_title": "what's inside",
@@ -1172,6 +1163,7 @@
         "bullet_1",
         "bullet_2"
       ],
+      "disabled": true,
       "settings": {
         "heading": "clinical results",
         "image_size": "fill",
@@ -1229,6 +1221,7 @@
         "slide_nourish",
         "slide_prep"
       ],
+      "disabled": true,
       "settings": {
         "image_size": "fill",
         "image_size_w": 4,
@@ -1409,6 +1402,7 @@
         "row_2_4",
         "row_2_5"
       ],
+      "disabled": true,
       "settings": {
         "image_size": "fill",
         "image_size_w": 4,
@@ -1991,6 +1985,7 @@
         "question_txghpG",
         "question_jm3CrA"
       ],
+      "disabled": true,
       "settings": {
         "image_ratio": "custom",
         "image_ratio_w": 14,
@@ -2000,6 +1995,49 @@
         "image_ratio_mobile_h": 1,
         "heading": "FAQ",
         "subheading": ""
+      }
+    },
+    "okendo_reviews": {
+      "type": "_blocks",
+      "blocks": {
+        "okendo_reviews_widget": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget"
+      ],
+      "custom_css": [],
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "scheme-3",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 10,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 0,
+        "padding-block-end": 0
       }
     },
     "section_store_featured_collection_6_hnPVwp": {
@@ -2165,49 +2203,6 @@
         "cta_bg_color": "#4b342c",
         "cta_hover_bg_color": "#36231d",
         "cta_text_color": "#ffffff"
-      }
-    },
-    "okendo_reviews": {
-      "type": "_blocks",
-      "blocks": {
-        "okendo_reviews_widget": {
-          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
-          "settings": {
-            "product": "{{product}}",
-            "widget_type": "reviews_widget"
-          }
-        }
-      },
-      "block_order": [
-        "okendo_reviews_widget"
-      ],
-      "custom_css": [],
-      "settings": {
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "flex-start",
-        "vertical_alignment": "center",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 12,
-        "section_width": "page-width",
-        "section_height": "",
-        "section_height_custom": 50,
-        "color_scheme": "scheme-3",
-        "background_media": "none",
-        "video_position": "cover",
-        "background_image_position": "cover",
-        "border": "none",
-        "border_width": 1,
-        "border_opacity": 100,
-        "border_radius": 10,
-        "toggle_overlay": false,
-        "overlay_color": "#00000026",
-        "overlay_style": "solid",
-        "gradient_direction": "to top",
-        "padding-block-start": 0,
-        "padding-block-end": 0
       }
     }
   },
