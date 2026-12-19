@@ -134,32 +134,6 @@
                 "padding-inline-end": 0
               },
               "blocks": {
-                "text_aNTke3": {
-                  "type": "text",
-                  "name": "t:names.text",
-                  "settings": {
-                    "text": "<h2>{{ closest.product.metafields.custom.product_rating.value }}</h2>",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "right",
-                    "type_preset": "h6",
-                    "font": "var(--font-heading--family)",
-                    "font_size": "0.875rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "color": "var(--color-foreground)",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
                 "text_UCV8Qn": {
                   "type": "text",
                   "name": "t:names.text",
@@ -214,13 +188,13 @@
                 },
                 "okendo_star_rating": {
                   "type": "shopify://apps/okendo/blocks/star-rating/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+                  "disabled": true,
                   "settings": {
                     "product": "{{product}}"
                   }
                 }
               },
               "block_order": [
-                "text_aNTke3",
                 "text_UCV8Qn",
                 "text_A96qDa",
                 "okendo_star_rating"
