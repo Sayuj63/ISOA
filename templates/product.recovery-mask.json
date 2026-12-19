@@ -164,7 +164,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<h2>{{ closest.product.metafields.custom.product_rating.value }}</h2>",
+                    "text": "<h2>★★★★★ (48reviews)</h2>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "right",
