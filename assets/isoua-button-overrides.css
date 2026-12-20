@@ -50,6 +50,13 @@
   --isoa-btn-height: 32px;
   --isoa-btn-font: 16px;
   --isoa-btn-pad-x: 1.5em;
+
+  /* Accent + button palette (client ask 2026-12-20): one pale yellow is the
+     site's only accent and the fill of every button, with the brand ink on
+     it (5.4:1). Change the colour here; everything else reads these. */
+  --isoa-accent: #fff6c8;
+  --isoa-btn-bg: var(--isoa-accent);
+  --isoa-btn-ink: #67645e;
 }
 
 @media screen and (max-width: 768px) {
@@ -192,12 +199,13 @@ body.page-do-not-sell-or-share-my-personal-information .content-for-layout > .sh
    exact same "OUR VALUES" / "OUR IMPACT" pill button from ss-image-with-text-15
    (`.isoua-pill-button` defined at ss-image-with-text-15.liquid:293-327).
 
-   Reference style (taken verbatim from that file):
+   Reference style:
      size:           --isoa-btn-height / --isoa-btn-font / --isoa-btn-pad-x (see :root)
-     border:         1px solid #67645e
+     border:         1px, same colour as the fill
      border-radius:  999px            (full pill)
-     background:     transparent      → #67645e on :hover
-     color:          #67645e          → #ffffff on :hover
+     background:     --isoa-btn-bg    → #67645e on :hover
+     color:          --isoa-btn-ink   → the fill colour on :hover
+     (2026-12-20: was an outline-only pill — transparent fill, #67645e border.)
      font-weight:    600
      letter-spacing: 1px
      text-transform: uppercase
@@ -260,14 +268,14 @@ body.page-do-not-sell-or-share-my-personal-information .content-for-layout > .sh
   padding: 0 var(--isoa-btn-pad-x) !important;
   min-width: 0 !important;
   white-space: nowrap !important;
-  border: 1px solid #67645e !important;
+  /* Filled pill in the accent; the 1px border keeps the outline-era box size.
+     Hover slides the ink in over it (isoa-direction-hover.css). */
+  border: 1px solid var(--isoa-btn-bg) !important;
   border-radius: 999px !important;
-  /* Outline-only pill: transparent fill, brown border and text. Hover fills
-     it brown (see the :hover block below and isoa-direction-hover.css). */
-  background: transparent !important;
-  background-color: transparent !important;
+  background: var(--isoa-btn-bg) !important;
+  background-color: var(--isoa-btn-bg) !important;
   background-image: none !important;
-  color: #67645e !important;
+  color: var(--isoa-btn-ink) !important;
   font-size: var(--isoa-btn-font) !important;
   /* 2026-08-12: was `600` — client said the button text reads too bold
      versus the Rhode SHOP THE COLLECTION reference (Image #14). Weight 500
@@ -372,13 +380,14 @@ body.page-do-not-sell-or-share-my-personal-information .content-for-layout > .sh
   .shopify-section .rh-cta:hover,
   .shopify-section .shopify-payment-button__button:hover,
   .shopify-section .product-information .add-to-cart-button:hover {
-    background-color: #67645e !important;
+    background-color: var(--isoa-btn-ink) !important;
     background-image: none !important;
-    color: #ffffff !important;
-    border-color: #67645e !important;
+    /* Accent on ink: the resting pill inverted. */
+    color: var(--isoa-btn-bg) !important;
+    border-color: var(--isoa-btn-ink) !important;
   }
 
-  /* SVG arrows flip white too */
+  /* SVG arrows flip with the text */
   .shopify-section .hero a.button:hover svg path,
   .shopify-section .hero a.button-secondary:hover svg path,
   .shopify-section a[class*="image-with-button-"]:hover svg path,
@@ -392,7 +401,7 @@ body.page-do-not-sell-or-share-my-personal-information .content-for-layout > .sh
   .shopify-section .rh-cta:hover svg path,
   .shopify-section .shopify-payment-button__button:hover svg path,
   .shopify-section .product-information .add-to-cart-button:hover svg path {
-    fill: #ffffff !important;
+    fill: var(--isoa-btn-bg) !important;
   }
 }
 
@@ -411,9 +420,22 @@ body.page-do-not-sell-or-share-my-personal-information .content-for-layout > .sh
   .shopify-section .rh-cta:active,
   .shopify-section .shopify-payment-button__button:active,
   .shopify-section .product-information .add-to-cart-button:active {
-    background-color: #f1f0ed !important;
-    transition: background-color 0.1s ease !important;
+    /* Darken the fill a touch rather than swap colours: a grey press on the
+       yellow pill read as the button switching off. */
+    filter: brightness(0.94);
+    transition: filter 0.1s ease !important;
   }
+}
+
+/* Okendo's floating "Reviews" tab is a button too. The app colours it from
+   its own admin, so the accent is applied here, where every button's palette
+   lives. */
+.oke-reviewsTab {
+  background-color: var(--isoa-btn-bg) !important;
+}
+.oke-reviewsTab .oke-reviewsTab-label,
+.oke-reviewsTab .oke-reviewsTab-icon {
+  color: var(--isoa-btn-ink) !important;
 }
 
 /* Hover state inner text on collection-6's hover-revealed SHOP NOW button —
@@ -421,13 +443,13 @@ body.page-do-not-sell-or-share-my-personal-information .content-for-layout > .sh
    so we need to flip its inner colour too when the SLIDE is hovered (not just
    the button). */
 .shopify-section [class*="collection-slide-"]:hover [class*="collection-button-"] {
-  background-color: #67645e !important;
-  color: #ffffff !important;
-  border-color: #67645e !important;
+  background-color: var(--isoa-btn-ink) !important;
+  color: var(--isoa-btn-bg) !important;
+  border-color: var(--isoa-btn-ink) !important;
 }
 
 .shopify-section [class*="collection-slide-"]:hover [class*="collection-button-"] svg path {
-  fill: #ffffff !important;
+  fill: var(--isoa-btn-bg) !important;
 }
 
 /* Rhode-parity slide-up timing. The site-wide button base (line 71) sets

@@ -815,10 +815,11 @@
     height: 28px;
     margin-top: 16px;
     padding: 0 16px;
-    border: 1px solid {{ link_color }};
+    /* The site's accent button (isoua-button-overrides.css :root). */
+    border: 1px solid var(--isoa-btn-bg, #fff6c8);
     border-radius: 999px;
-    color: {{ link_color }};
-    background: transparent;
+    color: var(--isoa-btn-ink, #67645e);
+    background: var(--isoa-btn-bg, #fff6c8);
     font-size: 12px;
     font-weight: 400;
     line-height: 1;

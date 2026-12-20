@@ -4219,13 +4219,15 @@ product-recommendations:has([data-has-recommendations='false']) {
   --style-border-width-primary: 1px;
   --style-border-width-secondary: 1px;
 
-  --color-primary-button-background: #4a4a4a;
-  --color-primary-button-text: #fff;
-  --color-primary-button-border: #4a4a4a;
+  /* Every button is the site's accent pill (2026-12-20): one fill, one ink,
+     from isoua-button-overrides.css :root. Primary and secondary match. */
+  --color-primary-button-background: var(--isoa-btn-bg, #fff6c8);
+  --color-primary-button-text: var(--isoa-btn-ink, #67645e);
+  --color-primary-button-border: var(--isoa-btn-bg, #fff6c8);
 
-  --color-secondary-button-background: transparent;
-  --color-secondary-button-text: #4a4a4a;
-  --color-secondary-button-border: #4a4a4a;
+  --color-secondary-button-background: var(--isoa-btn-bg, #fff6c8);
+  --color-secondary-button-text: var(--isoa-btn-ink, #67645e);
+  --color-secondary-button-border: var(--isoa-btn-bg, #fff6c8);
 }
 
 
@@ -4257,7 +4259,7 @@ product-recommendations:has([data-has-recommendations='false']) {
   box-sizing: border-box !important;
 
   border-radius: 999px !important;
-  border: 1px solid #4a4a4a !important;
+  border: 1px solid var(--isoa-btn-bg, #fff6c8) !important;
 
   font-size: 14px !important;
   font-weight: 100 !important;
@@ -4280,19 +4282,19 @@ product-recommendations:has([data-has-recommendations='false']) {
 
 .button:where(:not(.slideshow-control)):not(.button--secondary),
 .isoua-pill-button {
-  background-color: #4a4a4a !important;
-  color: #fff !important;
-  border-color: #4a4a4a !important;
+  background-color: var(--isoa-btn-bg, #fff6c8) !important;
+  color: var(--isoa-btn-ink, #67645e) !important;
+  border-color: var(--isoa-btn-bg, #fff6c8) !important;
 }
 
 
-/* Primary hover */
+/* Primary hover — ink fill, accent text: the invert every button uses. */
 
 .button:where(:not(.slideshow-control)):not(.button--secondary):hover,
 .isoua-pill-button:hover {
-  background-color: #fff !important;
-  color: #4a4a4a !important;
-  border-color: #4a4a4a !important;
+  background-color: var(--isoa-btn-ink, #67645e) !important;
+  color: var(--isoa-btn-bg, #fff6c8) !important;
+  border-color: var(--isoa-btn-ink, #67645e) !important;
 }
 
 
@@ -4302,9 +4304,9 @@ product-recommendations:has([data-has-recommendations='false']) {
 
 .button--secondary,
 .button-secondary:where(:not(.slideshow-control)) {
-  background-color: transparent !important;
-  color: #4a4a4a !important;
-  border-color: #4a4a4a !important;
+  background-color: var(--isoa-btn-bg, #fff6c8) !important;
+  color: var(--isoa-btn-ink, #67645e) !important;
+  border-color: var(--isoa-btn-bg, #fff6c8) !important;
 }
 
 
@@ -4312,9 +4314,9 @@ product-recommendations:has([data-has-recommendations='false']) {
 
 .button--secondary:hover,
 .button-secondary:where(:not(.slideshow-control)):hover {
-  background-color: #4a4a4a !important;
-  color: #fff !important;
-  border-color: #4a4a4a !important;
+  background-color: var(--isoa-btn-ink, #67645e) !important;
+  color: var(--isoa-btn-bg, #fff6c8) !important;
+  border-color: var(--isoa-btn-ink, #67645e) !important;
 }
 
 

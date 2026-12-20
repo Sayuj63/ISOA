@@ -166,10 +166,11 @@
     align-items: center;
     min-height: 44px;
     padding: 0 28px;
-    border: 1px solid #4b342c;
+    /* The site's accent button (isoua-button-overrides.css :root). */
+    border: 1px solid var(--isoa-btn-bg, #fff6c8);
     border-radius: 999px;
-    background: #4b342c;
-    color: #ffffff;
+    background: var(--isoa-btn-bg, #fff6c8);
+    color: var(--isoa-btn-ink, #67645e);
     font-size: 14px;
     letter-spacing: 0.02em;
     text-decoration: none;
@@ -177,16 +178,11 @@
     transition: background-color 0.25s ease, color 0.25s ease;
   }
 
-  .isoa-404--{{ sid }} .isoa-404__btn--ghost {
-    background: transparent;
-    color: #4b342c;
-  }
-
   .isoa-404--{{ sid }} .isoa-404__btn:hover,
   .isoa-404--{{ sid }} .isoa-404__btn:focus-visible {
     background: var(--ink);
     border-color: var(--ink);
-    color: #ffffff;
+    color: var(--isoa-btn-bg, #fff6c8);
   }
 
   .isoa-404--{{ sid }} .isoa-404__ticker {

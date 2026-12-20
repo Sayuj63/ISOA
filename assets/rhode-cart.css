@@ -271,8 +271,8 @@ body.template-cart .cart-page__summary .cart__checkout-button,
   min-height: 0 !important;
   max-height: none !important;
   padding: 12.8px 30.4px 11.2px !important;
-  background-color: #ffffff !important;
-  color: var(--rhode-cart-ink) !important;
+  background-color: var(--isoa-btn-bg, #fff6c8) !important;
+  color: var(--isoa-btn-ink, #67645e) !important;
   border: none !important;
   border-radius: 40px !important;
   font-size: 16.88px !important;
@@ -285,7 +285,7 @@ body.template-cart .cart-page__summary .cart__checkout-button,
 body.template-cart .cart-page__summary .cart__checkout-button:hover,
 .cart-drawer__summary .cart__checkout-button:hover {
   background-color: var(--rhode-cart-ink) !important;
-  color: #ffffff !important;
+  color: var(--isoa-btn-bg, #fff6c8) !important;
 }
 
 /* --------------------------------------------------------- line items ---- */

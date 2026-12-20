@@ -270,9 +270,11 @@
     transition: background-color 0.2s ease, color 0.2s ease;
   }
 
+  /* Selected chip wears the site's accent (2026-12-20; was an ink fill). */
   .rhode-faq__cat-btn.is-active {
-    background: #67645e;
-    color: #ffffff;
+    background: var(--isoa-btn-bg, #fff6c8);
+    border-color: var(--isoa-btn-bg, #fff6c8);
+    color: var(--isoa-btn-ink, #67645e);
     text-decoration: none;
   }
 

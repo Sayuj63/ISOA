@@ -44,7 +44,7 @@
 .isoa-cookie-banner__button {
   min-height: 36px;
   padding: 8px 15px;
-  border: 1px solid #67645e;
+  border: 1px solid var(--isoa-btn-bg, #fff6c8);
   border-radius: 999px;
   font: inherit;
   font-size: 12px;
@@ -53,14 +53,20 @@
   cursor: pointer;
 }
 
-.isoa-cookie-banner__button--outline {
-  background: transparent;
-  color: #67645e;
+/* Both choices are the site's accent button, so neither is pushed over the
+   other. (2026-12-20: was outline "Reject" + ink-filled "Accept".) */
+.isoa-cookie-banner__button--outline,
+.isoa-cookie-banner__button--filled {
+  background: var(--isoa-btn-bg, #fff6c8);
+  color: var(--isoa-btn-ink, #67645e);
 }
 
-.isoa-cookie-banner__button--filled {
-  background: #67645e;
-  color: #fff;
+@media (hover: hover) and (pointer: fine) {
+  .isoa-cookie-banner__button:hover {
+    border-color: var(--isoa-btn-ink, #67645e);
+    background: var(--isoa-btn-ink, #67645e);
+    color: var(--isoa-btn-bg, #fff6c8);
+  }
 }
 
 .isoa-cookie-banner__button:focus-visible,

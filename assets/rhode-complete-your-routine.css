@@ -315,9 +315,10 @@ rhode-cyr.rh-cyr {
   box-sizing: border-box;
   height: 37px;
   padding: 0 28px;
-  background: #ffffff;
-  color: #67645e;
-  border: 1px solid #67645e;
+  /* The site's accent button; the disabled state below stays grey. */
+  background: var(--isoa-btn-bg, #fff6c8);
+  color: var(--isoa-btn-ink, #67645e);
+  border: 1px solid var(--isoa-btn-bg, #fff6c8);
   border-radius: 999px;
   font-size: 15px;
   font-weight: 400;
@@ -337,11 +338,12 @@ rhode-cyr.rh-cyr {
 .rh-cyr__select-btn:not([disabled]):hover,
 .rh-cyr__select-btn.is-adding {
   background-color: #67645e;
-  color: #ffffff;
+  border-color: #67645e;
+  color: var(--isoa-btn-bg, #fff6c8);
 }
 .rh-cyr__select-btn.is-added {
   background-color: #67645e;
-  color: #ffffff;
+  color: var(--isoa-btn-bg, #fff6c8);
   border-color: #67645e;
 }
 

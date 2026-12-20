@@ -285,12 +285,14 @@
     padding: 0 var(--isoa-btn-pad-x) !important;
     min-width: 0 !important;
     white-space: nowrap !important;
-    border: 1px solid #67645e !important;
+    /* Palette from the shared accent button tokens (2026-12-20; was an
+       outline). */
+    border: 1px solid var(--isoa-btn-bg) !important;
     border-radius: 999px !important;
-    background: transparent !important;
-    background-color: transparent !important;
+    background: var(--isoa-btn-bg) !important;
+    background-color: var(--isoa-btn-bg) !important;
     background-image: none !important;
-    color: #67645e !important;
+    color: var(--isoa-btn-ink) !important;
     font-size: var(--isoa-btn-font) !important;
     font-weight: 500 !important;
     letter-spacing: 0.05em !important;
@@ -308,9 +310,9 @@
      so the button went blank brown on hover. */
   .media-with-content a.size-style:hover,
   .media-with-content a.size-style.dh-active {
-    /* The resting rule above pins the label brown with !important, which
-       outranks the shared hover flip — restate the flip here. */
-    color: #ffffff !important;
+    /* The resting rule above pins the label ink with !important, which
+       outranks the shared hover flip — restate the flip (accent on ink). */
+    color: var(--isoa-btn-bg) !important;
   }
 
   @media screen and (max-width: 768px) {

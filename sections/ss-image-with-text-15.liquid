@@ -298,11 +298,11 @@ For inquiries or permissions, contact daniel@section.store
   padding: 14px 32px;
   margin-top: 28px;
 
-  border: 1px solid #67645e;
+  border: 1px solid var(--isoa-btn-bg, #fff6c8);
   border-radius: 999px;
 
-  background-color: transparent;
-  color: #67645e;
+  background-color: var(--isoa-btn-bg, #fff6c8);
+  color: var(--isoa-btn-ink, #67645e);
 
   font-size: 14px;
   font-weight: 600;
@@ -327,9 +327,9 @@ For inquiries or permissions, contact daniel@section.store
   z-index: 1;
 }
 
-/* text turns white; the 0.2s delay on the base transition syncs it with fill mid-point */
+/* text turns to the accent; the 0.2s delay on the base transition syncs it with fill mid-point */
 .isoua-pill-button:hover {
-  color: #ffffff;
+  color: var(--isoa-btn-bg, #fff6c8);
 }
 
 @media screen and (max-width: 768px) {
@@ -602,7 +602,7 @@ For inquiries or permissions, contact daniel@section.store
   /* Pill button: palette + spacing only. Height, padding and font size come
      from the shared --isoa-btn-* tokens in assets/isoua-button-overrides.css. */
   .section-{{ section.id }} .isoua-pill-button {
-    background-color: transparent !important;
+    background-color: var(--isoa-btn-bg, #fff6c8) !important;
     border-width: 1px !important;
     border-radius: 999px !important;
     font-weight: 400 !important;

@@ -80,7 +80,7 @@
      already filled regardless of ::after progress). Repeating the full
      whitelist from isoua-button-overrides.css at matching specificity so
      this file (loaded later) wins on source order. Text/svg color flip in
-     the base file still runs, so the text goes white as the fill arrives. */
+     the base file still runs, so the text turns accent as the fill arrives. */
   .shopify-section .hero a.button.direction-hover:hover,
   .shopify-section .hero a.button-secondary.direction-hover:hover,
   .shopify-section a[class*="image-with-button-"].direction-hover:hover,
@@ -114,11 +114,14 @@
      --dh-text is captured per-button by JS as the button's resting bg
      color, so each button becomes a photo-negative of itself on hover
      (dark text on light bg flips to light text on dark bg, and the
-     reverse). Fallback is white. */
+     reverse). Fallback is white. The border turns to the fill colour too:
+     the fill is clipped inside the border, so a pale accent border would
+     otherwise ring the dark fill. */
   .direction-hover:hover,
   .direction-hover.dh-active {
     color: var(--dh-text, #ffffff) !important;
-    transition: color 0.3s ease !important;
+    border-color: var(--dh-fill, #67645e) !important;
+    transition: color 0.3s ease, border-color 0.3s ease !important;
   }
   .direction-hover:hover *:not(svg):not(path),
   .direction-hover.dh-active *:not(svg):not(path) {
@@ -152,8 +155,8 @@
 
    isoua-button-overrides.css does NOT include .isoa-rc-cta in its hover
    text-flip whitelist (the pill was never a primary CTA), so the pill text
-   stays grey on hover by default. We flip it to white here so it reads
-   correctly over the brown fill that slides in from the cursor's edge.
+   stays grey on hover by default. We flip it to the accent here so it reads
+   over the ink fill that slides in from the cursor's edge.
    ============================================================================ */
 @media (hover: hover) and (pointer: fine) {
   .isoa-rc-card:hover .isoa-rc-cta.direction-hover,
@@ -168,7 +171,7 @@
   .isoa-rc-cta.direction-hover.dh-active,
   .isoa-rc-cta.direction-hover:hover strong,
   .isoa-rc-cta.direction-hover.dh-active strong {
-    color: #ffffff !important;
+    color: var(--isoa-btn-bg, #fff6c8) !important;
     transition: color 0.2s ease !important;
   }
 }

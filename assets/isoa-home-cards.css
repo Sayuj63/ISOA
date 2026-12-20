@@ -18,7 +18,7 @@
 .isoa-hc {
   --isoa-hc-ink: #5a5a5a;
   --isoa-hc-bg: #f8f8f8;
-  --isoa-hc-accent: #fff7c9;
+  --isoa-hc-accent: var(--isoa-accent, #fff6c8);
   --isoa-hc-pad-x: 16px;
   --isoa-hc-pad-y: 28px;
   --isoa-hc-radius: 10px;
@@ -176,7 +176,9 @@
 
 /* erha "NOT TO BRAG, BUT…": 674px tall at 390, 584px at 1440. */
 .isoa-proof {
-  --isoa-proof-num: #e8ad00;
+  /* Desktop row numbers. Ink, not gold: the site has one accent and it is
+     too pale for text (2026-12-20). */
+  --isoa-proof-num: var(--isoa-hc-ink);
   --isoa-proof-chip: #edeaea;
   --isoa-proof-rule: #cfc9c2;
 }
@@ -238,7 +240,7 @@
 }
 
 /* Highlighter band under the lower half of the phrase (erha's
-   transparent 55% / #fff7c9 55% gradient); draws in when the row reveals. */
+   transparent 55% / accent 55% gradient); draws in when the row reveals. */
 .isoa-proof__mark {
   padding-inline: 2px;
   color: inherit;
@@ -703,9 +705,9 @@
     min-height: 51px;
     padding: 12px 24px;
     border-radius: 999px;
-    background-color: color-mix(in srgb, var(--isoa-sticky-bg, #ffeba8) 65%, transparent);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
+    /* Solid accent like every other button (2026-12-20; was erha's 65%
+       glass, which tinted the fill with whatever scrolled under it). */
+    background-color: var(--isoa-sticky-bg, var(--isoa-btn-bg, #fff6c8));
     box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
     font-size: 18px;
     font-weight: 700;
@@ -714,7 +716,7 @@
     text-transform: uppercase;
     text-decoration: none;
     white-space: nowrap;
-    color: var(--isoa-sticky-ink, #424242);
+    color: var(--isoa-sticky-ink, var(--isoa-btn-ink, #67645e));
     pointer-events: auto;
   }
 }

@@ -84,8 +84,9 @@
     padding: 0 20px;
     border: 0;
     border-radius: 999px;
-    background-color: #4b342c;
-    color: #ffffff;
+    /* The site's accent button (isoua-button-overrides.css :root). */
+    background-color: var(--isoa-btn-bg, #fff6c8);
+    color: var(--isoa-btn-ink, #67645e);
     font-family: var(--font-body--family);
     font-size: 14px;
     font-weight: 400;
@@ -103,17 +104,20 @@
     font-weight: 700;
   }
 
+  /* Same invert as every other button: ink fill, accent text. */
   .isoa-direct-buy__button:hover:not(:disabled) {
-    background-color: #36231d;
+    background-color: var(--isoa-btn-ink, #67645e);
+    color: var(--isoa-btn-bg, #fff6c8);
   }
 
   .isoa-direct-buy__button:active:not(:disabled) {
-    background-color: #2e201b;
+    background-color: var(--isoa-btn-ink, #67645e);
+    color: var(--isoa-btn-bg, #fff6c8);
     transform: translateY(1px);
   }
 
   .isoa-direct-buy__button:focus-visible {
-    outline: 2px solid #4b342c;
+    outline: 2px solid var(--isoa-btn-ink, #67645e);
     outline-offset: 2px;
   }
 

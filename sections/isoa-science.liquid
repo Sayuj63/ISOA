@@ -135,9 +135,10 @@
     /* erha's card sits a step lighter than its page; same step off our panel. */
     --sci-card: #f8f7f4;
     --sci-line: rgba(42, 33, 28, 0.12);
-    --sci-yellow: #ffd54f;
-    /* erha's deep gold, for the row numbers and link underlines. */
-    --sci-gold: #e8ad00;
+    /* The site's one accent (isoua-button-overrides.css :root). 2026-12-20:
+       replaced #ffd54f and the deep gold #e8ad00 — the row numbers, which
+       were gold text, now use the ink: pale yellow can't carry text. */
+    --sci-yellow: var(--isoa-accent, #fff6c8);
     --sci-ink: #3d3d3d;
     --sci-text: #4a4a4a;
     --sci-muted: #5a5a5a;
@@ -215,7 +216,7 @@
   }
 
   .isoa-sci--{{ sid }} .isoa-sci__num {
-    color: var(--sci-gold);
+    color: var(--sci-ink);
     font-size: 20px;
     font-weight: 700;
     letter-spacing: -0.02em;
@@ -482,7 +483,7 @@
     font-weight: 600;
     line-height: 20px;
     text-decoration: underline;
-    text-decoration-color: var(--sci-gold);
+    text-decoration-color: var(--sci-yellow);
     text-decoration-thickness: 2px;
     text-underline-offset: 4px;
   }
@@ -491,10 +492,10 @@
     display: inline-flex;
     margin-top: 24px;
     padding: 16px 40px;
-    border: 1px solid rgba(169, 67, 8, 0.16);
+    border: 1px solid var(--sci-yellow);
     border-radius: 999px;
     background: var(--sci-yellow);
-    color: #2a211c;
+    color: var(--isoa-btn-ink, #67645e);
     font-size: 12px;
     font-weight: 600;
     line-height: 16px;
@@ -516,12 +517,10 @@
     bottom: 24px;
     z-index: 30;
     padding: 14px 28px;
-    border: 1px solid rgba(169, 67, 8, 0.16);
+    border: 1px solid var(--sci-yellow);
     border-radius: 999px;
-    background: rgba(255, 213, 79, 0.85);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-    color: #2a211c;
+    background: var(--sci-yellow);
+    color: var(--isoa-btn-ink, #67645e);
     font-size: 18px;
     font-weight: 700;
     line-height: 1.5;
@@ -536,7 +535,9 @@
   }
 
   .isoa-sci--{{ sid }} .isoa-sci__float:hover {
-    background: var(--sci-yellow);
+    border-color: #424242;
+    background: #424242;
+    color: var(--sci-yellow);
   }
 
   .isoa-sci--{{ sid }} .isoa-sci__float.is-visible {

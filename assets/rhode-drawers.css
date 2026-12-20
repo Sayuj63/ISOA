@@ -801,8 +801,9 @@
   height: auto !important;
   padding: 12.8px 30.4px 11.2px !important;
   border-radius: 40px !important;
-  background-color: var(--rhode-drawer-ink) !important;
-  color: #ffffff !important;
+  /* The site's accent button (isoua-button-overrides.css :root). */
+  background-color: var(--isoa-btn-bg, #fff6c8) !important;
+  color: var(--isoa-btn-ink, #67645e) !important;
   font-size: 16px !important;
   font-weight: 400 !important;
   letter-spacing: 0.3376px !important;
@@ -826,7 +827,8 @@
 
 .isoa-cd__checkout:hover,
 .isoa-cd__add:hover {
-  background-color: #4f4c47 !important;
+  background-color: var(--rhode-drawer-ink) !important;
+  color: var(--isoa-btn-bg, #fff6c8) !important;
 }
 
 .isoa-cd__qty {

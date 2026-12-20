@@ -248,8 +248,9 @@
   padding: 0 clamp(10px, 3.75cqi, 16px);
   border: 0;
   border-radius: 999px;
-  background: #ffffff;
-  color: #67645e;
+  /* The site's accent button (2026-12-20; was solid white). */
+  background: var(--isoa-btn-bg, #fff6c8);
+  color: var(--isoa-btn-ink, #67645e);
   font-family: var(--font-body--family);
   font-size: clamp(11px, 3.85cqi, 17px);
   font-weight: 400;
@@ -434,11 +435,11 @@
     margin: 0;
     height: var(--isoa-btn-height, 28px);
     padding: 0 14px;
-    border: 1px solid #67645e;
+    border: 1px solid var(--isoa-btn-bg, #fff6c8);
     border-radius: 999px;
-    /* Outline-only, like every other button on the site. */
-    background: transparent;
-    color: #67645e;
+    /* Filled accent pill, like every other button on the site. */
+    background: var(--isoa-btn-bg, #fff6c8);
+    color: var(--isoa-btn-ink, #67645e);
     /* 2px under the shared size: the card is a fixed width and the full
        "BUY <NAME> — ₹price" label has to fit on one line. */
     font-size: calc(var(--isoa-btn-font, 14px) - 2px);
@@ -635,10 +636,10 @@
   z-index: 3;
   display: block;
   padding: 12px 16px;
-  border: 1px solid var(--promo-text, #ffffff);
+  border: 1px solid var(--isoa-btn-bg, #fff6c8);
   border-radius: 999px;
-  background: transparent;
-  color: var(--promo-text, #ffffff);
+  background: var(--isoa-btn-bg, #fff6c8);
+  color: var(--isoa-btn-ink, #67645e);
   font-family: var(--font-body--family);
   font-size: 13px;
   font-weight: 600;
@@ -653,8 +654,9 @@
 }
 
 .isoa-rc-promo:hover .isoa-rc-promo__cta {
-  background: var(--promo-text, #ffffff);
-  color: #67645e;
+  background: var(--isoa-btn-ink, #67645e);
+  border-color: var(--isoa-btn-ink, #67645e);
+  color: var(--isoa-btn-bg, #fff6c8);
 }
 
 @media (max-width: 749px) {

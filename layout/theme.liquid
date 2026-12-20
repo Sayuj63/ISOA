@@ -81,11 +81,10 @@
       font-weight: 400 !important;
     }
 
-    /* ROUTINE button — transparent bg, white outline, bigger. The direction-
-       hover ::after fill still works because we pin --dh-fill and --dh-text
-       here (JS captureColors would otherwise read a transparent bg and
-       degrade to the white default). On hover: ::after slides in white from
-       the cursor edge, text flips to dark brown — classic invert.
+    /* ROUTINE button — the site's accent pill (2026-12-20; was a white
+       outline over the photo). --dh-fill / --dh-text are pinned so the
+       direction-hover fill is the ink and the hover text the accent, the same
+       invert every other button does.
 
        Selector carries both `.shopify-section.hero-wrapper` to beat the
        4-class specificity of isoua-button-overrides.css's `.shopify-section
@@ -93,36 +92,30 @@
        overrides.css and would otherwise lose equal-specificity ties. */
     .shopify-section.hero-wrapper[id*="hero_gVmLGg"] .hero__content-wrapper a.button,
     .shopify-section.hero-wrapper[id*="hero_gVmLGg"] .hero__content-wrapper a.button-secondary {
-      /* Size comes from the shared button tokens in isoua-button-overrides.css;
-         only the white-on-photo palette is specific to this hero. */
-      background: transparent !important;
-      background-color: transparent !important;
+      /* Size and palette come from the shared button tokens in
+         isoua-button-overrides.css. */
+      background: var(--isoa-btn-bg) !important;
+      background-color: var(--isoa-btn-bg) !important;
       background-image: none !important;
-      color: #ffffff !important;
-      border: 1px solid #ffffff !important;
-      /* !important so these beat JS's inline captureColors — the auto-detect
-         sees a transparent bg and walks up looking for a real colour, which
-         for a white page returns #ffffff and makes hover text invisible. */
-      --dh-fill: #ffffff !important;
-      --dh-text: #67645e !important;
+      color: var(--isoa-btn-ink) !important;
+      border: 1px solid var(--isoa-btn-bg) !important;
+      /* !important so these beat JS's inline captureColors. */
+      --dh-fill: var(--isoa-btn-ink) !important;
+      --dh-text: var(--isoa-btn-bg) !important;
     }
-    /* On hover: suppress the base isoua-button-overrides color flip so the
-       directional ::after fill is the only visible paint. Text flips to the
-       --dh-text var (dark brown) via isoa-direction-hover.css's generic
-       .direction-hover:hover rule, so the pill reads as "white fill, dark
-       text" at the end of the slide. */
-    /* Hover state — pins text colour to the --dh-text var (dark brown) since
-       the base rule's `color: #ffffff !important` has higher specificity than
-       the generic .direction-hover:hover rule in isoa-direction-hover.css
-       and would otherwise keep text white (= invisible on the white fill). */
+    /* On hover: keep the accent canvas under the directional ::after so the
+       ink fill is the only moving paint, and pin the text to --dh-text (the
+       accent) — the resting rule's `color` above is more specific than the
+       generic .direction-hover:hover rule and would otherwise keep the text
+       ink (= invisible on the ink fill). */
     .shopify-section.hero-wrapper[id*="hero_gVmLGg"] .hero__content-wrapper a.button:hover,
     .shopify-section.hero-wrapper[id*="hero_gVmLGg"] .hero__content-wrapper a.button-secondary:hover,
     .shopify-section.hero-wrapper[id*="hero_gVmLGg"] .hero__content-wrapper a.button.dh-active,
     .shopify-section.hero-wrapper[id*="hero_gVmLGg"] .hero__content-wrapper a.button-secondary.dh-active {
-      background: transparent !important;
-      background-color: transparent !important;
-      border-color: #ffffff !important;
-      color: var(--dh-text, #67645e) !important;
+      background: var(--isoa-btn-bg) !important;
+      background-color: var(--isoa-btn-bg) !important;
+      border-color: var(--isoa-btn-ink) !important;
+      color: var(--dh-text) !important;
     }
     [id*="hero_gVmLGg"] .hero__media-grid { position: relative; }
     /* Soft bottom-left vignette so white text stays readable without a

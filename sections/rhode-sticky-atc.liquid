@@ -135,8 +135,11 @@
   .rhode-satc-{{ sid }} .rs-cta strong {
     font-weight: 700;
   }
+  /* Hover inverts like every other button: the hover fill takes the text
+     colour's place, so the text takes the resting fill colour. */
   .rhode-satc-{{ sid }} .rs-cta:hover {
     background: {{ section.settings.cta_hover_bg_color }};
+    color: {{ section.settings.cta_bg_color }};
   }
   .rhode-satc-{{ sid }} .rs-cta[disabled] {
     opacity: 0.5;
@@ -292,9 +295,9 @@
     { "type": "color", "id": "bar_bg_color",       "label": "Bar background",       "default": "#faf7f2" },
     { "type": "color", "id": "title_color",        "label": "Title color",          "default": "#67645e" },
     { "type": "color", "id": "text_color",         "label": "Body text",            "default": "#67645e" },
-    { "type": "color", "id": "cta_bg_color",       "label": "CTA background",       "default": "#4b342c" },
-    { "type": "color", "id": "cta_hover_bg_color", "label": "CTA hover background", "default": "#36231d" },
-    { "type": "color", "id": "cta_text_color",     "label": "CTA text",             "default": "#ffffff" }
+    { "type": "color", "id": "cta_bg_color",       "label": "CTA background",       "default": "#fff6c8" },
+    { "type": "color", "id": "cta_hover_bg_color", "label": "CTA hover background", "default": "#67645e" },
+    { "type": "color", "id": "cta_text_color",     "label": "CTA text",             "default": "#67645e" }
   ],
   "presets": [
     { "name": "Rhode · Sticky ATC" }

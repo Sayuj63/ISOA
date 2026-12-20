@@ -423,9 +423,11 @@
   box-sizing: border-box;
   height: var(--isoa-btn-height, 34px);
   padding: 0 34px;
-  border: 1px solid var(--rhode-mm-text);
+  /* The site's accent button (isoua-button-overrides.css :root). */
+  border: 1px solid var(--isoa-btn-bg, #fff6c8);
   border-radius: 999px;
-  color: var(--rhode-mm-text);
+  background-color: var(--isoa-btn-bg, #fff6c8);
+  color: var(--isoa-btn-ink, #67645e);
   font-size: var(--isoa-btn-font, 14px);
   font-weight: 700;
   letter-spacing: .02em;
@@ -438,8 +440,9 @@
 }
 
 .rhode-mm__cta:hover {
-  background-color: var(--rhode-mm-text);
-  color: #ffffff;
+  border-color: var(--isoa-btn-ink, #67645e);
+  background-color: var(--isoa-btn-ink, #67645e);
+  color: var(--isoa-btn-bg, #fff6c8);
 }
 
 /* ── Promo banner ────────────────────────────────────────────────────────── */

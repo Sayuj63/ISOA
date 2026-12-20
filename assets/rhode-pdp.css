@@ -37,17 +37,17 @@ main#MainContent > .shopify-section:first-child {
     margin-top: var(--ss-header-height, var(--header-group-height, 0px));
   }
 }
-/* Selected value pack in the accent yellow (the formulation page's #ffd54f),
-   with the BUY button's brown for text: the scheme's black fill made the
-   picker the darkest thing on the page. Set on the picker so only the PDP
-   changes, not every scheme-1 variant picker. */
+/* Selected value pack in the site accent (isoua-button-overrides.css :root),
+   with the ink for text. Hovering it keeps the same fill — the site has one
+   yellow. Set on the picker so only the PDP changes, not every scheme-1
+   variant picker. */
 main#MainContent .variant-option {
-  --color-selected-variant-background: #ffd54f;
-  --color-selected-variant-border: #ffd54f;
-  --color-selected-variant-text: #4b342c;
-  --color-selected-variant-hover-background: #f5c63a;
-  --color-selected-variant-hover-border: #f5c63a;
-  --color-selected-variant-hover-text: #4b342c;
+  --color-selected-variant-background: var(--isoa-accent, #fff6c8);
+  --color-selected-variant-border: var(--isoa-accent, #fff6c8);
+  --color-selected-variant-text: var(--isoa-btn-ink, #67645e);
+  --color-selected-variant-hover-background: var(--isoa-accent, #fff6c8);
+  --color-selected-variant-hover-border: var(--isoa-accent, #fff6c8);
+  --color-selected-variant-hover-text: var(--isoa-btn-ink, #67645e);
 }
 /* Footer pill: its own 12px top margin (a site-wide footer setting) gives
    way to the PDP rhythm on this template only. */
@@ -1453,10 +1453,13 @@ main#MainContent .ss-side-title--on-image {
   --oke-text-secondaryColor: #67645e;
   --oke-stars-foregroundColor: #67645e;
   --oke-button-borderRadius: 999px;
-  --oke-button-borderColor: #67645e;
-  --oke-button-textColor: #67645e;
-  --oke-button-backgroundColorHover: #67645e;
-  --oke-button-textColorHover: #f1f0ed;
+  /* Okendo's buttons wear the site's accent button too. */
+  --oke-button-backgroundColor: var(--isoa-btn-bg, #fff6c8);
+  --oke-button-borderColor: var(--isoa-btn-bg, #fff6c8);
+  --oke-button-textColor: var(--isoa-btn-ink, #67645e);
+  --oke-button-backgroundColorHover: var(--isoa-btn-ink, #67645e);
+  --oke-button-borderColorHover: var(--isoa-btn-ink, #67645e);
+  --oke-button-textColorHover: var(--isoa-btn-bg, #fff6c8);
   --oke-border-color: #dad8d4;
 }
 
