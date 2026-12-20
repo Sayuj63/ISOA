@@ -8,6 +8,12 @@
   Rows fade up one after another on scroll; the highlighted phrase draws in
   behind its text; the optional stickers idle with a small wiggle.
 
+  2026-12-20: by default the illustration is a drawn bed scene
+  (snippets/isoa-art-bed.liquid) whose sheet buddy dives in as the card
+  scrolls up, and a row can carry the buddy's car, which drives along its
+  divider (snippets/isoa-art-car.liquid) — erha's pocket + car motion,
+  scroll-linked by assets/isoa-home-cards.js.
+
   Shares the header-pill rail, type and motion with the other home cards
   through assets/isoa-home-cards.css.
 {% endcomment %}
@@ -33,7 +39,11 @@
         </h2>
       {%- endif -%}
 
-      {%- if s.show_art -%}
+      {%- if s.show_art and s.art_style == 'scene' -%}
+        <div class="isoa-proof__art isoa-proof__art--scene" data-isoa-reveal style="--isoa-delay: 0.1s;">
+          {%- render 'isoa-art-bed' -%}
+        </div>
+      {%- elsif s.show_art -%}
         <div class="isoa-proof__art" data-isoa-reveal style="--isoa-delay: 0.1s;">
           {%- if s.art != blank -%}
             {{ s.art | image_url: width: 900 | image_tag:
@@ -63,7 +73,7 @@
           assign lines = b.items | newline_to_br | split: '<br />'
         -%}
         <li
-          class="isoa-proof__point"
+          class="isoa-proof__point{% if b.car %} isoa-proof__point--car{% endif %}"
           data-isoa-reveal
           style="--isoa-delay: {{ forloop.index0 | times: 0.12 }}s;"
           {{ block.shopify_attributes }}
@@ -91,7 +101,9 @@
               </ul>
             {%- endif -%}
           </div>
-          {%- if b.sticker != blank -%}
+          {%- if b.car -%}
+            {%- render 'isoa-art-car' -%}
+          {%- elsif b.sticker != blank -%}
             {{ b.sticker | image_url: width: 240 | image_tag:
               class: 'isoa-proof__point-sticker isoa-hc-bob',
               loading: 'lazy',
@@ -123,10 +135,20 @@
       "default": true
     },
     {
+      "type": "select",
+      "id": "art_style",
+      "label": "Illustration style",
+      "options": [
+        { "value": "scene", "label": "Drawn bed scene (animated)" },
+        { "value": "image", "label": "Image" }
+      ],
+      "default": "scene"
+    },
+    {
       "type": "image_picker",
       "id": "art",
-      "label": "Illustration",
-      "info": "Portrait (3:4) photo or cut-out. Shown centred on phones, under the heading from 750px."
+      "label": "Illustration image",
+      "info": "Used when the style is Image. Portrait (3:4) photo or cut-out. Shown centred on phones, under the heading from 750px."
     },
     {
       "type": "image_picker",
@@ -205,6 +227,13 @@
           "label": "Tick lines",
           "info": "One per line. Leave empty for a title-only point.",
           "default": "Add a supporting detail"
+        },
+        {
+          "type": "checkbox",
+          "id": "car",
+          "label": "Show the driving car",
+          "info": "The buddy's car parks on this row's divider and drives left as the row scrolls up. Replaces the sticker.",
+          "default": false
         },
         {
           "type": "image_picker",

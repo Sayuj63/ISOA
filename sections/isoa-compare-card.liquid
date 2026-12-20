@@ -8,6 +8,11 @@
   each strike draws across once its row is in. Screen readers hear each
   value with its name ("Pimple patches: …", "isoua recovery mask: …").
 
+  2026-12-20: card in the site's own colours (#f1f0ed / #67645e) with the
+  yellow as the accent — a highlighter under each new value and a drawn
+  isoua pouch (snippets/isoa-art-pouch.liquid) at the card's top-right,
+  ringing like erha's flip phone. An uploaded sticker replaces the pouch.
+
   Shares the header-pill rail, type and motion with the other home cards
   through assets/isoa-home-cards.css.
 {% endcomment %}
@@ -23,6 +28,9 @@
   style="--isoa-hc-bg: {{ s.card_bg }}; --isoa-hc-ink: {{ s.ink }};"
 >
   <div class="isoa-hc__card">
+    {%- if s.sticker == blank and s.show_art -%}
+      {%- render 'isoa-art-pouch', class: 'isoa-compare__art isoa-hc-ring' -%}
+    {%- endif -%}
     <div class="isoa-compare__inner">
       <div class="isoa-compare__head" data-isoa-reveal>
         {%- if s.eyebrow != blank -%}
@@ -61,7 +69,7 @@
                 {%- endif -%}
                 <span class="isoa-compare__new">
                   {%- if s.after_name != blank -%}<span class="isoa-hc__vh">{{ s.after_name }}: </span>{%- endif -%}
-                  {{- block.settings.after -}}
+                  <span class="isoa-compare__hl">{{- block.settings.after -}}</span>
                 </span>
               </dd>
             </div>
@@ -102,10 +110,17 @@
       "default": "ONE SHEET.\nWHOLE FACE."
     },
     {
+      "type": "checkbox",
+      "id": "show_art",
+      "label": "Show the pouch illustration",
+      "info": "Drawn isoua pouch at the card's top-right corner. Rings gently.",
+      "default": true
+    },
+    {
       "type": "image_picker",
       "id": "sticker",
       "label": "Sticker",
-      "info": "Optional small cut-out by the heading. Rings gently."
+      "info": "Optional small cut-out by the heading, in place of the pouch. Rings gently."
     },
     {
       "type": "text",
@@ -140,13 +155,13 @@
       "type": "color",
       "id": "card_bg",
       "label": "Card background",
-      "default": "#f8f8f8"
+      "default": "#f1f0ed"
     },
     {
       "type": "color",
       "id": "ink",
       "label": "Text",
-      "default": "#5a5a5a"
+      "default": "#67645e"
     },
     {
       "type": "checkbox",

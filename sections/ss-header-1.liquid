@@ -1010,6 +1010,24 @@
       {% endif %}
     {% endif %}
 
+    /* Mega menu open over the see-through bar (2026-12-20). The bar is
+       painted solid the moment `.open` lands (rules by the rhode-mm block
+       below), so (1) the hovered link takes the normal hover colour — the
+       hero one is white and vanished on the grey bar — and (2) the bar's
+       text turns ink just as fast instead of over the theme's slow 0.5s
+       ease, which left every label white-on-grey for the first ~150ms. */
+    .header-{{ section.id }}.open.transparent:not(.onscroll) .header-menu-link-{{ section.id }}:hover {
+      color: {{ link_hover_color }};
+    }
+    .header-{{ section.id }}.open.transparent .header-menu-link-{{ section.id }},
+    .header-{{ section.id }}.open.transparent .header-logo-text-{{ section.id }},
+    .header-{{ section.id }}.open.transparent .header-search-text-{{ section.id }},
+    .header-{{ section.id }}.open.transparent .header-account-text-{{ section.id }},
+    .header-{{ section.id }}.open.transparent .header-cart-text-{{ section.id }} {
+      transition-duration: 0.15s;
+      transition-timing-function: ease-out;
+    }
+
     .header-logo-{{ section.id }} {
       max-width: {{ logo_width }}px;
     }

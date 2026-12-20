@@ -1240,7 +1240,8 @@
           "settings": {
             "title": "Minimal ingredients list",
             "highlight": "",
-            "items": "Only 3 listed ingredients"
+            "items": "Only 3 listed ingredients",
+            "car": true
           }
         },
         "point_3": {
@@ -1260,6 +1261,7 @@
       "settings": {
         "heading": "NOT TO BRAG,\nBUT…",
         "show_art": true,
+        "art_style": "scene",
         "art": "shopify://shop_images/a7c9115a-8de0-4e3a-8ecf-44bb8fd9438c.jpg",
         "card_bg": "#f8f8f8",
         "ink": "#5a5a5a",
@@ -1319,8 +1321,8 @@
         "after_name": "isoua recovery mask",
         "link_label": "READ THE FULL FORMULATION",
         "link": "shopify://pages/formulation",
-        "card_bg": "#f8f8f8",
-        "ink": "#5a5a5a",
+        "card_bg": "#f1f0ed",
+        "ink": "#67645e",
         "animate": true
       }
     },
