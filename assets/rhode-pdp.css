@@ -7,14 +7,15 @@
    section (hero, split rows, sliders, card grids). Sections carry no outer
    padding of their own on this template (their padding settings are 0), so
    this margin is the only thing between pills — down to the footer, too.
-   32px matches Rhode's column gap at 1440; mobile uses the 16px page margin.
+   32px matches Rhode's column gap at 1440. Phones use the Our Story page's
+   12px rhythm (--isoa-story-gap) so the stacked pills read as one family.
    Set on body (this file only loads on the PDP) so the footer can read it. */
 body {
   --rhode-pdp-gap: 32px;
 }
 @media screen and (max-width: 749px) {
   body {
-    --rhode-pdp-gap: 16px;
+    --rhode-pdp-gap: 12px;
   }
 }
 /* The sticky add-to-cart section is position: fixed inside a zero-height

@@ -105,6 +105,15 @@
 .custom-section-content .layout-panel-flex{
     padding-top:0 !important;
 }
+/* Announcement bar → header. Off the homepage the fixed header sits at the
+   bottom of this section (ss-header-1 reads its height) and its own shell adds
+   10px above the nav pill, so the bar's 12px bottom padding stacked into a
+   22px gap. Keep 2px here: 2 + 10 = 12px, the homepage's bar→hero gap. The
+   header and the content under it move up together, so nothing else shifts.
+   The homepage keeps 12px: its hero starts at this section's bottom. */
+body:not(.template-index) #header-group > .shopify-section:first-child .layout-panel-flex {
+    padding-block-end: 2px;
+}
 .page-width-content .layout-panel-flex{
     padding-bottom:0 !important;
     padding-top:0 !important;
