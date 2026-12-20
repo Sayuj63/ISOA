@@ -1,4 +1,5 @@
-/* ISOA home cards — reveal-on-scroll, BTS mini galleries, phone sticky CTA.
+/* ISOA home cards — reveal-on-scroll, BTS mini galleries, socials row,
+   phone sticky CTA.
    Loaded by each isoa-* home card section; every part is idempotent, so
    several sections including it (or the theme editor re-rendering one) is safe. */
 (() => {
@@ -68,6 +69,71 @@
         if (this.current) this.current.textContent = String(i + 1);
         if (this.prev) this.prev.disabled = i <= 0;
         if (this.next) this.next.disabled = i >= this.count - 1;
+      }
+    });
+  }
+
+  /* -------------------------------------------------------- ig rail -- */
+  if (!customElements.get('isoa-ig-rail')) {
+    customElements.define('isoa-ig-rail', class extends HTMLElement {
+      connectedCallback() {
+        this.track = this.querySelector('[data-track]');
+        this.nav = this.querySelector('.isoa-ig__nav');
+        this.prev = this.querySelector('[data-prev]');
+        this.next = this.querySelector('[data-next]');
+        if (!this.track) return;
+
+        this.update = () => {
+          const max = this.track.scrollWidth - this.track.clientWidth;
+          if (this.nav) this.nav.hidden = max <= 2;
+          if (this.prev) this.prev.disabled = this.track.scrollLeft <= 2;
+          if (this.next) this.next.disabled = this.track.scrollLeft >= max - 2;
+        };
+        this.onScroll = () => {
+          if (this.frame) return;
+          this.frame = requestAnimationFrame(() => {
+            this.frame = null;
+            this.update();
+          });
+        };
+        this.track.addEventListener('scroll', this.onScroll, { passive: true });
+        this.prev?.addEventListener('click', () => this.go(-1));
+        this.next?.addEventListener('click', () => this.go(1));
+        this.resize = new ResizeObserver(this.update);
+        this.resize.observe(this.track);
+
+        // Looping videos: the pause button, and no autoplay for reduced motion.
+        this.querySelectorAll('[data-play]').forEach((button) => {
+          const video = button.parentElement.querySelector('video');
+          if (!video) return;
+          const sync = () => {
+            const paused = video.paused;
+            button.setAttribute('aria-pressed', String(paused));
+            button.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
+          };
+          if (reduceMotion.matches) {
+            video.removeAttribute('autoplay');
+            video.pause();
+          }
+          video.addEventListener('play', sync);
+          video.addEventListener('pause', sync);
+          button.addEventListener('click', () => (video.paused ? video.play() : video.pause()));
+          sync();
+        });
+        this.update();
+      }
+
+      disconnectedCallback() {
+        this.track?.removeEventListener('scroll', this.onScroll);
+        this.resize?.disconnect();
+      }
+
+      // One tile (plus the gap) per press.
+      go(step) {
+        const post = this.track.querySelector('.isoa-ig__post');
+        const gap = parseFloat(getComputedStyle(this.track).columnGap) || 0;
+        const by = post ? post.getBoundingClientRect().width + gap : this.track.clientWidth;
+        this.track.scrollBy({ left: step * by, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
       }
     });
   }

@@ -38,6 +38,14 @@
     assign is_transparent = true
   endif
 
+  # Floating nav pill (erha-style): a fully rounded bar of its own with a gap
+  # above the homepage hero, frosted once the page scrolls. Home page only —
+  # every other template's first section is built to sit flush under the bar.
+  assign nav_floating = false
+  if section.settings.floating_pill_home and template.name == "index"
+    assign nav_floating = true
+  endif
+
   assign body_gap_mobile = section.settings.body_gap_mobile
   assign body_gap = section.settings.body_gap
 
@@ -158,7 +166,8 @@
     border-radius: 0;
     position: relative;
     z-index: 999;
-    background-color: var(--color-background);
+    /* Floating pill (homepage): no band around it, so the page colour shows. */
+    background-color: {% if nav_floating %}transparent{% else %}var(--color-background){% endif %};
   }
 
   .section-{{ section.id }}-settings {
@@ -291,7 +300,8 @@
   }
 
   .header-{{ section.id }}.onscroll {
-    background-color: var(--color-background) !important;
+    /* A floating pill keeps the page visible around it once scrolled. */
+    background-color: {% if nav_floating %}transparent{% else %}var(--color-background){% endif %} !important;
     background-image: none !important;
     transition: all .5s cubic-bezier(.76,0,.24,1);
   }
@@ -451,6 +461,28 @@
   .header-{{ section.id }}.open.transparent .header-logo-text-{{ section.id }} {
     color: {{ name_color }};
     transition: all .5s cubic-bezier(.76,0,.24,1);
+  }
+
+  /* Wordmark logo: the 845 x 191 artwork scaled to 96px / 112px wide. */
+  .header-logo-mark-{{ section.id }} {
+    display: inline-flex;
+    vertical-align: middle;
+    line-height: 0;
+  }
+
+  .header-logo-mark-shape-{{ section.id }} {
+    display: block;
+    width: 96px;
+    aspect-ratio: 845 / 191;
+    background-color: currentColor;
+    -webkit-mask: var(--header-wordmark) center / contain no-repeat;
+    mask: var(--header-wordmark) center / contain no-repeat;
+  }
+
+  @media (min-width: 1024px) {
+    .header-logo-mark-shape-{{ section.id }} {
+      width: 112px;
+    }
   }
 
   .header-right-{{ section.id }} {
@@ -1390,6 +1422,67 @@
   }
 </style>
 
+{%- if nav_floating -%}
+  {%- comment -%} Floating pill: erha's bar is 55px tall below 1024px and 60px
+    above, rounded 20px / 24px on all four corners, and turns into frosted glass
+    (55% of its colour + 8px blur + a soft drop shadow) once it detaches from
+    the top of the page. Comes after the shape rules above so it wins on order. {%- endcomment -%}
+  <style>
+    .header-body-{{ section.id }} {
+      min-height: 55px;
+      padding-top: 0;
+      padding-bottom: 0;
+      border-radius: 20px;
+    }
+
+    .header-{{ section.id }}.onscroll .header-body-{{ section.id }} {
+      background-color: {{ background_color | color_modify: 'alpha', 0.55 }};
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+
+    /* Open (mega menu / drawer): solid, so the panel and bar read as one. */
+    .header-{{ section.id }}.open.onscroll .header-body-{{ section.id }} {
+      background-color: {{ background_color }};
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    /* erha's spacing: 6px between the announcement bar and the pill on
+       phones, 8px from 750px; the pill's content 20px / 32px in. */
+    .section-{{ section.id }}-settings {
+      padding-top: 6px;
+    }
+
+    .header-body-{{ section.id }} {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    @media (min-width: 750px) {
+      .section-{{ section.id }}-settings {
+        padding-top: 8px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .header-body-{{ section.id }} {
+        min-height: 60px;
+        padding-left: 32px;
+        padding-right: 32px;
+        border-radius: 24px;
+      }
+
+      /* The mega menu hangs off the bar's bottom edge. */
+      .header-{{ section.id }}.open .header-body-{{ section.id }} {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+      }
+    }
+  </style>
+{%- endif -%}
+
 {% if template.name != 'index' %}
   <style>
     .header-{{ section.id }}.fixed.top {
@@ -1671,6 +1764,24 @@
               {% endif %}
             </a>
           {% endif %}
+        {% elsif section.settings.logo_wordmark %}
+          {%- comment -%} One-colour wordmark painted in the logo colour (erha's
+            logo is drawn the same way), so the hover / over-hero colours apply. {%- endcomment -%}
+          {%- liquid
+            if section.settings.logo_wordmark_image != blank
+              assign wordmark_url = section.settings.logo_wordmark_image | image_url: width: 900
+            else
+              assign wordmark_url = 'isoa-wordmark.png' | asset_url
+            endif
+          -%}
+          <a
+            href="{{ shop.url }}"
+            class="header-logo-text-{{ section.id }} header-logo-mark-{{ section.id }}"
+            style="--header-wordmark: url('{{ wordmark_url }}');"
+          >
+            <span class="header-logo-mark-shape-{{ section.id }}" aria-hidden="true"></span>
+            <span class="visually-hidden">{{ shop.name }}</span>
+          </a>
         {% else %}
           <a href="{{ shop.url }}" class="header-logo-text-{{ section.id }}">{{ shop.name }}</a>
         {% endif %}
@@ -1996,6 +2107,26 @@ if (Shopify.designMode) {
           "value": "none"
         }
       ]
+    },
+    {
+      "type": "checkbox",
+      "id": "logo_wordmark",
+      "label": "Show the logo as a wordmark",
+      "info": "Used when no logo image is set: a one-colour wordmark in the logo colour instead of the store name.",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_wordmark_image",
+      "label": "Wordmark",
+      "info": "Transparent PNG, cropped tight. Leave empty for the bundled ISOUA wordmark."
+    },
+    {
+      "type": "checkbox",
+      "id": "floating_pill_home",
+      "label": "Floating nav pill on the home page",
+      "info": "A separate, fully rounded bar with a gap above the hero that turns frosted when you scroll. Use with Transparent background: None.",
+      "default": false
     },
     {
       "type": "header",

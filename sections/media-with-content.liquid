@@ -207,7 +207,7 @@
      1. Image sharp corners — applies to .media-block and any media child (img,
         video, svg). Matches ss-image-with-text's "image is always a straight box". */
   .media-with-content .media-block {
-    border-radius: 10px !important;
+    border-radius: var(--isoa-card-radius, 10px) !important;
     overflow: hidden !important;
   }
   .media-with-content .media-block > *,
@@ -224,8 +224,8 @@
         the site's 10px rhythm rather than 10px + the 32px panel padding. */
   @media (max-width: 749px) {
     .media-with-content.section--page-width .media-with-content__content > .group-block-content {
-      padding-inline: 16px !important;
-      padding-block-end: 0 !important;
+      padding-inline: var(--isoa-card-pad-x, 16px) !important;
+      padding-block-end: var(--isoa-mwc-pad-end, 0) !important;
     }
   }
   @media (min-width: 750px) {
@@ -253,7 +253,7 @@
         through the rounded outer frame, matching the ss-image-with-text "one
         rectangle, only outer corners rounded" pattern. */
   .shopify-section:has(> .media-with-content) > .section-background {
-    border-radius: 10px !important;
+    border-radius: var(--isoa-card-radius, 10px) !important;
     overflow: hidden !important;
   }
 

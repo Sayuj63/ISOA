@@ -1,0 +1,186 @@
+{% comment %}
+  Review call-out — the "LEAVE A REVIEW" strip at the end of erha.uk's
+  homepage, measured 2026-12-20 at 390 and 1440: a 44px dark pill and a
+  hand-lettered note beside it, centred on the page colour, no card.
+
+  The button opens the store's Okendo "write a review" form by default; the
+  note is set in Gochi Hand (OFL, self-hosted in assets/).
+{% endcomment %}
+
+{%- liquid
+  assign s = section.settings
+  assign lines = s.note | newline_to_br | split: '<br />'
+  assign external = false
+  if s.link contains 'http'
+    unless s.link contains shop.domain
+      assign external = true
+    endunless
+  endif
+-%}
+
+<style>
+  @font-face {
+    font-family: "Gochi Hand";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("{{ 'isoa-gochi-hand.woff2' | asset_url }}") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F;
+  }
+
+  .isoa-review-cta {
+    padding-block: var(--isoa-section-half-gap, 5px);
+  }
+
+  .isoa-review-cta__inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    max-width: var(--isoa-band-width, min(calc(var(--page-width) - var(--page-margin) * 2), calc(100% - var(--page-margin) * 2)));
+    margin-inline: auto;
+    padding-block: 4px;
+  }
+
+  .isoa-review-cta__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 12px 24px;
+    border-radius: 999px;
+    background-color: {{ s.button_bg }};
+    color: {{ s.button_text }};
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .isoa-review-cta__button:hover,
+  .isoa-review-cta__button:focus-visible {
+    background-color: {{ s.button_bg | color_lighten: 10 }};
+  }
+
+  .isoa-review-cta__button:active {
+    transform: scale(0.98);
+  }
+
+  /* erha's note box is 100 x 75 on phones, 129 x 97 from 750px. */
+  .isoa-review-cta__note {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    height: 75px;
+    margin: 0;
+    color: {{ s.note_color }};
+    font-family: "Gochi Hand", "Comic Sans MS", cursive;
+    font-size: 17px;
+    line-height: 0.95;
+    text-align: center;
+    text-transform: uppercase;
+    transform: rotate(-5deg);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* Two classes deep: assets/isoa-home-typography.css sets every section's
+     text to the site font with !important at one class. */
+  .isoa-review-cta .isoa-review-cta__note,
+  .isoa-review-cta .isoa-review-cta__note span {
+    font-family: "Gochi Hand", "Comic Sans MS", cursive !important;
+  }
+
+  .isoa-review-cta__note span:nth-child(2) {
+    transform: translateX(4px) rotate(2deg);
+  }
+
+  @media screen and (min-width: 750px) {
+    .isoa-review-cta__note {
+      width: 129px;
+      height: 97px;
+      font-size: 21px;
+    }
+  }
+</style>
+
+<section class="isoa-review-cta">
+  <div class="isoa-review-cta__inner">
+    {%- if s.button_label != blank -%}
+      <a
+        class="isoa-review-cta__button"
+        href="{{ s.link | default: routes.all_products_collection_url }}"
+        {% if external %}
+          target="_blank" rel="noopener"
+        {% endif %}
+      >
+        {{- s.button_label | escape -}}
+        {%- if external -%}<span class="visually-hidden"> (opens in a new tab)</span>{%- endif -%}
+      </a>
+    {%- endif -%}
+    {%- if s.note != blank -%}
+      <p class="isoa-review-cta__note" aria-hidden="true">
+        {%- for line in lines -%}
+          <span>{{ line | strip | escape }}</span>
+        {%- endfor -%}
+      </p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ISOA review call-out",
+  "tag": "div",
+  "class": "isoa-review-cta-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button",
+      "default": "Leave a review"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Button link",
+      "info": "Paste your Okendo \"write a review\" link, or any page."
+    },
+    {
+      "type": "textarea",
+      "id": "note",
+      "label": "Hand-lettered note",
+      "info": "Up to three short lines; press Enter between them.",
+      "default": "We read\nevery\nsingle one"
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Button",
+      "default": "#4a4a4a"
+    },
+    {
+      "type": "color",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "note_color",
+      "label": "Note",
+      "default": "#424242"
+    }
+  ],
+  "presets": [
+    {
+      "name": "ISOA review call-out"
+    }
+  ]
+}
+{% endschema %}

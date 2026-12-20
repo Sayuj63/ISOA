@@ -551,7 +551,7 @@ For inquiries or permissions, contact daniel@section.store
     padding-right: 0 !important;
     border-left: 0 !important;
     border-right: 0 !important;
-    border-radius: 10px !important;
+    border-radius: var(--isoa-card-radius, 10px) !important;
     overflow: hidden;
   }
 
@@ -572,12 +572,12 @@ For inquiries or permissions, contact daniel@section.store
 
   .image-text-image-{{ section.id }} {
     /* image is the TOP cell on mobile → round top, sharpen bottom */
-    border-radius: 10px 10px 0 0 !important;
+    border-radius: var(--isoa-card-radius, 10px) var(--isoa-card-radius, 10px) 0 0 !important;
   }
 
   .image-text-content-{{ section.id }} {
     /* content is the BOTTOM cell on mobile → sharpen top, round bottom */
-    border-radius: 0 0 10px 10px !important;
+    border-radius: 0 0 var(--isoa-card-radius, 10px) var(--isoa-card-radius, 10px) !important;
   }
 
   /* Desktop: image and content sit side by side as separate rounded cards with a
@@ -589,11 +589,11 @@ For inquiries or permissions, contact daniel@section.store
     }
 
     .image-text-image-{{ section.id }} {
-      border-radius: 10px !important;
+      border-radius: var(--isoa-card-radius, 10px) !important;
     }
 
     .image-text-content-{{ section.id }} {
-      border-radius: 10px !important;
+      border-radius: var(--isoa-card-radius, 10px) !important;
     }
   }
 

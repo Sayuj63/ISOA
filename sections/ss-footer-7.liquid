@@ -721,14 +721,14 @@
     margin-right: auto !important;
     border-left: 0 !important;
     border-right: 0 !important;
-    border-radius: 10px !important;
+    border-radius: var(--isoa-card-radius, 10px) !important;
   }
 </style>
 
 <div
   class="section-{{ section.id }} footer-{{ section.id }}"
   {% if background_style == 'solid' %}
-    style="background-color:{{ background_color }};"
+    style="background-color: var(--isoa-footer-bg, {{ background_color }});"
   {% else %}
     style="background-image: {{ background_gradient }};"
   {% endif %}

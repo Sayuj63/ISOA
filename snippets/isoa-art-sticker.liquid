@@ -1,0 +1,33 @@
+{%- comment -%}
+  Round scalloped sticker for the homepage hero — an original ISOUA drawing
+  (the sheet buddy's happy face between two lines of copy), in the style of a
+  die-cut badge: a dark offset copy underneath reads as its shadow.
+
+  The type sizes follow the reference badge in a 200-unit box: 25 for the top
+  line, 19 and 21 for the two bottom lines, set in the site font at 900.
+
+  Usage:
+    render 'isoa-art-sticker', top: 'NO DOTS', line_1: 'WHOLE', line_2: 'FACE', class: 'isoa-hero__sticker'
+{%- endcomment -%}
+{%- liquid
+  assign scallop = 'M100 20Q122.3 9.7 137.2 29.2Q161.7 30.4 165.8 54.6Q187 67 179.4 90.4Q192.3 111.2 174.8 128.4Q176.5 152.8 153 159.9Q143.2 182.3 119.1 177.7Q100 193 80.9 177.7Q56.8 182.3 47 159.9Q23.5 152.8 25.2 128.4Q7.7 111.2 20.6 90.4Q13 67 34.2 54.6Q38.3 30.4 62.8 29.2Q77.7 9.7 100 20Z'
+-%}
+<svg
+  class="isoa-sticker{% if class != blank %} {{ class }}{% endif %}"
+  viewBox="0 0 200 200"
+  role="img"
+  aria-label="{{ top | escape }} {{ line_1 | escape }} {{ line_2 | escape }}"
+>
+  <path d="{{ scallop }}" transform="translate(4 5)" class="isoa-sticker__shadow"/>
+  <path d="{{ scallop }}" class="isoa-sticker__face" stroke-width="2"/>
+  <g class="isoa-sticker__ink" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M76 101q7-9 14 0M110 101q7-9 14 0" stroke-width="6"/>
+    <path d="M84 113q16 17 32 0z" stroke-width="3" class="isoa-sticker__fill"/>
+    <path d="M58 102l2.2 5.3 5.3 2.2-5.3 2.2-2.2 5.3-2.2-5.3-5.3-2.2 5.3-2.2z M142 86l1.8 4.2 4.2 1.8-4.2 1.8-1.8 4.2-1.8-4.2-4.2-1.8 4.2-1.8z" stroke="none" class="isoa-sticker__fill"/>
+  </g>
+  <g class="isoa-sticker__type" text-anchor="middle">
+    <text x="100" y="70" font-size="25" letter-spacing="-1.2">{{ top | escape }}</text>
+    <text x="100" y="150" font-size="19" letter-spacing="-0.8">{{ line_1 | escape }}</text>
+    <text x="100" y="170" font-size="21" letter-spacing="-0.8">{{ line_2 | escape }}</text>
+  </g>
+</svg>

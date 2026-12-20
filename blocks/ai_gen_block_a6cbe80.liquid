@@ -68,7 +68,78 @@
     color: {{ block.settings.link_hover_color }};
   }
 
+  {%- if block.settings.bar_height > 0 -%}
+    /* Fixed bar height: the text centres itself instead of padding setting it. */
+    .ai-announcement-bar-container-{{ ai_gen_id }} {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: {{ block.settings.bar_height }}px;
+      padding-block: 0;
+    }
+  {%- endif -%}
+  {%- if block.settings.scroll -%}
+    /* Marquee: two identical groups slide left by one group's width, so the
+       loop is seamless. Each message is followed by an empty spacer. */
+    .ai-announcement-bar-container-{{ ai_gen_id }} {
+      position: relative;
+      overflow: hidden;
+      padding-inline: 0;
+    }
+    .ai-announcement-bar-text-{{ ai_gen_id }}.isoa-marquee {
+      width: 100%;
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+    .isoa-marquee__track {
+      display: flex;
+      width: max-content;
+      animation: isoa-marquee {{ block.settings.scroll_seconds }}s linear infinite;
+    }
+    .isoa-marquee__group {
+      display: flex;
+      flex-shrink: 0;
+    }
+    .isoa-marquee__item {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+    .isoa-marquee__item::after {
+      content: "";
+      margin-inline: 96px;
+    }
+    .isoa-marquee__sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    @keyframes isoa-marquee {
+      to { transform: translate3d(-50%, 0, 0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .isoa-marquee__track { animation: none; margin-inline: auto; }
+      .isoa-marquee__group + .isoa-marquee__group,
+      .isoa-marquee__item:not(:first-child) { display: none; }
+      .isoa-marquee__item::after { content: none; }
+    }
+  {%- endif -%}
   @media screen and (max-width: 768px) {
+    {%- if block.settings.bar_height_mobile > 0 -%}
+      .ai-announcement-bar-container-{{ ai_gen_id }} {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: {{ block.settings.bar_height_mobile }}px;
+        padding-block: 0;
+      }
+    {%- endif -%}
+    {%- if block.settings.scroll -%}
+      .isoa-marquee__item::after { margin-inline: 48px; }
+    {%- endif -%}
     .ai-announcement-bar-container-{{ ai_gen_id }} {
       margin-top: {{ block.settings.margin_top_mobile }}px;
       margin-bottom: {{ block.settings.margin_bottom_mobile }}px;
@@ -85,7 +156,25 @@
 
 <div class="ai-announcement-bar-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
   <div class="ai-announcement-bar-container-{{ ai_gen_id }}">
-    {% if block.settings.announcement_text != blank %}
+    {% if block.settings.scroll and block.settings.announcement_text != blank %}
+      {%- liquid
+        assign msg_1 = block.settings.announcement_text | remove: '<p>' | remove: '</p>'
+        assign msg_2 = block.settings.announcement_text_2 | remove: '<p>' | remove: '</p>'
+      -%}
+      <div class="ai-announcement-bar-text-{{ ai_gen_id }} isoa-marquee">
+        <p class="isoa-marquee__sr">{{ msg_1 | strip_html }} {{ msg_2 | strip_html }}</p>
+        <div class="isoa-marquee__track" aria-hidden="true">
+          {%- for group in (1..2) -%}
+            <div class="isoa-marquee__group">
+              {%- for repeat in (1..4) -%}
+                <span class="isoa-marquee__item">{{ msg_1 }}</span>
+                {%- if msg_2 != blank -%}<span class="isoa-marquee__item">{{ msg_2 }}</span>{%- endif -%}
+              {%- endfor -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    {% elsif block.settings.announcement_text != blank %}
       <div class="ai-announcement-bar-text-{{ ai_gen_id }}">
         {{ block.settings.announcement_text }}
       </div>
@@ -110,6 +199,50 @@
       "id": "announcement_text",
       "label": "Announcement text",
       "default": "<p>Welcome to our store</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "announcement_text_2",
+      "label": "Second message",
+      "info": "Shown between repeats of the first message when the bar scrolls."
+    },
+    {
+      "type": "checkbox",
+      "id": "scroll",
+      "label": "Scroll the messages",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "scroll_seconds",
+      "label": "Scroll loop length",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "unit": "s",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "bar_height",
+      "label": "Bar height (desktop)",
+      "info": "0 = set by the padding below.",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "bar_height_mobile",
+      "label": "Bar height (mobile)",
+      "info": "0 = set by the padding below.",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 0
     },
     {
       "type": "header",

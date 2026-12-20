@@ -1,0 +1,367 @@
+{%- comment -%}
+  ISOUA hero — erha.uk's homepage banner, rebuilt for the "yellow hero" draft
+  (2026-12-20). Every size below was measured on erha.uk at 1440×900 and
+  390×844:
+
+  - frame: clamp(444px, 82svh − 76px, 824px) tall from 750px, 78svh on phones;
+    rounded 24px from 1024px, 20px below.
+  - headline: site font (Inter) 900, uppercase, one row per line,
+    clamp(28px, 3.488vw − 7.44px, 60px) / 0.98, −0.01em; 22px / 1.02 on phones.
+  - lede: 500, clamp(15px, 1.3vw, 22px) / 1.3; 14px / 1.45, +0.01em on phones.
+  - button: 700 uppercase, 18px with 14px 28px padding (14px, 10px 20px on
+    phones), a sand pill at 94% that brightens on hover.
+  - sticker: 170px (90px on phones), tilted −9°, 4vw in from the right and
+    60px up; straightens and lifts a little on hover.
+  - footnote: 11px / 1.35, bottom right, desktop only.
+  - copy: cream (#fff7c9) with a soft shadow so it holds on any photo.
+
+  One deliberate difference: copy and button sit on the header pill's text
+  rail (16px in below 1024px, 48px from 1024px) instead of erha's 32px, so they
+  line up with SHOP and with every section below.
+{%- endcomment -%}
+{{ 'isoa-home-cards.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+-%}
+
+<div
+  class="isoa-hero"
+  style="--isoa-hero-ink: {{ s.text_color }}; --isoa-hero-btn: {{ s.button_bg | color_modify: 'alpha', 0.94 }}; --isoa-hero-btn-hover: {{ s.button_bg_hover | color_modify: 'alpha', 0.97 }}; --isoa-hero-btn-ink: {{ s.button_text }}; --isoa-hero-pos: {{ s.image_position }}; --isoa-hero-pos-m: {{ s.image_position_mobile }};"
+>
+  <div class="isoa-hero__frame">
+    <picture class="isoa-hero__media">
+      {%- if s.image_mobile != blank -%}
+        <source
+          media="(max-width: 749px)"
+          srcset="{{ s.image_mobile | image_url: width: 750 }} 750w, {{ s.image_mobile | image_url: width: 1100 }} 1100w, {{ s.image_mobile | image_url: width: 1500 }} 1500w"
+          sizes="100vw"
+        >
+      {%- endif -%}
+      {%- if s.image != blank -%}
+        {{
+          s.image
+          | image_url: width: 3000
+          | image_tag:
+            widths: '750, 1100, 1500, 1800, 2200, 2800',
+            sizes: '(min-width: 750px) calc(100vw - 80px), 100vw',
+            loading: 'eager',
+            fetchpriority: 'high',
+            class: 'isoa-hero__img'
+        }}
+      {%- else -%}
+        {{ 'hero-apparel-1' | placeholder_svg_tag: 'isoa-hero__img isoa-hero__img--placeholder' }}
+      {%- endif -%}
+    </picture>
+
+    <div class="isoa-hero__copy">
+      <h1 class="isoa-hero__headline">
+        {%- if s.headline_1 != blank -%}<span>{{ s.headline_1 | escape }}</span>{%- endif -%}
+        {%- if s.headline_2 != blank -%}<span>{{ s.headline_2 | escape }}</span>{%- endif -%}
+      </h1>
+      {%- if s.lede != blank -%}
+        <p class="isoa-hero__lede">{{ s.lede | escape }}</p>
+      {%- endif -%}
+      {%- if s.button_label != blank -%}
+        <a class="isoa-hero__cta" href="{{ s.button_link | default: routes.all_products_collection_url }}">
+          {{- s.button_label | escape -}}
+        </a>
+      {%- endif -%}
+      {%- if s.show_sticker -%}
+        {%- comment -%} Last in the copy so it reads after the headline; phones lift it above the headline (order: -1), from 750px it is pinned to the frame. {%- endcomment -%}
+        <div class="isoa-hero__badge">
+          {%- render 'isoa-art-sticker', top: s.sticker_top, line_1: s.sticker_line_1, line_2: s.sticker_line_2 -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if s.footnote != blank -%}
+      <p class="isoa-hero__note">{{ s.footnote | escape }}</p>
+    {%- endif -%}
+  </div>
+</div>
+
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    padding-bottom: var(--isoa-section-half-gap, 5px);
+  }
+
+  /* As the first section it starts one section gap below the floating nav
+     pill. --ss-header-height is the header's real height (shell + pill),
+     written by ss-header-1; the header itself sits right under the bar. */
+  .content-for-layout > #shopify-section-{{ section.id }}:first-child {
+    margin-top: calc(var(--ss-header-height, 70px) + var(--isoa-hero-gap, var(--isoa-section-gap, 10px)));
+  }
+
+  .isoa-hero {
+    --isoa-hero-rail: 16px;
+    font-family: var(--isoa-site-font, inherit);
+  }
+
+  /* The frame is the header pill's width (same min() as the pill), and a
+     one-cell grid: the copy settles at its bottom-left corner, while the
+     footnote and (from 750px) the sticker are pinned to the frame itself. */
+  .isoa-hero__frame {
+    position: relative;
+    display: grid;
+    align-items: end;
+    justify-items: start;
+    width: min(calc(var(--page-width) - var(--page-margin) * 2), calc(100% - var(--page-margin) * 2));
+    height: 78svh;
+    margin-inline: auto;
+    padding: 0 var(--isoa-hero-rail) 20px;
+    box-sizing: border-box;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: #f4f1ee;
+    isolation: isolate;
+  }
+
+  .isoa-hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .isoa-hero__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--isoa-hero-pos-m);
+  }
+
+  .isoa-hero__copy {
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    min-width: 0;
+    color: var(--isoa-hero-ink);
+    text-shadow: 0 1px 8px rgb(0 0 0 / 0.35);
+  }
+
+  .isoa-hero__headline {
+    margin: 0;
+    color: inherit;
+    font-family: inherit;
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: normal;
+    text-transform: uppercase;
+  }
+
+  .isoa-hero__headline span {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .isoa-hero__lede {
+    margin: 6px 0 0;
+    padding: 0;
+    color: inherit;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: 0.01em;
+  }
+
+  .isoa-hero__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 12px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background-color: var(--isoa-hero-btn);
+    color: var(--isoa-hero-btn-ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-shadow: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+  }
+
+  .isoa-hero__cta:hover {
+    background-color: var(--isoa-hero-btn-hover);
+  }
+
+  .isoa-hero__cta:focus-visible {
+    outline: 2px solid var(--isoa-hero-ink);
+    outline-offset: 3px;
+  }
+
+  .isoa-hero__badge {
+    order: -1;
+    align-self: flex-end;
+    width: 90px;
+    height: 90px;
+    margin: 0 calc(15vw - var(--isoa-hero-rail)) 10px 0;
+    transform: rotate(-9deg);
+    transition: transform 0.25s cubic-bezier(0.18, 0.8, 0.3, 1.4);
+    text-shadow: none;
+  }
+
+  .isoa-hero__badge:hover {
+    transform: rotate(-3deg) translateY(-3px);
+  }
+
+  .isoa-hero__note {
+    display: none;
+    position: absolute;
+    z-index: 2;
+    right: var(--isoa-hero-rail);
+    bottom: 1rem;
+    max-width: min(360px, 34%);
+    margin: 0;
+    color: var(--isoa-hero-ink);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: right;
+    text-shadow: 0 1px 8px rgb(0 0 0 / 0.35);
+    opacity: 0.85;
+  }
+
+  @media (min-width: 750px) {
+    .isoa-hero__frame {
+      height: clamp(444px, calc(82svh - 76px), 824px);
+      padding-bottom: 2rem;
+    }
+
+    .isoa-hero__img {
+      object-position: var(--isoa-hero-pos);
+    }
+
+    .isoa-hero__copy {
+      width: auto;
+      max-width: max(260px, calc(30vw - 64px));
+    }
+
+    .isoa-hero__headline {
+      font-size: clamp(28px, calc(3.48837vw - 7.44186px), 60px);
+      line-height: 0.98;
+      letter-spacing: -0.01em;
+    }
+
+    .isoa-hero__lede {
+      margin-top: clamp(12px, 1.2vw, 20px);
+      font-size: clamp(15px, 1.3vw, 22px);
+      line-height: 1.3;
+      letter-spacing: normal;
+    }
+
+    .isoa-hero__cta {
+      margin-top: clamp(16px, 2.2svh, 28px);
+      padding: 14px 28px;
+      font-size: 18px;
+    }
+
+    .isoa-hero__badge {
+      position: absolute;
+      right: 4vw;
+      bottom: 60px;
+      width: 170px;
+      height: 170px;
+      margin: 0;
+    }
+
+    .isoa-hero__note {
+      display: block;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .isoa-hero {
+      --isoa-hero-rail: 48px;
+    }
+
+    .isoa-hero__frame {
+      border-radius: 24px;
+    }
+  }
+
+  /* Arrival: the copy rises in, the sticker slaps on with a little overshoot.
+     `backwards` only, so the resting transforms (and the badge hover) stay
+     in the hands of the rules above once the animation ends. */
+  @media (prefers-reduced-motion: no-preference) {
+    .isoa-hero__copy > :not(.isoa-hero__badge) {
+      animation: isoa-hero-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    }
+
+    .isoa-hero__lede { animation-delay: 0.08s; }
+    .isoa-hero__cta { animation-delay: 0.16s; }
+
+    .isoa-hero__badge {
+      animation: isoa-hero-pop 0.6s 0.35s cubic-bezier(0.18, 0.8, 0.3, 1.4) backwards;
+    }
+  }
+
+  @keyframes isoa-hero-rise {
+    from { opacity: 0; transform: translateY(14px); }
+  }
+
+  @keyframes isoa-hero-pop {
+    from { opacity: 0; transform: rotate(-24deg) scale(0.6); }
+  }
+{%- endstyle -%}
+
+{% schema %}
+{
+  "name": "ISOUA hero",
+  "tag": "section",
+  "class": "isoa-hero-section",
+  "settings": [
+    { "type": "header", "content": "Image" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position",
+      "default": "center top",
+      "options": [
+        { "value": "center top", "label": "Top" },
+        { "value": "center center", "label": "Centre" },
+        { "value": "center bottom", "label": "Bottom" }
+      ]
+    },
+    { "type": "image_picker", "id": "image_mobile", "label": "Mobile image", "info": "Optional. Falls back to the image above." },
+    {
+      "type": "select",
+      "id": "image_position_mobile",
+      "label": "Mobile image position",
+      "default": "center center",
+      "options": [
+        { "value": "center top", "label": "Top" },
+        { "value": "center center", "label": "Centre" },
+        { "value": "center bottom", "label": "Bottom" }
+      ]
+    },
+    { "type": "header", "content": "Copy" },
+    { "type": "text", "id": "headline_1", "label": "Headline, line 1", "default": "WHEN SKINCARE" },
+    { "type": "text", "id": "headline_2", "label": "Headline, line 2", "default": "MEETS REAL SKIN." },
+    { "type": "textarea", "id": "lede", "label": "Text", "default": "isoua full face acne patch for all-over blemish coverage, skin protection & recovery*, in one simple sheet." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "SHOP THE RECOVERY MASK" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "footnote", "label": "Footnote", "info": "Small print at the bottom right (desktop)." },
+    { "type": "header", "content": "Sticker" },
+    { "type": "checkbox", "id": "show_sticker", "label": "Show sticker", "default": true },
+    { "type": "text", "id": "sticker_top", "label": "Top line", "default": "NO DOTS" },
+    { "type": "text", "id": "sticker_line_1", "label": "Bottom line 1", "default": "WHOLE" },
+    { "type": "text", "id": "sticker_line_2", "label": "Bottom line 2", "default": "FACE" },
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#fff7c9" },
+    { "type": "color", "id": "button_bg", "label": "Button", "default": "#d6c690" },
+    { "type": "color", "id": "button_bg_hover", "label": "Button hover", "default": "#e0d19d" },
+    { "type": "color", "id": "button_text", "label": "Button text", "default": "#424242" }
+  ],
+  "presets": [{ "name": "ISOUA hero" }]
+}
+{% endschema %}

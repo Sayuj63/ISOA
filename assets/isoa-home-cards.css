@@ -1,16 +1,15 @@
 /* =============================================================================
    ISOA home cards — shared rail, type and motion for the erha.uk-style
    homepage sections: isoa-proof-card, isoa-compare-card, isoa-bts-steps,
-   isoa-sticky-shop.
+   isoa-socials, isoa-sticky-shop.
 
    Sizes, spacing and colours are erha.uk's, measured at 390 and 1440 on
    2026-12-20; only the horizontal edges are ISOUA's own, so every card sits
    on the header pill:
    - outer edge = the pill formula (16px from the viewport edge under 750px,
      40px from 750px up), the same rule as isoa-banner and the ss-* cards;
-   - copy starts on the pill's inner line (ss-header-1 padding: 16px under
-     1024px, 48px from 1024px) — 32px / 88px from the viewport edge;
-   - 10px corners, like every other homepage card.
+   - erha's card shape (yellow-hero draft, 2026-12-20): 16px corners and
+     20px side padding on phones, 40px from 750px.
    Colours are section settings so real brand assets can replace the erha
    palette without code.
    ============================================================================= */
@@ -19,25 +18,25 @@
   --isoa-hc-ink: #5a5a5a;
   --isoa-hc-bg: #f8f8f8;
   --isoa-hc-accent: var(--isoa-accent, #fff6c8);
-  --isoa-hc-pad-x: 16px;
+  --isoa-hc-pad-x: 20px;
   --isoa-hc-pad-y: 28px;
-  --isoa-hc-radius: 10px;
+  --isoa-hc-radius: 16px;
   --isoa-hc-ease: cubic-bezier(0.16, 1, 0.3, 1);
   padding-block: var(--isoa-section-half-gap, 5px);
 }
 
-@media screen and (min-width: 1024px) {
+@media screen and (min-width: 750px) {
   .isoa-hc {
-    --isoa-hc-pad-x: 48px;
+    --isoa-hc-pad-x: 40px;
   }
 }
 
 .isoa-hc__card {
   position: relative;
-  max-width: min(
+  max-width: var(--isoa-band-width, min(
     calc(var(--page-width) - var(--page-margin) * 2),
     calc(100% - var(--page-margin) * 2)
-  );
+  ));
   margin-inline: auto;
   padding: var(--isoa-hc-pad-y) var(--isoa-hc-pad-x);
   border-radius: var(--isoa-hc-radius);
@@ -126,6 +125,28 @@
   transform: none;
 }
 
+/* Scalloped die-cut sticker (snippets/isoa-art-sticker.liquid): cream face,
+   ink outline and an offset ink copy underneath as its shadow. Used by the
+   hero badge and the shop cards' "new" badge. */
+.isoa-sticker {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.isoa-sticker__shadow,
+.isoa-sticker__fill { fill: #424242; }
+.isoa-sticker__face { fill: #faeaaf; stroke: #424242; }
+.isoa-sticker__ink { stroke: #424242; }
+
+/* erha's sticker lettering: Arial at 900. */
+.isoa-sticker__type {
+  fill: #424242;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 900;
+}
+
 /* Idle loops for the small sticker illustrations. */
 @keyframes isoa-hc-wiggle {
   0%, 38%, 100% { transform: rotate(-9deg) translateY(0); }
@@ -174,10 +195,13 @@
 
 /* ------------------------------------------------------------------ art -- */
 
-/* Drawn illustrations (snippets/isoa-art-*.liquid): one ink, the site accent,
-   paper white and two quiet greys mixed from the ink — all taken from the
-   card, so a card's colour settings recolour its drawings too. */
+/* Drawn illustrations (snippets/isoa-art-*.liquid): one ink, erha's two
+   illustration golds (its diving mascot #f0c448, its car #ecd48c — sampled
+   2026-12-20; a section can set --isoa-art-gold / --isoa-art-gold-soft),
+   paper white and two quiet greys mixed from the card's ink. */
 .isoa-art {
+  --ia-gold: var(--isoa-art-gold, #f0c448);
+  --ia-gold-soft: var(--isoa-art-gold-soft, #ecd48c);
   --ia-paper: #ffffff;
   --ia-silver: color-mix(in srgb, var(--isoa-hc-ink) 24%, #ffffff);
   --ia-shade: color-mix(in srgb, var(--isoa-hc-ink) 9%, #ffffff);
@@ -188,8 +212,9 @@
   color: var(--isoa-hc-ink);
 }
 
-.isoa-art .ia-acc { fill: var(--isoa-hc-accent); }
-.isoa-art .ia-acc-stroke { stroke: var(--isoa-hc-accent); }
+.isoa-art .ia-acc { fill: var(--ia-gold); }
+.isoa-art .ia-acc-stroke { stroke: var(--ia-gold); }
+.isoa-art .ia-gold-soft { fill: var(--ia-gold-soft); }
 .isoa-art .ia-pap { fill: var(--ia-paper); }
 .isoa-art .ia-sil { fill: var(--ia-silver); }
 .isoa-art .ia-sha { fill: var(--ia-shade); }
@@ -285,19 +310,21 @@
 
 /* ============================================================ proof card == */
 
-/* erha "NOT TO BRAG, BUT…": 674px tall at 390, 584px at 1440. */
+/* erha "NOT TO BRAG, BUT…": 674px tall at 390, 584px at 1440; a 16px-corner
+   card, 28/20 padding on phones and 40 from 750px. */
 .isoa-proof {
-  /* Desktop row numbers. Ink, not gold: the site has one accent and it is
-     too pale for text (2026-12-20). */
-  --isoa-proof-num: var(--isoa-hc-ink);
+  /* Row numbers from 750px: erha's dark yellow (grey on phones, as erha). */
+  --isoa-proof-num: #e8ad00;
   --isoa-proof-chip: #edeaea;
   --isoa-proof-rule: #cfc9c2;
 }
 
+/* Same height as erha's illustration (200px on phones, 408px from 750px)
+   in our 3:4 drawing box. */
 .isoa-proof__art {
   position: relative;
-  width: 168px;
-  margin: 12px auto 0;
+  width: 150px;
+  margin: 24px auto 0;
 }
 
 /* The drawn bed scene (art_style "scene") keeps the photo's 3:4 box, so the
@@ -333,7 +360,7 @@
 }
 
 .isoa-proof__list {
-  margin-top: 12px;
+  margin-top: 24px;
   border-top: 2px dotted var(--isoa-proof-rule);
 }
 
@@ -342,7 +369,7 @@
   display: grid;
   grid-template-columns: 56px minmax(0, 1fr);
   align-items: baseline;
-  padding: 20px 0 22px;
+  padding: 20px 0;
   border-bottom: 2px dotted var(--isoa-proof-rule);
 }
 
@@ -434,8 +461,8 @@
   }
   .isoa-proof__card {
     display: grid;
-    grid-template-columns: minmax(0, 501fr) minmax(0, 691fr);
-    column-gap: 40px;
+    grid-template-columns: 40% minmax(0, 1fr);
+    column-gap: 48px;
     align-items: start;
   }
   .isoa-proof__art {
@@ -448,7 +475,7 @@
   .isoa-proof__point,
   .isoa-proof__point--car {
     grid-template-columns: 64px minmax(0, 1fr);
-    padding: 24px 0 26px;
+    padding: 24px 0;
   }
   .isoa-proof__num {
     color: var(--isoa-proof-num);
@@ -468,8 +495,10 @@
 /* ========================================================== compare card == */
 
 /* erha "LOSE THE BOTTLE. KEEP THE GINGER.": 489px tall at 390, 460px at
-   1440, where the copy is one centred 856px block. */
+   1440, where the copy is one centred 856px block. A pale-yellow (#fff7c9)
+   16px-corner band, 24/20 padding on phones, plain bold new values. */
 .isoa-compare {
+  --isoa-hc-pad-x: 20px;
   --isoa-hc-pad-y: 24px;
   --isoa-compare-rule: color-mix(in srgb, var(--isoa-hc-ink) 10%, transparent);
 }
@@ -542,29 +571,6 @@
   text-transform: lowercase;
 }
 
-/* The yellow is this card's accent, not its background (2026-12-20): a
-   highlighter band under each new value, drawn in after its strike. The
-   2px padding is given back with a negative margin so the text stays on
-   the rail. */
-.isoa-compare__hl {
-  margin-inline: -2px;
-  padding-inline: 2px;
-  background-image: linear-gradient(transparent 58%, var(--isoa-hc-accent) 58%);
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
-
-.isoa-hc--motion .isoa-compare__hl {
-  background-size: 0% 100%;
-  transition: background-size 0.8s var(--isoa-hc-ease) calc(var(--isoa-delay, 0s) + 0.6s);
-}
-
-.isoa-hc--motion .is-in .isoa-compare__hl {
-  background-size: 100% 100%;
-}
-
 /* Drawn pouch at the card's top-right, placed like erha's flip phone
    (390: 50px wide, 50px down, 150px right of centre; md: 88px at 32/42;
    lg: 104px at 48/49). Rings via .isoa-hc-ring. */
@@ -580,7 +586,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-top: 30px;
+  margin-top: 24px;
   font-size: 12px;
   font-weight: 600;
   line-height: 16px;
@@ -680,7 +686,8 @@
   aspect-ratio: 3 / 4;
   overflow: hidden;
   border-radius: var(--isoa-hc-radius);
-  background-color: color-mix(in srgb, var(--isoa-hc-ink) 10%, var(--isoa-hc-bg));
+  /* erha's empty-tile grey, the page colour. */
+  background-color: #edeaea;
 }
 
 .isoa-bts__track {
@@ -846,6 +853,201 @@
 
 @media (prefers-reduced-motion: reduce) {
   .isoa-bts__tile {
+    transition: none;
+  }
+}
+
+/* ============================================================== socials == */
+
+/* erha "WE DO SOCIALS TOO": 405px tall at 390 (28/16 padding), 502px at
+   1440, where heading, line and row share one centred 868px column. */
+.isoa-ig {
+  --isoa-hc-pad-x: 16px;
+  --isoa-ig-gap: 12px;
+}
+
+/* A custom element is inline until told otherwise. */
+isoa-ig-rail {
+  display: block;
+}
+
+.isoa-ig .isoa-hc__heading {
+  padding-inline: 4px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.isoa-ig__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 8px;
+  padding-inline: 4px;
+}
+
+.isoa-ig__sub {
+  font-size: 14px;
+  line-height: 1.375;
+  color: color-mix(in srgb, var(--isoa-ig-sub) 75%, transparent);
+}
+
+.isoa-ig__sub :is(a, b) {
+  font-weight: 600;
+  color: var(--isoa-ig-sub);
+}
+
+.isoa-ig__sub a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.isoa-ig__nav {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
+.isoa-ig__nav[hidden] {
+  display: none;
+}
+
+.isoa-ig__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--isoa-ig-sub) 15%, transparent);
+  border-radius: 999px;
+  background: #edeaea;
+  color: var(--isoa-ig-sub);
+  cursor: pointer;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.isoa-ig__arrow svg {
+  width: 20px;
+  height: 20px;
+}
+
+.isoa-ig__arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* The 4px inner padding (given back by the negative margin) keeps focus
+   rings and the reveal lift inside the row's clip. */
+.isoa-ig__track {
+  display: flex;
+  gap: var(--isoa-ig-gap);
+  margin: 16px -4px 0;
+  padding: 4px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 4px;
+  scrollbar-width: none;
+}
+
+.isoa-ig__track::-webkit-scrollbar {
+  display: none;
+}
+
+.isoa-ig__post {
+  flex: none;
+  width: 62%;
+  max-width: 250px;
+  scroll-snap-align: start;
+}
+
+.isoa-ig__tile {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--isoa-hc-radius);
+  background-color: #e9e4df;
+}
+
+.isoa-ig__link {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.isoa-ig__media {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--isoa-hc-ease);
+}
+
+.isoa-ig__link:hover .isoa-ig__media,
+.isoa-ig__link:focus-visible .isoa-ig__media {
+  transform: scale(1.03);
+}
+
+.isoa-ig__play {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, #edeaea 85%, transparent);
+  color: var(--isoa-ig-sub);
+  cursor: pointer;
+}
+
+.isoa-ig__play svg {
+  width: 16px;
+  height: 16px;
+}
+
+.isoa-ig__play .isoa-ig__icon-play,
+.isoa-ig__play[aria-pressed="true"] .isoa-ig__icon-pause {
+  display: none;
+}
+
+.isoa-ig__play[aria-pressed="true"] .isoa-ig__icon-play {
+  display: block;
+}
+
+@media screen and (min-width: 750px) {
+  .isoa-ig {
+    --isoa-hc-pad-x: 40px;
+    --isoa-hc-pad-y: 40px;
+    --isoa-ig-gap: 20px;
+  }
+  .isoa-ig__head,
+  .isoa-ig__track {
+    max-width: 868px;
+    margin-inline: auto;
+  }
+  .isoa-ig__sub {
+    font-size: 15px;
+  }
+  .isoa-ig__track {
+    margin-top: 24px;
+  }
+  /* Three tiles fill the column. */
+  .isoa-ig__post {
+    width: calc((100% - var(--isoa-ig-gap) * 2) / 3);
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .isoa-ig__media {
     transition: none;
   }
 }

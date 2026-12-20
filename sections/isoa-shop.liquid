@@ -1,0 +1,787 @@
+{%- comment -%}
+  Shop band — erha.uk's "CHOOSE YOUR SHOT" offers carousel, rebuilt with
+  ISOUA's products (yellow-hero draft, 2026-12-20). Measured on erha.uk at
+  1440×900 and 390×844:
+
+  - title: Inter 700 20px / 1.1 uppercase −0.025em, inset 20px (40px from
+    1024px) so it lines up with the card copy.
+  - a sideways snap track in a rounded viewport (12px, 16px from 1024px);
+    cards are min(100% − 70px, 360px) wide on phones and 30% − 16px from
+    1024px, 20px / 24px apart, so the next card always peeks in.
+  - card: #f5f5f5, aspect 328 / 441, 24/20/17 padding (40/40/34 from 1024px);
+    the sizes inside scale with the card (container units): a big lowercase
+    word (900, 9.3cqw, −0.045em) with a pill beside it, the product standing
+    on a stage over a squashed, skewed copy of itself as its cast shadow, a
+    NAME + price row, one line of copy, and an outlined pill button
+    "ORDER NOW - price".
+  - cards with more than one pack size get erha's two-way switch on the
+    stage; switching swaps the pile of products, name, price and link.
+  - dots under the track: one per place the track can come to rest.
+
+  ISOUA differences: the pills and the switch's active side are the dark
+  yellow of the announcement bar instead of erha's grey, and the track sits
+  on the header pill's rail. Product art: a transparent cut-out from the
+  image picker, else a bundled ISOUA cut-out, else the product photo.
+
+  Pack sizes: "Variants" lists variant titles ("SET OF 2, SET OF 3"); Name,
+  Text, Button and Switch labels take one value per pack size, separated by
+  " | ". The number in a variant title sets how many products are drawn (1,
+  2, 3, or 5 for anything above 3). "[save]" in the pill becomes the saving
+  against the compare-at price.
+{%- endcomment -%}
+{{ 'isoa-home-cards.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'isoa-home-cards.js' | asset_url }}" defer></script>
+{%- liquid
+  assign s = section.settings
+-%}
+<section
+  class="isoa-hc isoa-offers"
+  {% if s.animate %}data-isoa-motion{% endif %}
+  style="--isoa-offers-ink: {{ s.ink }}; --isoa-offers-card: {{ s.card_bg }}; --isoa-offers-accent: {{ s.accent }}; --isoa-offers-accent-ink: {{ s.accent_text }};"
+>
+  <div class="isoa-offers__inner">
+    {%- if s.heading != blank -%}
+      <h2 class="isoa-offers__title" data-isoa-reveal>{{ s.heading | escape }}</h2>
+    {%- endif -%}
+
+    <div class="isoa-offers__viewport" data-isoa-reveal style="--isoa-delay: 0.08s;">
+      <div class="isoa-offers__track" data-isoa-offers-track>
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign b = block.settings
+            assign p = b.product
+            assign wanted = b.variants | split: ','
+            assign labels = b.toggle_labels | split: '|'
+            assign names = b.name | split: '|'
+            assign subs = b.sub | split: '|'
+            assign buys = b.button_label | split: '|'
+            assign meta_sub = p.metafields.custom.card_subtitle.value | default: ''
+
+            assign all_scenes = ''
+            assign sel_name = ''
+            assign sel_sub = ''
+            assign sel_buy = ''
+            assign sel_price = ''
+            assign sel_was = ''
+            assign sel_pill = ''
+            assign sel_url = ''
+
+            assign opt_ids = ''
+            for t in wanted
+              assign want = t | strip | downcase
+              for v in p.variants
+                assign have = v.title | downcase
+                if have == want
+                  assign opt_ids = opt_ids | append: v.id | append: ','
+                  break
+                endif
+              endfor
+            endfor
+            if opt_ids == blank and p != blank
+              assign opt_ids = p.selected_or_first_available_variant.id | append: ','
+            endif
+            assign opt_ids = opt_ids | split: ','
+            assign opt_count = opt_ids.size
+            assign sel_i = 0
+            if b.default_last
+              assign sel_i = opt_count | minus: 1
+            endif
+
+            assign tall = false
+            assign art_w = 1
+            assign art_h = 1
+            if b.image != blank
+              assign art_w = b.image.width
+              assign art_h = b.image.height
+              if b.image.aspect_ratio < 0.75
+                assign tall = true
+              endif
+            elsif b.art == 'mask'
+              assign art_w = 541
+              assign art_h = 572
+            elsif b.art == 'clips'
+              assign art_w = 318
+              assign art_h = 612
+              assign tall = true
+            endif
+          -%}
+          {%- capture art_src -%}
+            {%- if b.image != blank -%}{{ b.image | image_url: width: 900 }}
+            {%- elsif b.art == 'mask' -%}{{ 'isoa-cutout-recovery-mask.webp' | asset_url }}
+            {%- elsif b.art == 'clips' -%}{{ 'isoa-cutout-hair-clips.webp' | asset_url }}
+            {%- endif -%}
+          {%- endcapture -%}
+
+          {%- capture seg -%}
+            {%- for id in opt_ids -%}
+              {%- liquid
+                assign i = forloop.index0
+                assign idn = id | plus: 0
+                assign v = p.variants | where: 'id', idn | first
+
+                assign n = v.title | split: ' ' | last | plus: 0
+                if n < 1
+                  assign n = 1
+                elsif n > 3
+                  assign n = 5
+                endif
+
+                assign o_name = names[i] | strip
+                if o_name == blank
+                  assign o_name = names.first | strip | default: p.title
+                endif
+                assign o_sub = subs[i] | strip
+                if o_sub == blank
+                  assign o_sub = subs.first | strip | default: meta_sub
+                endif
+                assign o_buy = buys[i] | strip
+                if o_buy == blank
+                  assign o_buy = buys.first | strip | default: 'order now'
+                endif
+                assign o_label = labels[i] | strip
+                if o_label == blank
+                  assign o_label = v.title | downcase
+                endif
+
+                assign o_price = v.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' | replace: 'INR ', '₹'
+                assign o_was = ''
+                assign o_save = 0
+                if v.compare_at_price > v.price
+                  assign o_was = v.compare_at_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' | replace: 'INR ', '₹'
+                  assign o_save = v.compare_at_price | minus: v.price | times: 100.0 | divided_by: v.compare_at_price | round
+                endif
+                assign o_pill = b.pill | replace: '[save]', o_save
+                if b.pill contains '[save]' and o_save == 0
+                  assign o_pill = ''
+                endif
+                assign o_url = p.url | append: '?variant=' | append: v.id
+
+                if i == sel_i
+                  assign sel_name = o_name
+                  assign sel_sub = o_sub
+                  assign sel_buy = o_buy
+                  assign sel_price = o_price
+                  assign sel_was = o_was
+                  assign sel_pill = o_pill
+                  assign sel_url = o_url
+                endif
+              -%}
+              <button
+                type="button"
+                aria-pressed="{% if i == sel_i %}true{% else %}false{% endif %}"
+                data-i="{{ i }}"
+                data-name="{{ o_name | escape }}"
+                data-sub="{{ o_sub | escape }}"
+                data-buy="{{ o_buy | escape }}"
+                data-price="{{ o_price | escape }}"
+                data-was="{{ o_was | escape }}"
+                data-pill="{{ o_pill | escape }}"
+                data-url="{{ o_url }}"
+              >
+                {{- o_label | escape -}}
+              </button>
+              {%- capture scene -%}
+                <div
+                  class="isoa-offers__scene isoa-offers__scene--n{{ n }}"
+                  data-i="{{ i }}"
+                  data-hidden="{% if i == sel_i %}false{% else %}true{% endif %}"
+                  {% unless i == sel_i %}
+                    aria-hidden="true"
+                  {% endunless %}
+                >
+                  {%- if art_src != blank -%}
+                    {%- for k in (1..n) -%}
+                      <div class="isoa-offers__obj">
+                        <img class="isoa-offers__sh" src="{{ art_src }}" width="{{ art_w }}" height="{{ art_h }}" alt="" aria-hidden="true" loading="lazy" draggable="false">
+                        <img class="isoa-offers__img" src="{{ art_src }}" width="{{ art_w }}" height="{{ art_h }}" alt="{% if forloop.last %}{{ p.title | escape }}, {{ o_label | escape }}{% endif %}" loading="lazy" draggable="false">
+                      </div>
+                    {%- endfor -%}
+                  {%- elsif p.featured_media -%}
+                    {{ p.featured_media | image_url: width: 900 | image_tag: class: 'isoa-offers__photo', loading: 'lazy', alt: p.title, draggable: 'false' }}
+                  {%- endif -%}
+                </div>
+              {%- endcapture -%}
+              {%- assign all_scenes = all_scenes | append: scene -%}
+            {%- endfor -%}
+          {%- endcapture -%}
+
+          <article
+            class="isoa-offers__card{% if tall %} isoa-offers__card--tall{% endif %}"
+            aria-label="{{ b.word | default: p.title | escape }}"
+            {{ block.shopify_attributes }}
+          >
+            <div class="isoa-offers__top">
+              <p class="isoa-offers__word">{{ b.word | escape }}</p>
+              {%- if b.pill != blank -%}
+                <span class="isoa-offers__pill" data-f="pill"{% if sel_pill == blank %} hidden{% endif %}>
+                  {{- sel_pill | escape -}}
+                </span>
+              {%- endif -%}
+            </div>
+
+            <div class="isoa-offers__stage">
+              {%- if p == blank -%}
+                {{ 'product-1' | placeholder_svg_tag: 'isoa-offers__photo isoa-hc__placeholder' }}
+              {%- else -%}
+                {{ all_scenes }}
+                {%- if opt_count > 1 -%}
+                  <div class="isoa-offers__seg" role="group" aria-label="{{ s.switch_label | escape }}">{{ seg }}</div>
+                {%- endif -%}
+              {%- endif -%}
+            </div>
+
+            {%- if p == blank -%}
+              <div class="isoa-offers__row"><span class="isoa-offers__name">product name</span></div>
+            {%- else -%}
+              <div class="isoa-offers__row">
+                <span class="isoa-offers__name" data-f="name">{{ sel_name | escape }}</span>
+                {%- comment -%} One line on purpose: the old price's margin is the only gap. Read as "Was ₹2,499, now ₹1,999". {%- endcomment -%}
+                <span class="isoa-offers__price"><s class="isoa-offers__was" data-f="was"{% if sel_was == blank %} hidden{% endif %}><span class="isoa-hc__vh">Was </span><span data-f="was-v">{{ sel_was }}</span><span class="isoa-hc__vh">, now </span></s><span data-f="price">{{ sel_price }}</span></span>
+              </div>
+              {%- if sel_sub != blank or opt_count > 1 -%}
+                <p class="isoa-offers__sub" data-f="sub">{{ sel_sub | escape }}</p>
+              {%- endif -%}
+              <a class="isoa-offers__buy" href="{{ sel_url }}" data-f="buy"><span data-f="buy-t">{{ sel_buy | escape }}</span>&nbsp;-<b data-f="buy-p">{{ sel_price }}</b></a>
+            {%- endif -%}
+          </article>
+        {%- endfor -%}
+        <span class="isoa-offers__spacer" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="isoa-offers__dots" data-isoa-offers-dots hidden></div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const root = document.currentScript.previousElementSibling;
+    const track = root && root.querySelector('[data-isoa-offers-track]');
+    if (!track) return;
+    const dots = root.querySelector('[data-isoa-offers-dots]');
+    const cards = [...track.querySelectorAll('.isoa-offers__card')];
+    const smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
+    /* Pack-size switch: swaps the pile of products and the card's copy. */
+    cards.forEach((card) => {
+      const seg = card.querySelector('.isoa-offers__seg');
+      if (!seg) return;
+      const f = (k) => card.querySelector(`[data-f="${k}"]`);
+      seg.addEventListener('click', (event) => {
+        const btn = event.target.closest('button');
+        if (!btn || btn.getAttribute('aria-pressed') === 'true') return;
+        const d = btn.dataset;
+        seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        card.querySelectorAll('.isoa-offers__scene').forEach((scene) => {
+          const on = scene.dataset.i === d.i;
+          scene.dataset.hidden = String(!on);
+          if (on) scene.removeAttribute('aria-hidden');
+          else scene.setAttribute('aria-hidden', 'true');
+        });
+        f('name').textContent = d.name;
+        f('sub').textContent = d.sub;
+        f('price').textContent = d.price;
+        f('was-v').textContent = d.was;
+        f('was').hidden = !d.was;
+        f('buy-t').textContent = d.buy;
+        f('buy-p').textContent = d.price;
+        f('buy').href = d.url;
+        const pill = f('pill');
+        if (pill) {
+          pill.textContent = d.pill;
+          pill.hidden = !d.pill;
+        }
+      });
+    });
+
+    /* Dots: one per place the track can come to rest. */
+    let stops = [];
+    const mark = () => {
+      if (stops.length < 2) return;
+      const x = track.scrollLeft;
+      let best = 0;
+      stops.forEach((stop, n) => {
+        if (Math.abs(stop - x) < Math.abs(stops[best] - x)) best = n;
+      });
+      [...dots.children].forEach((dot, n) => dot.setAttribute('aria-current', String(n === best)));
+    };
+    const build = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      const base = cards.length ? cards[0].offsetLeft : 0;
+      stops = max > 2 ? [...new Set(cards.map((c) => Math.round(Math.min(c.offsetLeft - base, max))))] : [];
+      dots.replaceChildren(
+        ...stops.map((stop, n) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.setAttribute('aria-label', `Show cards, stop ${n + 1} of ${stops.length}`);
+          dot.addEventListener('click', () => track.scrollTo({ left: stop, behavior: smooth }));
+          return dot;
+        })
+      );
+      dots.hidden = stops.length < 2;
+      mark();
+    };
+    track.addEventListener('scroll', mark, { passive: true });
+    new ResizeObserver(build).observe(track);
+
+    /* Mouse drag, like erha's track; a drag never counts as a click. */
+    let drag = null;
+    let dragEnd = 0;
+    const nearest = (x) => (stops.length ? stops.reduce((a, b) => (Math.abs(b - x) < Math.abs(a - x) ? b : a)) : x);
+    track.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest('button')) return;
+      drag = { x: event.clientX, left: track.scrollLeft, moved: false };
+    });
+    window.addEventListener('pointermove', (event) => {
+      if (!drag) return;
+      const dx = event.clientX - drag.x;
+      if (!drag.moved) {
+        if (Math.abs(dx) < 5) return;
+        drag.moved = true;
+        track.classList.add('is-dragging');
+      }
+      track.scrollLeft = drag.left - dx;
+    });
+    window.addEventListener('pointerup', () => {
+      if (!drag) return;
+      const moved = drag.moved;
+      drag = null;
+      if (!moved) return;
+      dragEnd = performance.now();
+      track.scrollTo({ left: nearest(track.scrollLeft), behavior: smooth });
+      const release = () => track.classList.remove('is-dragging');
+      if ('onscrollend' in window) track.addEventListener('scrollend', release, { once: true });
+      setTimeout(release, 600);
+    });
+    track.addEventListener(
+      'click',
+      (event) => {
+        if (performance.now() - dragEnd < 80) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+      },
+      true
+    );
+
+    /* Theme editor: bring a selected card into view. */
+    document.addEventListener('shopify:block:select', (event) => {
+      const card = event.target.closest && event.target.closest('.isoa-offers__card');
+      if (card && track.contains(card)) {
+        const base = cards[0] ? cards[0].offsetLeft : 0;
+        track.scrollTo({ left: nearest(card.offsetLeft - base), behavior: smooth });
+      }
+    });
+  })();
+</script>
+
+{%- style -%}
+  .isoa-offers {
+    color: var(--isoa-offers-ink);
+  }
+
+  .isoa-offers__inner {
+    max-width: var(--isoa-band-width, min(calc(var(--page-width) - var(--page-margin) * 2), calc(100% - var(--page-margin) * 2)));
+    margin-inline: auto;
+  }
+
+  .isoa-offers__title {
+    margin: 0 0 12px;
+    padding-left: 20px;
+    color: var(--isoa-offers-ink);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    text-align: left;
+    text-transform: uppercase;
+  }
+
+  .isoa-offers__viewport {
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  .isoa-offers__track {
+    position: relative;
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .isoa-offers__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .isoa-offers__track.is-dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+  }
+
+  .isoa-offers__spacer {
+    flex: 0 0 50px;
+  }
+
+  .isoa-offers__card {
+    position: relative;
+    display: flex;
+    flex: 0 0 min(100% - 70px, 360px);
+    flex-direction: column;
+    aspect-ratio: 328 / 441;
+    overflow: hidden;
+    padding: 24px 20px 17px;
+    border-radius: 12px;
+    background: var(--isoa-offers-card);
+    color: var(--isoa-offers-ink);
+    scroll-snap-align: start;
+    user-select: none;
+    container-type: inline-size;
+  }
+
+  .isoa-offers__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .isoa-offers__word {
+    margin: 0;
+    color: var(--isoa-offers-ink);
+    font-size: 9.3cqw;
+    font-weight: 900;
+    line-height: 0.8;
+    letter-spacing: -0.045em;
+  }
+
+  /* erha's grey "save 15%" pill, in the announcement bar's dark yellow. */
+  .isoa-offers__pill {
+    margin-top: 0.3cqw;
+    padding: 1.1cqw 3cqw 1.3cqw;
+    border-radius: 999px;
+    background: var(--isoa-offers-accent);
+    color: var(--isoa-offers-accent-ink);
+    font-size: max(9.5px, 3.1cqw);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .isoa-offers__pill[hidden],
+  .isoa-offers__was[hidden],
+  .isoa-offers__dots[hidden] {
+    display: none;
+  }
+
+  .isoa-offers__stage {
+    position: relative;
+    flex: 1 1 0%;
+    margin: 0 -1cqw;
+  }
+
+  .isoa-offers__scene {
+    position: absolute;
+    inset: 0;
+    transition: opacity 0.35s;
+  }
+
+  .isoa-offers__scene[data-hidden="true"] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .isoa-offers__obj {
+    position: absolute;
+  }
+
+  .isoa-offers__img {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+  }
+
+  /* The cast shadow: the product itself, blacked out, squashed and skewed
+     back along the floor, fading towards its far edge. */
+  .isoa-offers__sh {
+    position: absolute;
+    z-index: 0;
+    bottom: 1.2cqw;
+    left: 0;
+    width: 100%;
+    height: auto;
+    opacity: 0.24;
+    filter: brightness(0) blur(2.5px);
+    transform: skew(-50deg) scaleY(0.17);
+    transform-origin: 50% 100%;
+    -webkit-mask-image: linear-gradient(rgb(0 0 0 / 0) 0%, rgb(0 0 0 / 0.5) 50%, rgb(0 0 0) 100%);
+    mask-image: linear-gradient(rgb(0 0 0 / 0) 0%, rgb(0 0 0 / 0.5) 50%, rgb(0 0 0) 100%);
+    pointer-events: none;
+  }
+
+  /* Piles for the pouch, a near-square cut-out: back row first, front last. */
+  .isoa-offers__scene--n1 .isoa-offers__obj { left: 20%; bottom: 15%; width: 60%; }
+  .isoa-offers__scene--n2 .isoa-offers__obj:nth-child(1) { left: 4%; bottom: 30%; width: 50%; }
+  .isoa-offers__scene--n2 .isoa-offers__obj:nth-child(2) { left: 42%; bottom: 13%; width: 52%; }
+  .isoa-offers__scene--n3 .isoa-offers__obj:nth-child(1) { left: 1%; bottom: 33%; width: 45%; }
+  .isoa-offers__scene--n3 .isoa-offers__obj:nth-child(2) { left: 54%; bottom: 33%; width: 45%; }
+  .isoa-offers__scene--n3 .isoa-offers__obj:nth-child(3) { left: 26%; bottom: 12%; width: 48%; }
+  .isoa-offers__scene--n5 .isoa-offers__obj:nth-child(1) { left: 0; bottom: 40%; width: 40%; }
+  .isoa-offers__scene--n5 .isoa-offers__obj:nth-child(2) { left: 30%; bottom: 43%; width: 40%; }
+  .isoa-offers__scene--n5 .isoa-offers__obj:nth-child(3) { left: 60%; bottom: 40%; width: 40%; }
+  .isoa-offers__scene--n5 .isoa-offers__obj:nth-child(4) { left: 12%; bottom: 12%; width: 42%; }
+  .isoa-offers__scene--n5 .isoa-offers__obj:nth-child(5) { left: 46%; bottom: 12%; width: 42%; }
+
+  /* Piles for tall cut-outs (the clips). */
+  .isoa-offers__card--tall .isoa-offers__scene--n1 .isoa-offers__obj { left: 33%; bottom: 13%; width: 34%; }
+  .isoa-offers__card--tall .isoa-offers__scene--n2 .isoa-offers__obj:nth-child(1) { left: 18%; bottom: 20%; width: 30%; }
+  .isoa-offers__card--tall .isoa-offers__scene--n2 .isoa-offers__obj:nth-child(2) { left: 50%; bottom: 12%; width: 30%; }
+  .isoa-offers__card--tall .isoa-offers__scene--n3 .isoa-offers__obj:nth-child(1) { left: 8%; bottom: 20%; width: 27%; }
+  .isoa-offers__card--tall .isoa-offers__scene--n3 .isoa-offers__obj:nth-child(2) { left: 62%; bottom: 20%; width: 27%; }
+  .isoa-offers__card--tall .isoa-offers__scene--n3 .isoa-offers__obj:nth-child(3) { left: 36%; bottom: 10%; width: 28%; }
+  .isoa-offers__card--tall .isoa-offers__scene--n5 .isoa-offers__obj { bottom: 14%; width: 19%; }
+  .isoa-offers__card--tall .isoa-offers__scene--n5 .isoa-offers__obj:nth-child(1) { left: 1%; }
+  .isoa-offers__card--tall .isoa-offers__scene--n5 .isoa-offers__obj:nth-child(2) { left: 21%; }
+  .isoa-offers__card--tall .isoa-offers__scene--n5 .isoa-offers__obj:nth-child(3) { left: 41%; }
+  .isoa-offers__card--tall .isoa-offers__scene--n5 .isoa-offers__obj:nth-child(4) { left: 61%; }
+  .isoa-offers__card--tall .isoa-offers__scene--n5 .isoa-offers__obj:nth-child(5) { left: 81%; }
+
+  /* No cut-out: the product photo, its paper-white ground melted into the card. */
+  .isoa-offers__photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+
+  .isoa-offers__seg {
+    position: absolute;
+    z-index: 5;
+    bottom: 1.5cqw;
+    left: 50%;
+    display: inline-flex;
+    padding: 2px;
+    border: 1px solid #dcdcdc;
+    border-radius: 999px;
+    background: #fff;
+    transform: translateX(-50%);
+  }
+
+  .isoa-offers__seg button {
+    padding: 1.2cqw 3.4cqw;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--isoa-offers-ink);
+    font: inherit;
+    font-size: max(10px, 3.2cqw);
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .isoa-offers__seg button[aria-pressed="true"] {
+    background: var(--isoa-offers-accent);
+    color: var(--isoa-offers-accent-ink);
+  }
+
+  .isoa-offers__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 8px;
+    margin-top: 3cqw;
+  }
+
+  .isoa-offers__name,
+  .isoa-offers__price {
+    font-size: clamp(10.5px, 4.15cqw, 16px);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .isoa-offers__name {
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .isoa-offers__price {
+    margin-left: auto;
+    font-weight: 500;
+  }
+
+  .isoa-offers__was {
+    margin-right: 0.35em;
+    color: #9b9a9a;
+    font-weight: 400;
+    text-decoration: line-through 1.5px;
+  }
+
+  .isoa-offers__sub {
+    margin: 1.4cqw 0 0;
+    font-size: max(12.5px, 4.3cqw);
+    font-weight: 400;
+  }
+
+  .isoa-offers__buy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: max(30px, 9.4cqw);
+    margin-top: 5.6cqw;
+    border: 1.5px solid var(--isoa-offers-ink);
+    border-radius: 999px;
+    background: none;
+    color: var(--isoa-offers-ink);
+    font-size: max(11.5px, 4.15cqw);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: background-color 0.15s, color 0.15s;
+  }
+
+  .isoa-offers__buy b {
+    margin-left: 0.35em;
+    font-weight: 700;
+  }
+
+  .isoa-offers__buy:hover {
+    background: var(--isoa-offers-ink);
+    color: #fff;
+  }
+
+  .isoa-offers__dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 8px;
+  }
+
+  .isoa-offers__dots button {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--isoa-offers-ink);
+    cursor: pointer;
+    transition: width 0.2s, height 0.2s;
+  }
+
+  .isoa-offers__dots button[aria-current="true"] {
+    width: 12px;
+    height: 12px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .isoa-offers__scene,
+    .isoa-offers__dots button,
+    .isoa-offers__buy {
+      transition: none;
+    }
+  }
+
+  @media screen and (min-width: 1024px) {
+    .isoa-offers__title {
+      margin-bottom: 16px;
+      padding-left: 40px;
+    }
+
+    .isoa-offers__viewport {
+      border-radius: 16px;
+    }
+
+    .isoa-offers__track {
+      gap: 24px;
+    }
+
+    .isoa-offers__card {
+      flex: 0 0 calc(30% - 16px);
+      padding: 40px 40px 34px;
+      border-radius: 16px;
+    }
+
+    .isoa-offers__stage {
+      margin: 0 -16px;
+    }
+
+    .isoa-offers__spacer {
+      display: none;
+    }
+
+    .isoa-offers__dots {
+      margin-top: 16px;
+    }
+  }
+
+  @media screen and (min-width: 1024px) and (max-width: 1279px) {
+    .isoa-offers__buy {
+      font-size: 11px;
+      letter-spacing: 0.01em;
+    }
+  }
+{%- endstyle -%}
+
+{% schema %}
+{
+  "name": "ISOUA shop cards",
+  "tag": "div",
+  "class": "isoa-shop-section",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "shop isoua" },
+    { "type": "text", "id": "switch_label", "label": "Pack-size switch name", "info": "Read out by screen readers.", "default": "Pack size" },
+    { "type": "checkbox", "id": "animate", "label": "Fade in on scroll", "default": true },
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "card_bg", "label": "Card", "default": "#f5f5f5" },
+    { "type": "color", "id": "ink", "label": "Text", "default": "#5a5a5a" },
+    { "type": "color", "id": "accent", "label": "Pills and switch", "default": "#e8ad00" },
+    { "type": "color", "id": "accent_text", "label": "Pill text", "default": "#424242" }
+  ],
+  "blocks": [
+    {
+      "type": "offer",
+      "name": "Card",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "word", "label": "Big word", "default": "original" },
+        { "type": "text", "id": "pill", "label": "Pill", "info": "[save] shows the saving against the compare-at price, e.g. save [save]%. Empty hides the pill." },
+        { "type": "header", "content": "Pack sizes" },
+        { "type": "text", "id": "variants", "label": "Variants", "info": "Variant titles, comma-separated, e.g. SET OF 2, SET OF 3. Two or more add a switch. Empty uses the first available variant." },
+        { "type": "text", "id": "toggle_labels", "label": "Switch labels", "info": "One per variant, separated by |" },
+        { "type": "checkbox", "id": "default_last", "label": "Start on the last pack size", "default": true },
+        { "type": "header", "content": "Copy" },
+        { "type": "text", "id": "name", "label": "Name", "info": "Empty uses the product title. One per variant, separated by |" },
+        { "type": "text", "id": "sub", "label": "Text", "info": "Empty uses the card subtitle metafield. One per variant, separated by |" },
+        { "type": "text", "id": "button_label", "label": "Button", "default": "order now", "info": "The price is added after it. One per variant, separated by |" },
+        { "type": "header", "content": "Product art" },
+        { "type": "image_picker", "id": "image", "label": "Cut-out", "info": "A transparent PNG or WebP of the product alone. Replaces the bundled cut-out." },
+        {
+          "type": "select",
+          "id": "art",
+          "label": "Bundled cut-out",
+          "default": "mask",
+          "options": [
+            { "value": "mask", "label": "Recovery mask pouch" },
+            { "value": "clips", "label": "Hair clips" },
+            { "value": "photo", "label": "Product photo" }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "ISOUA shop cards", "blocks": [{ "type": "offer" }, { "type": "offer" }, { "type": "offer" }] }
+  ]
+}
+{% endschema %}

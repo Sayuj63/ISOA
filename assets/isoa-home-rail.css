@@ -20,7 +20,84 @@
       in, 48px from 1024px (ss-header-1 padding), and the 7/6 frame keeps the
       row at the height it had at 2.7 cards per view. 10px corners like every
       other homepage card.
+
+   3. Page colour and cards. erha's #edeaea page (yellow-hero draft,
+      2026-12-20) with its card shape on the older sections too: #f8f8f8
+      cards with 16px corners (ss-image-with-text, media-with-content) and
+      erha's #f4f1f0 footer. Those sections read the --isoa-card-* and
+      --isoa-footer-bg variables in their own rules and keep their old look
+      on every other page. Full-bleed wrappers that paint the white scheme-1
+      are cleared (the announcement bar's section); swapping in the
+      transparent scheme would also recolour their text. The header's band is
+      cleared in ss-header-1 (floating pill) and ss-image-with-text's outer
+      colour is blank in templates/index.json.
    ============================================================================= */
+
+/* 4. erha's geometry (yellow-hero draft, measured 2026-12-20 at 390-1920):
+      the announcement bar, header pill and hero frame sit 8px from the
+      viewport edge, 12px from 1024px (--page-margin drives all three); the
+      cards sit 16px in, then 4vw capped at 48px from 750px, and are never
+      wider than 1312px (--isoa-band-*). The hero starts 6px / 8px under
+      the pill. */
+body.template-index.page-width-wide {
+  --page-margin: 8px;
+  --isoa-band-inset: 16px;
+  --isoa-hero-gap: 6px;
+  /* erha's 16px / 24px between cards (each section pads half). */
+  --isoa-section-half-gap: 8px;
+}
+
+@media screen and (min-width: 750px) {
+  body.template-index.page-width-wide {
+    --isoa-band-inset: min(4vw, 48px);
+    --isoa-hero-gap: 8px;
+    --isoa-section-half-gap: 12px;
+  }
+}
+
+/* erha's announcement bar starts 8px from the top (the block's own margin,
+   shared with every page, is 10px). */
+body.template-index [class*="ai-announcement-bar-container-"] {
+  margin-top: 8px;
+}
+
+/* The erha-style footer (sections/isoa-footer.liquid) replaces this one on
+   the home page. */
+body.template-index [id$="__ss_footer_7_MGqMrt"] {
+  display: none;
+}
+
+@media screen and (min-width: 1024px) {
+  body.template-index.page-width-wide {
+    --page-margin: 12px;
+  }
+}
+
+body.template-index {
+  --isoa-band-width: min(1312px, 100% - var(--isoa-band-inset) * 2);
+  --isoa-card-bg: #f8f8f8;
+  --isoa-card-radius: 16px;
+  --isoa-card-pad-x: 20px;
+  --isoa-footer-bg: #f4f1f0;
+  --isoa-banner-ink: #5a5a5a;
+  background-color: #edeaea;
+}
+
+body.template-index .shopify-section-group-header-group .section-background {
+  background-color: transparent;
+}
+
+/* media-with-content paints its card on the section background, which fills
+   the whole section: inset it to the rail and the 5px rhythm. On phones the
+   copy under the photo gets erha's 28px card padding at the bottom. */
+body.template-index [id$="__media_with_content_6PehFB"] > .section-background {
+  inset: var(--isoa-section-half-gap, 5px) var(--page-margin);
+  background-color: var(--isoa-card-bg);
+}
+
+body.template-index [id$="__media_with_content_6PehFB"] {
+  --isoa-mwc-pad-end: 28px;
+}
 
 body.template-index :is(
   [id$="__ss_featured_collection_6_new_FjMQdk"],

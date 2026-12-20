@@ -1,0 +1,214 @@
+{% comment %}
+  Socials strip — the "WE DO SOCIALS TOO" card on erha.uk, measured
+  2026-12-20 at 390 and 1440.
+
+  Phones: heading, then the handle line with ‹ › buttons on its right, then
+  a swipe row of 4:5 tiles 62% of the card wide (250px at most), 12px apart.
+  From 750px: heading, handle line and row share one centred 868px column
+  and three tiles fill it, 20px apart; the buttons stay while there are more
+  posts than fit. A post can be a photo or a looping muted video with a
+  pause button, and links to the post (the profile by default).
+
+  Shares the header-pill rail, type and motion with the other home cards
+  through assets/isoa-home-cards.css; the row is <isoa-ig-rail> in
+  assets/isoa-home-cards.js.
+{% endcomment %}
+
+{{ 'isoa-home-cards.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'isoa-home-cards.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign s = section.settings
+  assign chevron_prev = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>'
+  assign chevron_next = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>'
+-%}
+
+<section
+  class="isoa-hc isoa-ig"
+  {% if s.animate %}data-isoa-motion{% endif %}
+  style="--isoa-hc-bg: {{ s.card_bg }}; --isoa-hc-ink: {{ s.ink }}; --isoa-ig-sub: {{ s.sub_color }};"
+>
+  <isoa-ig-rail class="isoa-hc__card">
+    <div class="isoa-ig__head" data-isoa-reveal>
+      {%- if s.heading != blank -%}
+        <h2 class="isoa-hc__heading isoa-ig__title">{{ s.heading | escape }}</h2>
+      {%- endif -%}
+      <div class="isoa-ig__bar">
+        {%- if s.text != blank or s.handle != blank -%}
+          <p class="isoa-ig__sub">
+            {{- s.text | escape -}}
+            {%- if s.handle != blank -%}
+              {%- if s.text != blank -%}{{ ' ' }}{%- endif -%}
+              {%- if s.profile != blank -%}
+                <a href="{{ s.profile }}" target="_blank" rel="noopener">
+                  {{- s.handle | escape -}}
+                  <span class="isoa-hc__vh"> (opens in a new tab)</span>
+                </a>
+              {%- else -%}
+                <b>{{ s.handle | escape }}</b>
+              {%- endif -%}
+            {%- endif -%}
+          </p>
+        {%- endif -%}
+        <div class="isoa-ig__nav" hidden>
+          <button type="button" class="isoa-ig__arrow" data-prev aria-label="Previous posts">{{ chevron_prev }}</button>
+          <button type="button" class="isoa-ig__arrow" data-next aria-label="Next posts">{{ chevron_next }}</button>
+        </div>
+      </div>
+    </div>
+
+    {%- comment -%} The row fades in as one: posts off to the side would otherwise wait,
+      hidden, until they are swiped into view. {%- endcomment -%}
+    <ul class="isoa-ig__track" data-track data-isoa-reveal style="--isoa-delay: 0.1s;">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign b = block.settings
+          assign href = b.link | default: s.profile
+          assign alt = b.alt | default: b.image.alt | default: s.heading
+        -%}
+        <li class="isoa-ig__post" {{ block.shopify_attributes }}>
+          <div class="isoa-ig__tile">
+            {%- if b.video != blank -%}
+              {{
+                b.video
+                | video_tag:
+                  autoplay: true,
+                  loop: true,
+                  muted: true,
+                  playsinline: true,
+                  controls: false,
+                  preload: 'metadata',
+                  image_size: '700x',
+                  class: 'isoa-ig__media'
+              }}
+              <button type="button" class="isoa-ig__play" data-play aria-pressed="false" aria-label="Pause video">
+                <svg class="isoa-ig__icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg>
+                <svg class="isoa-ig__icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>
+              </button>
+            {%- elsif b.image != blank -%}
+              {%- if href != blank -%}<a class="isoa-ig__link" href="{{ href }}" target="_blank" rel="noopener">{%- endif -%}
+              {{
+                b.image
+                | image_url: width: 700
+                | image_tag:
+                  widths: '250, 400, 550, 700',
+                  sizes: '(min-width: 750px) 280px, 62vw',
+                  loading: 'lazy',
+                  alt: alt,
+                  class: 'isoa-ig__media'
+              }}
+              {%- if href != blank -%}<span class="isoa-hc__vh"> (opens in a new tab)</span></a>{%- endif -%}
+            {%- else -%}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'isoa-ig__media isoa-hc__placeholder' }}
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </isoa-ig-rail>
+</section>
+
+{% schema %}
+{
+  "name": "ISOA socials",
+  "tag": "div",
+  "class": "isoa-ig-section",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "isoua + you"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Line under the heading",
+      "default": "Find us on socials:"
+    },
+    {
+      "type": "text",
+      "id": "handle",
+      "label": "Handle",
+      "default": "@isouaskin"
+    },
+    {
+      "type": "url",
+      "id": "profile",
+      "label": "Profile link",
+      "info": "The handle and every post without its own link open this."
+    },
+    {
+      "type": "header",
+      "content": "Colours"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Card background",
+      "default": "#f8f8f8"
+    },
+    {
+      "type": "color",
+      "id": "ink",
+      "label": "Heading",
+      "default": "#5a5a5a"
+    },
+    {
+      "type": "color",
+      "id": "sub_color",
+      "label": "Line and handle",
+      "default": "#2a211c"
+    },
+    {
+      "type": "checkbox",
+      "id": "animate",
+      "label": "Fade in on scroll",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "post",
+      "name": "Post",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo",
+          "info": "Portrait 4:5 works best."
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video",
+          "info": "Plays muted on a loop in place of the photo."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Post link",
+          "info": "Photos only. Leave blank to open the profile."
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Photo description",
+          "info": "For screen readers. Leave blank to use the photo's own alt text."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ISOA socials",
+      "blocks": [
+        { "type": "post" },
+        { "type": "post" },
+        { "type": "post" }
+      ]
+    }
+  ]
+}
+{% endschema %}

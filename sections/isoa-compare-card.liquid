@@ -69,7 +69,7 @@
                 {%- endif -%}
                 <span class="isoa-compare__new">
                   {%- if s.after_name != blank -%}<span class="isoa-hc__vh">{{ s.after_name }}: </span>{%- endif -%}
-                  <span class="isoa-compare__hl">{{- block.settings.after -}}</span>
+                  {{- block.settings.after -}}
                 </span>
               </dd>
             </div>
@@ -155,13 +155,13 @@
       "type": "color",
       "id": "card_bg",
       "label": "Card background",
-      "default": "#f1f0ed"
+      "default": "#fff7c9"
     },
     {
       "type": "color",
       "id": "ink",
       "label": "Text",
-      "default": "#67645e"
+      "default": "#5a5a5a"
     },
     {
       "type": "checkbox",

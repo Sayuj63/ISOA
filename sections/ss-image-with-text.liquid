@@ -321,8 +321,8 @@ For inquiries or permissions, contact daniel@section.store
     {%- unless template.name == 'product' and template.suffix != blank and template.suffix != 'rhode-lip-tint' -%}
     overflow: hidden !important;
     /* Grey pill box — same #f1f0ed as header inner pill; border-radius matches the 10px used across other sections. overflow:hidden above clips the image's outer corners so no per-element radius tricks are needed. Off on the PDP because that template shows image + text as two separate cards with a gap. -vamshi */
-    background-color: #f1f0ed !important;
-    border-radius: 10px !important;
+    background-color: var(--isoa-card-bg, #f1f0ed) !important;
+    border-radius: var(--isoa-card-radius, 10px) !important;
     {%- endunless -%}
   }
 
