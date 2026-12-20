@@ -1,0 +1,35 @@
+{% comment %}
+  The isoua sheet buddy — a little hydrocolloid face sheet with a face,
+  drawn for the home cards (2026-12-20). Outputs shapes only, for a parent
+  <svg viewBox="0 0 120 150"> (a nested <svg> works too).
+
+  Accepts:
+  - pose {String} 'dive' (arms up, legs out, motion lines — the proof card's
+    bed scene) or 'drive' (one arm on the wheel — the car). Default 'dive'.
+{% endcomment %}
+{%- assign pose = pose | default: 'dive' -%}
+{%- if pose == 'dive' -%}
+  <path stroke-width="2.2" opacity="0.55" d="M44 14q-3-5 0-11M60 11q-3-5 0-11M76 14q-3-5 0-11"/>
+  {%- comment -%} Limbs are drawn twice — a wide ink stroke, then a narrower
+  accent one on top — so they read as outlined tubes, not lines. {%- endcomment -%}
+  <path stroke-width="9" d="M48 120l-7 17M72 120l8 17"/>
+  <path class="ia-acc-stroke" stroke-width="4.5" d="M48 120l-7 17M72 120l8 17"/>
+  <ellipse class="ia-pap" cx="38" cy="140" rx="8" ry="4.6" stroke-width="2.4" transform="rotate(-12 38 140)"/>
+  <ellipse class="ia-pap" cx="83" cy="140" rx="8" ry="4.6" stroke-width="2.4" transform="rotate(12 83 140)"/>
+  <path stroke-width="9" d="M25 74C15 64 9 52 8 40M95 74c10-10 16-22 17-34"/>
+  <path class="ia-acc-stroke" stroke-width="4.5" d="M25 74C15 64 9 52 8 40M95 74c10-10 16-22 17-34"/>
+  <circle class="ia-acc" cx="8" cy="37" r="6" stroke-width="2.4"/>
+  <circle class="ia-acc" cx="112" cy="37" r="6" stroke-width="2.4"/>
+{%- endif -%}
+<path class="ia-acc" stroke-width="3" d="M60 18C88 18 104 38 104 66C104 94 94 114 78 126C71 131 66 133 60 133C54 133 49 131 42 126C26 114 16 94 16 66C16 38 32 18 60 18Z"/>
+<path stroke-width="1.2" opacity="0.3" stroke-dasharray="3 4" d="M60 25C83 25 97 42 97 66C97 90 88 108 74 119C68 124 64 126 60 126C56 126 52 124 46 119C32 108 23 90 23 66C23 42 37 25 60 25Z"/>
+<path stroke-width="3" d="M38 66q8-9 16 0M66 66q8-9 16 0"/>
+<ellipse class="ia-ink" stroke="none" opacity="0.1" cx="36" cy="81" rx="6.5" ry="3.8"/>
+<ellipse class="ia-ink" stroke="none" opacity="0.1" cx="84" cy="81" rx="6.5" ry="3.8"/>
+<path stroke-width="2" opacity="0.45" d="M60 72v7"/>
+<path class="ia-ink" stroke-width="2" d="M50 91q10 12 20 0z"/>
+{%- if pose == 'drive' -%}
+  <path stroke-width="9" d="M24 100C16 103 10 104 5 102"/>
+  <path class="ia-acc-stroke" stroke-width="4.5" d="M24 100C16 103 10 104 5 102"/>
+  <circle class="ia-acc" cx="5" cy="101" r="6" stroke-width="2.4"/>
+{%- endif -%}

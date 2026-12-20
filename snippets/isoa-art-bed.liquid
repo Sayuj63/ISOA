@@ -1,0 +1,69 @@
+{% comment %}
+  Proof-card scene (2026-12-20): a pillow with an isoua pouch peeking out,
+  a duvet, and the sheet buddy who dives into bed as the card scrolls in —
+  the isoua take on erha's capsule jumping into the jeans pocket. Three
+  layers so the duvet can tuck the buddy in: back (pouch + pillow), the
+  buddy, front (duvet). assets/isoa-home-cards.js moves [data-isoa-diver];
+  without JS, or with reduced motion, the buddy simply rests tucked in.
+{% endcomment %}
+<div class="isoa-scene" data-isoa-dive-scene>
+  <svg
+    class="isoa-art isoa-scene__back"
+    viewBox="0 0 300 400"
+    aria-hidden="true"
+    focusable="false"
+    fill="none"
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <g transform="rotate(-12 84 150)">
+      <path class="ia-sil" stroke-width="2.5" d="M52 90 L54.5 87 L57 90 L59.5 87 L62 90 L64.5 87 L67 90 L69.5 87 L72 90 L74.5 87 L77 90 L79.5 87 L82 90 L84.5 87 L87 90 L89.5 87 L92 90 L94.5 87 L97 90 L99.5 87 L102 90 L104.5 87 L107 90 L109.5 87 L112 90 L114.5 87 L116 90 L116 205 L52 205 Z"/>
+      <path class="ia-pap" stroke="none" opacity="0.55" d="M53.5 91h61v9h-61z"/>
+      <path stroke-width="1.5" opacity="0.4" d="M53.5 100.5h61"/>
+      <path class="ia-pap" stroke="none" opacity="0.4" d="M64 101h10l-14 70h-6.5v-30z"/>
+      <text x="84" y="134" text-anchor="middle" font-size="15" font-weight="700" letter-spacing="-0.3" stroke="none" fill="currentColor" opacity="0.28" transform="translate(0.7 0.9)">isoua</text>
+      <text class="ia-pap" x="84" y="134" text-anchor="middle" font-size="15" font-weight="700" letter-spacing="-0.3" stroke="none">isoua</text>
+    </g>
+    <path class="ia-pap" stroke-width="2.5" d="M40 214C34 182 62 170 150 172C238 170 266 182 260 214C266 248 238 262 150 260C62 262 34 248 40 214Z"/>
+    <path stroke-width="1.3" opacity="0.3" stroke-dasharray="4 5" d="M54 214C50 192 74 184 150 186C226 184 250 192 246 214C250 238 226 248 150 246C74 248 50 238 54 214Z"/>
+    <path stroke-width="2" opacity="0.35" d="M44 192c5 4 8 10 8 17M256 192c-5 4-8 10-8 17"/>
+  </svg>
+
+  <div class="isoa-scene__diver" data-isoa-diver>
+    <div class="isoa-scene__body">
+      <svg
+        class="isoa-art"
+        viewBox="0 0 120 150"
+        aria-hidden="true"
+        focusable="false"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        {%- render 'isoa-art-buddy', pose: 'dive' -%}
+      </svg>
+    </div>
+  </div>
+
+  <svg
+    class="isoa-art isoa-scene__front"
+    viewBox="0 0 300 400"
+    aria-hidden="true"
+    focusable="false"
+    fill="none"
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path class="ia-sha" stroke-width="2.5" d="M16 250C60 238 100 246 150 240C200 234 240 246 284 236L290 372C290 386 280 394 266 394H34C20 394 10 386 10 372Z"/>
+    <path stroke-width="2" opacity="0.16" d="M58 322C110 312 190 332 242 318M38 358C100 348 200 368 264 352"/>
+    <path class="ia-pap" stroke-width="2.5" d="M16 250C60 238 100 246 150 240C200 234 240 246 284 236L285 270C240 280 200 268 150 274C100 280 60 272 15 284Z"/>
+    <path stroke-width="2" opacity="0.45" stroke-dasharray="7 6" d="M22 296C64 286 104 292 150 287C196 282 236 292 280 282"/>
+    <g transform="rotate(4 262 300)">
+      <rect class="ia-acc" x="246" y="291" width="32" height="17" rx="3" stroke-width="1.8"/>
+      <text x="262" y="303" text-anchor="middle" font-size="8.5" font-weight="700" stroke="none" fill="currentColor">isoua</text>
+    </g>
+  </svg>
+</div>

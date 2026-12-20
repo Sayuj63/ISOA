@@ -1,0 +1,42 @@
+{% comment %}
+  The sheet buddy's little car (2026-12-20). Faces left; parked on its
+  proof-card row's dotted divider and driven left as the row scrolls up,
+  wheels turning with the distance — erha's capsule car, drawn for isoua.
+  assets/isoa-home-cards.js sets --isoa-drive-x and --isoa-wheel on
+  [data-isoa-car]; without JS it just stays parked.
+{% endcomment %}
+<div class="isoa-car" data-isoa-car aria-hidden="true">
+  <svg
+    class="isoa-art"
+    viewBox="0 0 170 98"
+    focusable="false"
+    fill="none"
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path class="isoa-car__speed" stroke-width="2.5" d="M151 52h15M147 63h19M153 74h13"/>
+    <ellipse class="ia-ink" stroke="none" opacity="0.12" cx="78" cy="95.5" rx="64" ry="2.5"/>
+    <svg x="58" y="0" width="60" height="75" viewBox="0 0 120 150" overflow="visible">
+      {%- render 'isoa-art-buddy', pose: 'drive' -%}
+    </svg>
+    <ellipse stroke-width="2.6" cx="57" cy="50" rx="3.2" ry="8.5" transform="rotate(-18 57 50)"/>
+    <path class="ia-pap" stroke="none" d="M12 84C6 84 4 78 6 72C8 64 16 60 28 58L120 56C134 56 144 62 146 72C147 80 143 84 136 84Z"/>
+    <path class="ia-acc-stroke" stroke-width="7" stroke-linecap="butt" d="M9 72L144 70"/>
+    <path stroke-width="2.2" d="M38 58l8-20h5"/>
+    <path stroke-width="2.5" d="M12 84C6 84 4 78 6 72C8 64 16 60 28 58L120 56C134 56 144 62 146 72C147 80 143 84 136 84Z"/>
+    <path stroke-width="1.5" opacity="0.4" d="M74 60v20"/>
+    <circle class="ia-acc" cx="12" cy="67" r="3.2" stroke-width="1.6"/>
+    <path stroke-width="3" opacity="0.5" d="M143 62v7"/>
+    <g class="isoa-car__wheel">
+      <circle class="ia-ink" stroke="none" cx="40" cy="84" r="13"/>
+      <circle class="ia-pap" stroke="none" cx="40" cy="84" r="6"/>
+      <path stroke-width="1.6" d="M40 79v10M35 84h10"/>
+    </g>
+    <g class="isoa-car__wheel">
+      <circle class="ia-ink" stroke="none" cx="118" cy="84" r="13"/>
+      <circle class="ia-pap" stroke="none" cx="118" cy="84" r="6"/>
+      <path stroke-width="1.6" d="M118 79v10M113 84h10"/>
+    </g>
+  </svg>
+</div>
