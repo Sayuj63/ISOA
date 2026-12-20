@@ -1263,8 +1263,8 @@
         "art": "shopify://shop_images/a7c9115a-8de0-4e3a-8ecf-44bb8fd9438c.jpg",
         "card_bg": "#f8f8f8",
         "ink": "#5a5a5a",
-        "number": "#e8ad00",
-        "mark": "#fff7c9",
+        "number": "#5a5a5a",
+        "mark": "#fff6c8",
         "chip": "#edeaea",
         "rule": "#cfc9c2",
         "animate": true
@@ -1319,7 +1319,7 @@
         "after_name": "isoua recovery mask",
         "link_label": "READ THE FULL FORMULATION",
         "link": "shopify://pages/formulation",
-        "card_bg": "#fff7c9",
+        "card_bg": "#f8f8f8",
         "ink": "#5a5a5a",
         "animate": true
       }
@@ -1373,7 +1373,7 @@
         "heading": "FULL-FACE HYDROCOLLOID RECOVERY MASK",
         "card_bg": "#f8f8f8",
         "ink": "#5a5a5a",
-        "accent": "#fff7c9",
+        "accent": "#fff6c8",
         "animate": true
       }
     },
@@ -1382,8 +1382,8 @@
       "settings": {
         "label": "SHOP THE RECOVERY MASK",
         "link": "shopify://products/recovery-mask",
-        "pill_bg": "#ffeba8",
-        "pill_ink": "#424242"
+        "pill_bg": "#fff6c8",
+        "pill_ink": "#67645e"
       }
     }
   },
