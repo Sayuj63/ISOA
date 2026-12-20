@@ -225,10 +225,53 @@
         "section_radius": 10,
         "lazy": true
       }
+    },
+    "isoa_footer": {
+      "type": "isoa-footer",
+      "blocks": {
+        "menu_navigate": {
+          "type": "menu",
+          "settings": {
+            "heading": "Navigate",
+            "menu": "navigate"
+          }
+        },
+        "menu_official": {
+          "type": "menu",
+          "settings": {
+            "heading": "Official",
+            "menu": "company"
+          }
+        }
+      },
+      "block_order": [
+        "menu_navigate",
+        "menu_official"
+      ],
+      "settings": {
+        "scope": "home",
+        "tagline": "Breakouts, handled.",
+        "show_sticker": true,
+        "newsletter": true,
+        "placeholder": "your@email.com",
+        "button_label": "Join",
+        "thanks": "Thanks for subscribing!",
+        "instagram": "https://www.instagram.com/isouaskin",
+        "whatsapp": "https://wa.me/919625046100",
+        "contact": "shopify://pages/contact-us",
+        "copyright_name": "isoua",
+        "legal_label": "Do Not Sell or Share My Personal Information",
+        "legal_link": "shopify://pages/do-not-sell-or-share-my-personal-information",
+        "bg": "#f4f1f0",
+        "ink": "#5a5a5a",
+        "button_bg": "#4a4a4a",
+        "button_text": "#ffffff"
+      }
     }
   },
   "order": [
     "wsp_cQb3th",
-    "ss_footer_7_MGqMrt"
+    "ss_footer_7_MGqMrt",
+    "isoa_footer"
   ]
 }
