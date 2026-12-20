@@ -117,7 +117,138 @@
     });
   }
 
-  const start = () => initReveal(document);
+  /* ------------------------------------------------ scroll-linked art -- */
+  // erha's proof card, measured 2026-12-20 by stepping the page's scroll:
+  // its sticker dives into the pocket while the card's top travels from 80%
+  // to 36% of the viewport (43% on phones) — rotation linear -24° → 0, the
+  // sideways drift ease-in, the drop smoothstep — and its car drives left
+  // while its row's top travels from 78% to 30%, smoothstep. Distances are in
+  // art widths so the motion scales with the drawing; the phone start sits
+  // further right than erha's so it clears our longer one-line heading.
+  const clamp01 = (v) => Math.min(1, Math.max(0, v));
+  const smooth = (t) => t * t * (3 - 2 * t);
+  const isPhone = () => window.innerWidth < 750;
+
+  class Diver {
+    constructor(scene) {
+      this.el = scene;
+      this.card = scene.closest('.isoa-hc__card') || scene;
+      this.diver = scene.querySelector('[data-isoa-diver]');
+      this.landed = true;
+    }
+
+    update(vh) {
+      const phone = isPhone();
+      const end = phone ? 0.43 : 0.36;
+      const p = clamp01((0.8 * vh - this.card.getBoundingClientRect().top) / ((0.8 - end) * vh));
+      const w = this.el.clientWidth;
+      const x = (phone ? 0.36 : 0.39) * w * (1 - p * p);
+      const y = (phone ? -0.62 : -0.58) * w * (1 - smooth(p));
+      this.diver.style.transform = p >= 1
+        ? ''
+        : `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${(-24 * (1 - p)).toFixed(2)}deg)`;
+      // Small spring when it lands (re-armed once it is lifted out again).
+      if (p >= 1 && !this.landed) this.diver.classList.add('is-landed');
+      if (p < 0.98) this.diver.classList.remove('is-landed');
+      this.landed = p >= 1;
+    }
+  }
+
+  class Car {
+    constructor(car) {
+      this.el = car;
+      this.row = car.parentElement;
+      this.wheel = car.querySelector('.isoa-car__wheel');
+      this.measure();
+    }
+
+    // Room to drive: from the parked car's left edge to the end of the row
+    // text beside it (lines level with the car), less a 16px gap; at most
+    // erha's 322px or 60% of the row (phones, where the car has its own lane).
+    measure() {
+      this.el.style.setProperty('--isoa-drive-x', '0px');
+      const car = this.el.getBoundingClientRect();
+      let textRight = -Infinity;
+      const range = document.createRange();
+      this.row.querySelectorAll('.isoa-proof__title, .isoa-proof__ticks li').forEach((el) => {
+        range.selectNodeContents(el);
+        for (const r of range.getClientRects()) {
+          if (r.width && r.bottom > car.top && r.top < car.bottom) textRight = Math.max(textRight, r.right);
+        }
+      });
+      const row = this.row.getBoundingClientRect();
+      if (textRight === -Infinity) textRight = row.left;
+      this.distance = Math.max(0, Math.min(322, 0.6 * row.width, car.left - textRight - 16));
+      this.circumference = Math.PI * (this.wheel?.getBoundingClientRect().width || 20);
+    }
+
+    update(vh) {
+      const p = smooth(clamp01((0.78 * vh - this.row.getBoundingClientRect().top) / (0.48 * vh)));
+      const x = -this.distance * p;
+      this.el.style.setProperty('--isoa-drive-x', `${x.toFixed(1)}px`);
+      this.el.style.setProperty('--isoa-wheel', `${((x / this.circumference) * 360).toFixed(1)}deg`);
+      if (this.lastX !== undefined && Math.abs(x - this.lastX) > 0.5) {
+        this.el.classList.add('is-moving');
+        clearTimeout(this.stopTimer);
+        this.stopTimer = setTimeout(() => this.el.classList.remove('is-moving'), 180);
+      }
+      this.lastX = x;
+    }
+  }
+
+  const activeArt = new Set();
+  let artFrame = 0;
+  let artObserver;
+  const drawArt = () => {
+    artFrame = 0;
+    const vh = window.innerHeight;
+    activeArt.forEach((item) => (item.el.isConnected ? item.update(vh) : activeArt.delete(item)));
+  };
+  const requestArt = () => {
+    if (activeArt.size) artFrame ||= requestAnimationFrame(drawArt);
+  };
+
+  const initScrollArt = (root) => {
+    if (reduceMotion.matches || !('IntersectionObserver' in window)) return;
+    if (!artObserver) {
+      // Only follow the scroll while a card is near the viewport.
+      artObserver = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          const item = entry.target.__isoaArt;
+          if (!item) continue;
+          if (entry.isIntersecting) activeArt.add(item);
+          else activeArt.delete(item);
+        }
+        requestArt();
+      }, { rootMargin: '50% 0px' });
+      window.addEventListener('scroll', requestArt, { passive: true });
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          activeArt.forEach((item) => item.measure?.());
+          requestArt();
+        }, 150);
+      });
+      // Text widths settle once the web font is in.
+      document.fonts?.ready.then(() => {
+        activeArt.forEach((item) => item.measure?.());
+        requestArt();
+      });
+    }
+    const watch = (el, Make) => {
+      if (el.__isoaArt) return;
+      el.__isoaArt = new Make(el);
+      artObserver.observe(el);
+    };
+    root.querySelectorAll('.isoa-hc[data-isoa-motion] [data-isoa-dive-scene]').forEach((el) => watch(el, Diver));
+    root.querySelectorAll('.isoa-hc[data-isoa-motion] [data-isoa-car]').forEach((el) => watch(el, Car));
+  };
+
+  const start = () => {
+    initReveal(document);
+    initScrollArt(document);
+  };
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', start, { once: true });
   } else {
@@ -126,6 +257,9 @@
 
   if (!window.__isoaHomeCardsEditor) {
     window.__isoaHomeCardsEditor = true;
-    document.addEventListener('shopify:section:load', (event) => initReveal(event.target));
+    document.addEventListener('shopify:section:load', (event) => {
+      initReveal(event.target);
+      initScrollArt(event.target);
+    });
   }
 })();

@@ -172,6 +172,117 @@
   }
 }
 
+/* ------------------------------------------------------------------ art -- */
+
+/* Drawn illustrations (snippets/isoa-art-*.liquid): one ink, the site accent,
+   paper white and two quiet greys mixed from the ink — all taken from the
+   card, so a card's colour settings recolour its drawings too. */
+.isoa-art {
+  --ia-paper: #ffffff;
+  --ia-silver: color-mix(in srgb, var(--isoa-hc-ink) 24%, #ffffff);
+  --ia-shade: color-mix(in srgb, var(--isoa-hc-ink) 9%, #ffffff);
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  color: var(--isoa-hc-ink);
+}
+
+.isoa-art .ia-acc { fill: var(--isoa-hc-accent); }
+.isoa-art .ia-acc-stroke { stroke: var(--isoa-hc-accent); }
+.isoa-art .ia-pap { fill: var(--ia-paper); }
+.isoa-art .ia-sil { fill: var(--ia-silver); }
+.isoa-art .ia-sha { fill: var(--ia-shade); }
+.isoa-art .ia-ink { fill: currentColor; }
+
+/* Bed scene: back (pouch + pillow), the diving buddy, front (duvet). The
+   buddy's resting place is set here; JS only offsets it from there, so
+   without JS it rests tucked in. Pivot = erha's (37.7% 97.9% of the
+   sticker), moved to the buddy's chin. */
+.isoa-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.isoa-scene__back,
+.isoa-scene__front {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.isoa-scene__front {
+  z-index: 2;
+}
+
+.isoa-scene__diver {
+  position: absolute;
+  top: 29%;
+  left: 31.67%;
+  z-index: 1;
+  width: 36.67%;
+  transform-origin: 50% 88%;
+  will-change: transform;
+}
+
+.isoa-scene__body {
+  transform-origin: 50% 88%;
+}
+
+/* Landing settle — erha's sticker gives a small spring as it lands. */
+@keyframes isoa-dive-land {
+  0% { transform: none; }
+  25% { transform: rotate(-5deg) scale(1.04, 0.95); }
+  55% { transform: rotate(3deg) scale(0.98, 1.02); }
+  80% { transform: rotate(-1deg); }
+  100% { transform: none; }
+}
+
+.isoa-scene__diver.is-landed .isoa-scene__body {
+  animation: isoa-dive-land 0.7s ease-out both;
+}
+
+/* The car: parked on its row's dotted divider at the right, driven left by
+   JS (--isoa-drive-x) with its wheels turning (--isoa-wheel). */
+.isoa-car {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  z-index: 1;
+  width: 64px;
+  pointer-events: none;
+  transform: translate3d(var(--isoa-drive-x, 0px), 0, 0);
+  will-change: transform;
+}
+
+.isoa-car__wheel {
+  transform: rotate(var(--isoa-wheel, 0deg));
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.isoa-car__speed {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.isoa-car.is-moving .isoa-car__speed {
+  opacity: 0.5;
+}
+
+@media screen and (min-width: 750px) {
+  .isoa-car {
+    width: 96px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .isoa-scene__diver.is-landed .isoa-scene__body {
+    animation: none;
+  }
+}
+
 /* ============================================================ proof card == */
 
 /* erha "NOT TO BRAG, BUT…": 674px tall at 390, 584px at 1440. */
@@ -187,6 +298,17 @@
   position: relative;
   width: 168px;
   margin: 12px auto 0;
+}
+
+/* The drawn bed scene (art_style "scene") keeps the photo's 3:4 box, so the
+   card keeps its height. The buddy starts its dive above the bed, so the
+   card clips it the way erha's card clips its sticker. */
+.isoa-proof__card {
+  overflow: clip;
+}
+
+.isoa-proof__art--scene {
+  aspect-ratio: 3 / 4;
 }
 
 .isoa-proof__art > img,
@@ -291,6 +413,12 @@
   height: 10px;
 }
 
+/* Phones: the row text runs up to the parked car, so the car's row gets a
+   lane of its own under its last line (desktop rows have room beside it). */
+.isoa-proof__point--car {
+  padding-bottom: 44px;
+}
+
 .isoa-proof__point-sticker {
   position: absolute;
   right: 12%;
@@ -317,7 +445,8 @@
   .isoa-proof__list {
     margin-top: 0;
   }
-  .isoa-proof__point {
+  .isoa-proof__point,
+  .isoa-proof__point--car {
     grid-template-columns: 64px minmax(0, 1fr);
     padding: 24px 0 26px;
   }
@@ -413,6 +542,40 @@
   text-transform: lowercase;
 }
 
+/* The yellow is this card's accent, not its background (2026-12-20): a
+   highlighter band under each new value, drawn in after its strike. The
+   2px padding is given back with a negative margin so the text stays on
+   the rail. */
+.isoa-compare__hl {
+  margin-inline: -2px;
+  padding-inline: 2px;
+  background-image: linear-gradient(transparent 58%, var(--isoa-hc-accent) 58%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.isoa-hc--motion .isoa-compare__hl {
+  background-size: 0% 100%;
+  transition: background-size 0.8s var(--isoa-hc-ease) calc(var(--isoa-delay, 0s) + 0.6s);
+}
+
+.isoa-hc--motion .is-in .isoa-compare__hl {
+  background-size: 100% 100%;
+}
+
+/* Drawn pouch at the card's top-right, placed like erha's flip phone
+   (390: 50px wide, 50px down, 150px right of centre; md: 88px at 32/42;
+   lg: 104px at 48/49). Rings via .isoa-hc-ring. */
+.isoa-compare__art {
+  position: absolute;
+  top: 50px;
+  right: max(16px, calc(50% - 150px));
+  width: 50px;
+  pointer-events: none;
+}
+
 .isoa-compare__link {
   display: inline-flex;
   align-items: center;
@@ -457,6 +620,11 @@
     width: 96px;
     margin-top: 24px;
   }
+  .isoa-compare__art {
+    top: 42px;
+    right: 32px;
+    width: 88px;
+  }
   .isoa-compare__rows {
     margin-top: 0;
   }
@@ -474,6 +642,14 @@
   }
   .isoa-compare__link {
     grid-column: 2;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .isoa-compare__art {
+    top: 49px;
+    right: 48px;
+    width: 104px;
   }
 }
 
