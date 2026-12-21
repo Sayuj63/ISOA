@@ -38,7 +38,6 @@
         "card_1": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/b0afa2e8-20bf-43ab-afaf-a564529961b2.jpg",
             "icon": "none",
             "title": "one sheet, whole face",
             "text": "upper + lower face\nforehead to chin",
@@ -48,7 +47,6 @@
         "card_2": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/83f8f2cd-772e-464e-9fca-f8f86fa58c66.png",
             "icon": "pouch",
             "title": "same tech, new shape",
             "text": "hydrocolloid, as one\ntwo-piece sheet",
@@ -58,7 +56,6 @@
         "card_3": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/a7c9115a-8de0-4e3a-8ecf-44bb8fd9438c.jpg",
             "icon": "none",
             "title": "1 sheet | 0 dots",
             "text": "one application,\nnot one spot at a time",
@@ -68,7 +65,6 @@
         "card_4": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/69b9a16a-6455-468b-8e88-be3a0913d3ad.jpg",
             "icon": "none",
             "title": "3 ingredients only",
             "text": "vegan, cruelty free,\nnon-comedogenic",
