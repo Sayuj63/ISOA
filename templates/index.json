@@ -295,8 +295,8 @@
           "type": "step",
           "settings": {
             "label": "we create",
-            "shape": "tall",
-            "image_1": "shopify://shop_images/Photoroom_20261023_094110.png"
+            "shape": "portrait",
+            "video": "shopify://files/videos/331c358f564b4c9d879f16a4a433bfce.mp4"
           }
         },
         "step_3": {
