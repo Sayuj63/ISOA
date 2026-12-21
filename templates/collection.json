@@ -337,8 +337,8 @@
         "promo_position": 3,
         "promo_image": "shopify://shop_images/83C1BE9D-AD5D-43A7-83F4-1E901B3FD696.png",
         "promo_heading": "Skincare that fits into your life, not the other way around.",
-        "promo_button_label": "",
-        "promo_button_link": "",
+        "promo_button_label": "SHOP NOW",
+        "promo_button_link": "shopify://products/recovery-mask",
         "promo_text_color": "#ffffff"
       }
     },
