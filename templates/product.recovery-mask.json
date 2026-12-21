@@ -1228,6 +1228,7 @@
         "slide_nourish",
         "slide_prep"
       ],
+      "disabled": true,
       "settings": {
         "image_size": "fill",
         "image_size_w": 4,
