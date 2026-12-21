@@ -342,6 +342,7 @@
         "post_2": {
           "type": "post",
           "settings": {
+            "video": "shopify://files/videos/bulktik.com_patchfacelab_7596858623402265886.mp4",
             "link": "",
             "alt": ""
           }
@@ -349,6 +350,7 @@
         "post_3": {
           "type": "post",
           "settings": {
+            "video": "shopify://files/videos/bulktik.com_patchfacelab_7600814958426852638.mp4",
             "link": "",
             "alt": ""
           }
@@ -356,6 +358,7 @@
         "post_4": {
           "type": "post",
           "settings": {
+            "video": "shopify://files/videos/bulktik.com_patchfacelab_7598675187051072798.mp4",
             "link": "",
             "alt": ""
           }
@@ -363,6 +366,7 @@
         "post_5": {
           "type": "post",
           "settings": {
+            "video": "shopify://files/videos/bulktik.com_patchfacelab_7614597374861741343.mp4",
             "link": "",
             "alt": ""
           }
