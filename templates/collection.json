@@ -13,13 +13,13 @@
       "type": "isoa-banner",
       "settings": {
         "bundled": "collection",
-        "style": "overlay",
-        "radius": 12,
         "image_alt": "Woman smiling, holding two isoua bottles up to her face",
         "heading": "One of EVERYTHING really good.",
         "text": "",
         "button_label": "",
-        "button_link": ""
+        "button_link": "",
+        "style": "overlay",
+        "radius": 12
       }
     },
     "hero_3LDdHX": {
@@ -71,6 +71,7 @@
         "text_PGeAbf",
         "button_LxP6g9"
       ],
+      "disabled": true,
       "custom_css": [
         ".hero {padding: 1.5vw; padding-top: 0; overflow: hidden;}",
         ".hero img,.hero__media img,.hero__media {border-radius: 10px;}",
@@ -107,8 +108,7 @@
         "reflection_opacity": 75,
         "padding-block-start": 24,
         "padding-block-end": 24
-      },
-      "disabled": true
+      }
     },
     "pill_navigation_qUQQgf": {
       "type": "pill-navigation",
@@ -186,6 +186,7 @@
         "pill_VattzW",
         "pill_PYfMrA"
       ],
+      "disabled": true,
       "name": "Pill navigation",
       "settings": {
         "gap": 17,
@@ -333,10 +334,11 @@
         "padding-block-start": 0,
         "padding-block-end": 32,
         "promo_enable": true,
-        "promo_position": 4,
-        "promo_heading": "A wash of warmth.",
-        "promo_button_label": "SHOP NOW",
-        "promo_button_link": "shopify://collections/all",
+        "promo_position": 3,
+        "promo_image": "shopify://shop_images/83C1BE9D-AD5D-43A7-83F4-1E901B3FD696.png",
+        "promo_heading": "Skincare that fits into your life, not the other way around.",
+        "promo_button_label": "",
+        "promo_button_link": "",
         "promo_text_color": "#ffffff"
       }
     },
