@@ -27,7 +27,7 @@
         "sticker_line_1": "WHOLE",
         "sticker_line_2": "FACE",
         "text_color": "#fff7c9",
-        "button_bg": "#FFF1C3",
+        "button_bg": "#fff1c3",
         "button_bg_hover": "#e0d19d",
         "button_text": "#424242"
       }
@@ -191,6 +191,21 @@
         "clips": {
           "type": "offer",
           "settings": {
+            "product": "spotwear",
+            "word": "clips",
+            "pill": "new",
+            "variants": "",
+            "toggle_labels": "",
+            "default_last": true,
+            "name": "",
+            "sub": "",
+            "button_label": "order now",
+            "art": "clips"
+          }
+        },
+        "offer_7Xihap": {
+          "type": "offer",
+          "settings": {
             "product": "creaseless-hair-clips",
             "word": "clips",
             "pill": "new",
@@ -208,7 +223,8 @@
         "original",
         "bundle",
         "big_pack",
-        "clips"
+        "clips",
+        "offer_7Xihap"
       ],
       "settings": {
         "heading": "shop isoua",
