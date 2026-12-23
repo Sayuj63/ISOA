@@ -192,7 +192,7 @@
           "type": "offer",
           "settings": {
             "product": "spotwear",
-            "word": "clips",
+            "word": "patches",
             "pill": "new",
             "variants": "",
             "toggle_labels": "",
@@ -200,7 +200,7 @@
             "name": "",
             "sub": "",
             "button_label": "order now",
-            "art": "mask"
+            "art": "spotwear"
           }
         },
         "offer_7Xihap": {
