@@ -1,7 +1,10 @@
 /* =============================================================================
    ISOUA homepage — vertical rhythm and header-pill rail for the existing
    sections that can't express them through their own settings.
-   Loaded on the homepage only (layout/theme.liquid).
+   Loaded on the pages in the homepage's frame (layout/theme.liquid,
+   isoa_framed): home, collections and the FAQ page. Rules on
+   body.isoa-framed are that shared frame (4, 3 and 5); body.template-index
+   rules are the homepage's own sections.
 
    1. Gaps. Every pair of homepage cards is 10px apart: each section pads
       --isoa-section-half-gap (5px) top and bottom (the contract in
@@ -39,7 +42,7 @@
       cards sit 16px in, then 4vw capped at 48px from 750px, and are never
       wider than 1312px (--isoa-band-*). The hero starts 6px / 8px under
       the pill. */
-body.template-index.page-width-wide {
+body.isoa-framed.page-width-wide {
   --page-margin: 8px;
   --isoa-band-inset: 16px;
   --isoa-hero-gap: 6px;
@@ -48,7 +51,7 @@ body.template-index.page-width-wide {
 }
 
 @media screen and (min-width: 750px) {
-  body.template-index.page-width-wide {
+  body.isoa-framed.page-width-wide {
     --isoa-band-inset: min(4vw, 48px);
     --isoa-hero-gap: 8px;
     --isoa-section-half-gap: 12px;
@@ -57,7 +60,7 @@ body.template-index.page-width-wide {
 
 /* erha's announcement bar starts 8px from the top (the block's own margin,
    shared with every page, is 10px). */
-body.template-index [class*="ai-announcement-bar-container-"] {
+body.isoa-framed [class*="ai-announcement-bar-container-"] {
   margin-top: 8px;
 }
 
@@ -68,23 +71,74 @@ body.template-index [id$="__ss_footer_7_MGqMrt"] {
 }
 
 @media screen and (min-width: 1024px) {
-  body.template-index.page-width-wide {
+  body.isoa-framed.page-width-wide {
     --page-margin: 12px;
   }
 }
 
-body.template-index {
+body.isoa-framed {
   --isoa-band-width: min(1312px, 100% - var(--isoa-band-inset) * 2);
   --isoa-card-bg: #f8f8f8;
   --isoa-card-radius: 16px;
   --isoa-card-pad-x: 20px;
   --isoa-footer-bg: #f4f1f0;
-  --isoa-banner-ink: #5a5a5a;
   background-color: #edeaea;
 }
 
-body.template-index .shopify-section-group-header-group .section-background {
+body.template-index {
+  --isoa-banner-ink: #5a5a5a;
+}
+
+body.isoa-framed .shopify-section-group-header-group .section-background {
   background-color: transparent;
+}
+
+/* main.css puts 2px under the announcement bar off the homepage, which
+   would drop the pill 2px below the homepage's 6px / 8px gap. */
+body.isoa-framed #header-group > .shopify-section:first-child .layout-panel-flex {
+  padding-block-end: 0;
+}
+
+/* The collection grid's section paints the white scheme-1 full width; the
+   page colour shows through instead, as on the homepage. */
+body.isoa-framed:not(.template-index) .content-for-layout .section-background.color-scheme-1 {
+  background-color: transparent;
+}
+
+/* 5. The first section of the other framed pages starts one hero gap under
+      the floating pill, like the homepage hero (isoa-hero.liquid), using the
+      header's real height: the --header-group-height ss-header-1 offsets
+      first sections by reads a stale 60px from <body>. Their own top padding
+      is dropped so the gap is exactly that. theme.liquid pins the FAQ hero's
+      .hero-wrapper margin with !important for its full-bleed trick, hence
+      the !important on the margin. */
+body.isoa-framed:not(.template-index) .content-for-layout > .shopify-section:first-child {
+  margin-top: calc(var(--ss-header-height, 61px) + var(--isoa-hero-gap)) !important;
+}
+
+body.isoa-framed .content-for-layout > .shopify-section:first-child > .isoa-banner {
+  padding-top: 0;
+}
+
+/* The FAQ page's Horizon hero: no inner padding above or below the photo,
+   the homepage hero's corners, and no scheme colour on its full-bleed box
+   (it showed as white strips in the page margins beside the photo). */
+body.isoa-framed .content-for-layout > .hero-wrapper:first-child :is(.hero, .hero__container) {
+  padding-block: 0 !important;
+}
+
+body.isoa-framed .content-for-layout > .hero-wrapper:first-child .hero {
+  background-color: transparent;
+}
+
+body.isoa-framed .content-for-layout > .hero-wrapper:first-child :is(.hero, .hero__container, .hero__media-wrapper, .hero__media, .hero__media img) {
+  border-radius: 20px !important;
+}
+
+@media screen and (min-width: 1024px) {
+  body.isoa-framed .content-for-layout > .hero-wrapper:first-child :is(.hero, .hero__container, .hero__media-wrapper, .hero__media, .hero__media img) {
+    border-radius: 24px !important;
+  }
 }
 
 /* media-with-content paints its card on the section background, which fills

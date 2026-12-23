@@ -520,7 +520,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     {% comment %} Load the shared type system after page-specific styles so it remains the site-wide default. {% endcomment %}
     {{ 'isoa-home-typography.css' | asset_url | stylesheet_tag }}
     {%- render 'isoa-site-font' -%}
-    {% if template.name == 'index' %}
+    {%- liquid
+      # Pages in the homepage's frame (erha geometry, #edeaea page, floating
+      # nav pill): home, collections and the FAQ page. ss-header-1 repeats
+      # the test for its pill, since sections can't read layout variables.
+      assign isoa_framed = false
+      if template.name == 'index' or template.name == 'collection'
+        assign isoa_framed = true
+      elsif template.name == 'page' and template.suffix == 'faq'
+        assign isoa_framed = true
+      endif
+    -%}
+    {% if isoa_framed %}
       {{ 'isoa-home-rail.css' | asset_url | stylesheet_tag }}
     {% endif %}
     <script src="{{ 'isoa-image-zoom.js' | asset_url }}" defer></script>
@@ -542,7 +553,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   </head>
 
-  <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }} template-{{ template.name }}{% if page %} page-{{ page.handle }}{% endif %}">
+  <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }} template-{{ template.name }}{% if page %} page-{{ page.handle }}{% endif %}{% if isoa_framed %} isoa-framed{% endif %}">
 
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PJN88PRP"

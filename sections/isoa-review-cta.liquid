@@ -3,13 +3,22 @@
   homepage, measured 2026-12-20 at 390 and 1440: a 44px dark pill and a
   hand-lettered note beside it, centred on the page colour, no card.
 
-  The button opens the store's Okendo "write a review" form by default; the
-  note is set in Gochi Hand (OFL, self-hosted in assets/).
+  The button opens a short list of the products picked in the section, each
+  linking to that product's Okendo "write a review" form (an Okendo form
+  belongs to one product, so a single link left shoppers stuck reviewing the
+  recovery mask; client ask 2026-12-24). With no products picked it falls
+  back to the plain link. The note is set in Gochi Hand (OFL, self-hosted in
+  assets/).
 {% endcomment %}
 
 {%- liquid
   assign s = section.settings
   assign lines = s.note | newline_to_br | split: '<br />'
+  assign okendo_id = s.okendo_subscriber_id | strip
+  assign pick = false
+  if s.review_products.size > 0 and okendo_id != blank and s.button_label != blank
+    assign pick = true
+  endif
   assign external = false
   if s.link contains 'http'
     unless s.link contains shop.domain
@@ -69,6 +78,82 @@
     transform: scale(0.98);
   }
 
+  /* Product chooser: the pill is the <summary>; the list drops below it. */
+  .isoa-review-cta__pick {
+    position: relative;
+  }
+
+  .isoa-review-cta__pick > summary {
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+
+  .isoa-review-cta__pick > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .isoa-review-cta__menu {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 8px);
+    left: 0;
+    width: max-content;
+    min-width: 100%;
+    max-width: min(300px, calc(100vw - 32px));
+    padding: 8px;
+    border-radius: 16px;
+    background-color: #ffffff;
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.14), 0 2px 6px rgb(0 0 0 / 0.08);
+    box-sizing: border-box;
+  }
+
+  .isoa-review-cta__menu-title {
+    margin: 4px 10px 6px;
+    color: #767676;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .isoa-review-cta__menu ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .isoa-review-cta__option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 4px 10px 4px 4px;
+    border-radius: 12px;
+    color: {{ s.note_color }};
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .isoa-review-cta__option:hover,
+  .isoa-review-cta__option:focus-visible {
+    background-color: #f5f4f2;
+  }
+
+  .isoa-review-cta__thumb {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background-color: #f5f4f2;
+    object-fit: contain;
+  }
+
   /* erha's note box is 100 x 75 on phones, 129 x 97 from 750px. */
   .isoa-review-cta__note {
     display: flex;
@@ -111,7 +196,51 @@
 
 <section class="isoa-review-cta">
   <div class="isoa-review-cta__inner">
-    {%- if s.button_label != blank -%}
+    {%- if pick -%}
+      <details class="isoa-review-cta__pick" id="IsoaReviewPick-{{ section.id }}">
+        <summary class="isoa-review-cta__button">{{ s.button_label | escape }}</summary>
+        <div class="isoa-review-cta__menu">
+          {%- if s.menu_heading != blank -%}
+            <p class="isoa-review-cta__menu-title">{{ s.menu_heading | escape }}</p>
+          {%- endif -%}
+          <ul>
+            {%- for product in s.review_products -%}
+              <li>
+                <a
+                  class="isoa-review-cta__option"
+                  href="https://okendo.reviews/?subscriberId={{ okendo_id | url_encode }}&productId=shopify-{{ product.id }}&locale={{ request.locale.iso_code }}"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  {%- if product.featured_image -%}
+                    {{- product.featured_image | image_url: width: 96 | image_tag: class: 'isoa-review-cta__thumb', width: 44, height: 44, loading: 'lazy', alt: '' -}}
+                  {%- endif -%}
+                  <span>{{ product.title | escape }}</span>
+                  <span class="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      </details>
+      <script>
+        (() => {
+          const pick = document.getElementById('IsoaReviewPick-{{ section.id }}');
+          if (!pick) return;
+          document.addEventListener('click', (event) => {
+            if (pick.open && !pick.contains(event.target)) pick.open = false;
+          });
+          pick.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape' || !pick.open) return;
+            pick.open = false;
+            pick.querySelector('summary').focus();
+          });
+          pick.addEventListener('toggle', () => {
+            if (pick.open) pick.querySelector('.isoa-review-cta__menu').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          });
+        })();
+      </script>
+    {%- elsif s.button_label != blank -%}
       <a
         class="isoa-review-cta__button"
         href="{{ s.link | default: routes.all_products_collection_url }}"
@@ -146,10 +275,30 @@
       "default": "Leave a review"
     },
     {
+      "type": "product_list",
+      "id": "review_products",
+      "label": "Products to review",
+      "limit": 8,
+      "info": "The button opens a list of these; each opens that product's Okendo review form."
+    },
+    {
+      "type": "text",
+      "id": "menu_heading",
+      "label": "List heading",
+      "default": "Which product?"
+    },
+    {
+      "type": "text",
+      "id": "okendo_subscriber_id",
+      "label": "Okendo subscriber ID",
+      "default": "62cdc056-0d7d-491c-a3a1-9545326cb54b",
+      "info": "The store's Okendo ID, used to build each product's review form link."
+    },
+    {
       "type": "url",
       "id": "link",
       "label": "Button link",
-      "info": "Paste your Okendo \"write a review\" link, or any page."
+      "info": "Used only when no products are picked above: a single page or Okendo link."
     },
     {
       "type": "textarea",

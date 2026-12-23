@@ -8,6 +8,13 @@
   padding: var(--isoa-section-half-gap, 12px) 0;
 }
 
+/* In the homepage's frame (body.isoa-framed, assets/isoa-home-rail.css) the
+   hero above has no padding below its photo, so the card takes the whole
+   homepage gap between cards: 16px, 24px from 750px. */
+body.isoa-framed .rhode-faq {
+  padding-top: calc(var(--isoa-section-half-gap) * 2);
+}
+
 .rhode-faq__inner {
   max-width: min(
     calc(var(--page-width) - var(--page-margin) * 2),
@@ -22,8 +29,9 @@
 
 .rhode-faq__nav,
 .rhode-faq__panel {
-  background: #f1f0ed;
-  border-radius: 10px;
+  /* The homepage's card colour and corners on its #edeaea page. */
+  background: var(--isoa-card-bg, #f1f0ed);
+  border-radius: var(--isoa-card-radius, 10px);
   padding: 44px 40px;
   color: #67645e;
   /* Grid items get implicit min-width: auto (= min-content of children).
@@ -52,6 +60,11 @@
   margin: 0 0 24px;
   text-transform: lowercase;
   font-style: normal;
+}
+
+/* The page title stays in capitals: FAQ is an acronym, not a word. */
+.rhode-faq__title {
+  text-transform: uppercase;
 }
 
 .rhode-faq__cat-list {
@@ -220,13 +233,13 @@
   .rhode-faq__nav {
     position: static;
     padding: 24px 24px 16px;
-    border-radius: 10px 10px 0 0;
+    border-radius: var(--isoa-card-radius, 10px) var(--isoa-card-radius, 10px) 0 0;
   }
 
   .rhode-faq__panel {
     padding: 20px 24px 28px;
     min-height: auto;
-    border-radius: 0 0 10px 10px;
+    border-radius: 0 0 var(--isoa-card-radius, 10px) var(--isoa-card-radius, 10px);
   }
 
   .rhode-faq__title,

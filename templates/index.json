@@ -414,7 +414,14 @@
         "note": "We read\nevery\nsingle one",
         "button_bg": "#4a4a4a",
         "button_text": "#ffffff",
-        "note_color": "#424242"
+        "note_color": "#424242",
+        "review_products": [
+          "recovery-mask",
+          "spotwear",
+          "creaseless-hair-clips"
+        ],
+        "menu_heading": "Which product?",
+        "okendo_subscriber_id": "62cdc056-0d7d-491c-a3a1-9545326cb54b"
       }
     },
     "isoa_sticky_shop": {

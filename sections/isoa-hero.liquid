@@ -10,8 +10,9 @@
   - lede: 500, clamp(15px, 1.3vw, 22px) / 1.3; 14px / 1.45, +0.01em on phones.
   - button: 700 uppercase, 18px with 14px 28px padding (14px, 10px 20px on
     phones), a sand pill at 94% that brightens on hover.
-  - sticker: 170px (90px on phones), tilted −9°, 4vw in from the right and
-    60px up; straightens and lifts a little on hover.
+  - sticker: 170px, tilted −9°, 4vw in from the right and 60px up;
+    straightens and lifts a little on hover. Phones: up to 84px in the
+    frame's bottom-right corner, level with the button (client ask 2026-12-24).
   - footnote: 11px / 1.35, bottom right, desktop only.
   - copy: cream (#fff7c9) with a soft shadow so it holds on any photo.
 
@@ -67,7 +68,7 @@
         </a>
       {%- endif -%}
       {%- if s.show_sticker -%}
-        {%- comment -%} Last in the copy so it reads after the headline; phones lift it above the headline (order: -1), from 750px it is pinned to the frame. {%- endcomment -%}
+        {%- comment -%} Last in the copy so it reads after the headline; pinned to the frame's corner (bottom right on phones, up beside the copy from 750px). {%- endcomment -%}
         <div class="isoa-hero__badge">
           {%- render 'isoa-art-sticker', top: s.sticker_top, line_1: s.sticker_line_1, line_2: s.sticker_line_2 -%}
         </div>
@@ -198,12 +199,14 @@
     outline-offset: 3px;
   }
 
+  /* Phones: tucked into the bottom-right corner, clear of the lede and of
+     the button down to 360px wide (narrower phones get a smaller sticker). */
   .isoa-hero__badge {
-    order: -1;
-    align-self: flex-end;
-    width: 90px;
-    height: 90px;
-    margin: 0 calc(15vw - var(--isoa-hero-rail)) 10px 0;
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    width: min(84px, 22vw);
+    height: min(84px, 22vw);
     transform: rotate(-9deg);
     transition: transform 0.25s cubic-bezier(0.18, 0.8, 0.3, 1.4);
     text-shadow: none;
@@ -265,12 +268,10 @@
     }
 
     .isoa-hero__badge {
-      position: absolute;
       right: 4vw;
       bottom: 60px;
       width: 170px;
       height: 170px;
-      margin: 0;
     }
 
     .isoa-hero__note {

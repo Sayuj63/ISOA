@@ -39,11 +39,17 @@
   endif
 
   # Floating nav pill (erha-style): a fully rounded bar of its own with a gap
-  # above the homepage hero, frosted once the page scrolls. Home page only —
-  # every other template's first section is built to sit flush under the bar.
+  # above the first section, frosted once the page scrolls. Only on the pages
+  # in the homepage's frame (layout/theme.liquid, isoa_framed): home,
+  # collections and the FAQ page; every other template's first section is
+  # built to sit flush under the bar.
   assign nav_floating = false
-  if section.settings.floating_pill_home and template.name == "index"
-    assign nav_floating = true
+  if section.settings.floating_pill_home
+    if template.name == "index" or template.name == "collection"
+      assign nav_floating = true
+    elsif template.name == "page" and template.suffix == "faq"
+      assign nav_floating = true
+    endif
   endif
 
   assign body_gap_mobile = section.settings.body_gap_mobile
@@ -2124,8 +2130,8 @@ if (Shopify.designMode) {
     {
       "type": "checkbox",
       "id": "floating_pill_home",
-      "label": "Floating nav pill on the home page",
-      "info": "A separate, fully rounded bar with a gap above the hero that turns frosted when you scroll. Use with Transparent background: None.",
+      "label": "Floating nav pill",
+      "info": "On the home, collection and FAQ pages: a separate, fully rounded bar with a gap above the first section that turns frosted when you scroll. Use with Transparent background: None.",
       "default": false
     },
     {
