@@ -1008,9 +1008,36 @@ isoa-ig-rail {
   cursor: pointer;
 }
 
-.isoa-ig__play svg {
+.isoa-ig__sound {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, #edeaea 85%, transparent);
+  color: var(--isoa-ig-sub);
+  cursor: pointer;
+}
+
+.isoa-ig__play svg,
+.isoa-ig__sound svg {
   width: 16px;
   height: 16px;
+}
+
+.isoa-ig__sound .isoa-ig__icon-sound,
+.isoa-ig__sound[aria-pressed="true"] .isoa-ig__icon-muted {
+  display: none;
+}
+
+.isoa-ig__sound[aria-pressed="true"] .isoa-ig__icon-sound {
+  display: block;
 }
 
 .isoa-ig__play .isoa-ig__icon-play,

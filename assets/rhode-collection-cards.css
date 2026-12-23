@@ -20,10 +20,13 @@
    The DOM markup is shared; visibility + positioning are the only differences.
    ============================================================================= */
 
+/* The card is the product photos' own ground (#f5f4f2, every ISOUA product
+   shot): with the old neutral #f5f5f5 the colour changed where a photo ended,
+   which showed halfway down a card holding a square photo. */
 .isoa-rc-card {
   position: relative;
   display: block;
-  background: #F5F5F5;
+  background: #f5f4f2;
   border-radius: 12px;
   overflow: hidden;
   isolation: isolate;
@@ -55,7 +58,7 @@
   aspect-ratio: 6 / 7;
   width: 100%;
   overflow: hidden;
-  background: #F5F5F5;
+  background: #f5f4f2;
 }
 
 .isoa-rc-img {

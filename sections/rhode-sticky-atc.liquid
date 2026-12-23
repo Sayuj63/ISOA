@@ -16,6 +16,9 @@
   if p.has_only_default_variant
     assign has_choice = false
   endif
+  # Phones with a variant picker get the short button ("BUY — ₹1,999"): the
+  # full label and the picker don't both fit in 390px.
+  assign short_label = btn_label | split: ' ' | first
 -%}
 
 <style>
@@ -135,6 +138,9 @@
   .rhode-satc-{{ sid }} .rs-cta strong {
     font-weight: 700;
   }
+  .rhode-satc-{{ sid }} .rs-cta-short {
+    display: none;
+  }
   /* Hover inverts like every other button: the hover fill takes the text
      colour's place, so the text takes the resting fill colour. */
   .rhode-satc-{{ sid }} .rs-cta:hover {
@@ -169,8 +175,11 @@
     .rhode-satc-{{ sid }} .rs-mobile-picker { position: relative; display: flex; align-items: center; min-width: 0; flex: 1 1 45%; height: 40px; overflow: hidden; border: 1px solid rgb(103 100 94 / 60%); border-radius: 999px; background: #fff; }
     .rhode-satc-{{ sid }} .rs-mobile-picker img { width: 30px; height: 30px; margin-left: 5px; border-radius: 50%; object-fit: contain; }
     .rhode-satc-{{ sid }} .rs-mobile-picker span { min-width: 0; padding: 0 26px 0 8px; overflow: hidden; color: {{ section.settings.title_color }}; font-size: 12px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
-    .rhode-satc-{{ sid }} .rs-left:empty,
-    .rhode-satc-{{ sid }} .rs-left:not(:has(.rs-swatches)) { display: none; }
+    /* The swatch dots repeat the picker's choice and pushed the button off
+       screen, so phones show the picker only. */
+    .rhode-satc-{{ sid }} .rs-left { display: none; }
+    .rhode-satc-{{ sid }}.rs--picker .rs-cta-long { display: none; }
+    .rhode-satc-{{ sid }}.rs--picker .rs-cta-short { display: inline; }
     .rhode-satc-{{ sid }} .rs-mobile-picker select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
     .rhode-satc-{{ sid }} .rs-mobile-picker::after { content: ''; position: absolute; right: 12px; width: 0; height: 0; border: 5px solid transparent; border-top-color: currentColor; transform: translateY(3px); pointer-events: none; }
     .rhode-satc-{{ sid }} > form { display: flex; min-width: 0; flex: 1 1 55%; }
@@ -186,7 +195,7 @@
   {% endif %}
 </style>
 
-<aside class="rhode-satc-{{ sid }}" data-rh-satc aria-label="Sticky add to cart">
+<aside class="rhode-satc-{{ sid }}{% if has_choice %} rs--picker{% endif %}" data-rh-satc aria-label="Sticky add to cart">
   <div class="rs-left">
     <span class="rs-title">{{ p.title | upcase }}</span>
 
@@ -226,7 +235,7 @@
     {%- if mobile_image != blank -%}<img data-rs-mobile-image src="{{ mobile_image | image_url: width: 96 }}" alt="">{%- endif -%}
     <span data-rs-mobile-label>{{ v.title | default: p.title }}</span>
     <select aria-label="Choose variant" data-rs-variant-select>
-      {%- for variant in p.variants -%}<option value="{{ variant.id }}" data-price="{{ variant.price | money_without_trailing_zeros }}" data-label="{{ variant.title | escape }}" data-image="{% if variant.featured_image != blank %}{{ variant.featured_image | image_url: width: 96 }}{% elsif p.featured_image != blank %}{{ p.featured_image | image_url: width: 96 }}{% endif %}" {% if variant.id == v.id %}selected{% endif %}>{{ variant.title }}</option>{%- endfor -%}
+      {%- for variant in p.variants -%}<option value="{{ variant.id }}" data-price="{{ variant.price | money_without_trailing_zeros }}" data-price-short="{{ variant.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' | replace: 'INR ', '₹' }}" data-label="{{ variant.title | escape }}" data-image="{% if variant.featured_image != blank %}{{ variant.featured_image | image_url: width: 96 }}{% elsif p.featured_image != blank %}{{ p.featured_image | image_url: width: 96 }}{% endif %}" {% if variant.id == v.id %}selected{% endif %}>{{ variant.title }}</option>{%- endfor -%}
     </select>
   </div>
   {%- endif -%}
@@ -236,7 +245,7 @@
     <input type="hidden" name="quantity" value="1">
     <button type="submit" class="rs-cta" data-rs-cta {% unless v.available %}disabled{% endunless %}>
       {%- if v.available -%}
-        {{ btn_label }} —<strong>{{ v.price | money_without_trailing_zeros }}</strong>
+        <span class="rs-cta-long">{{ btn_label }}</span><span class="rs-cta-short">{{ short_label }}</span> —<strong><span class="rs-cta-long" data-rs-price>{{ v.price | money_without_trailing_zeros }}</span><span class="rs-cta-short" data-rs-price-short>{{ v.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' | replace: 'INR ', '₹' }}</span></strong>
       {%- else -%}
         {{ section.settings.sold_out_label }}
       {%- endif -%}
@@ -258,12 +267,15 @@
       if (id) id.value = option.value;
       if (label) label.textContent = option.dataset.label || option.textContent;
       if (image && option.dataset.image) image.src = option.dataset.image;
-      if (cta && option.dataset.price) {
-        cta.textContent = {{ btn_label | append: ' —' | json }};
-        var price = document.createElement('strong');
-        price.textContent = option.dataset.price;
-        cta.appendChild(price);
+      if (!cta || !option.dataset.price) return;
+      if (!cta.querySelector('[data-rs-price]')) {
+        // Started on a sold-out variant: put the label and price back.
+        cta.innerHTML = '<span class="rs-cta-long"></span><span class="rs-cta-short"></span> —<strong><span class="rs-cta-long" data-rs-price></span><span class="rs-cta-short" data-rs-price-short></span></strong>';
+        cta.querySelector('span.rs-cta-long').textContent = {{ btn_label | json }};
+        cta.querySelector('span.rs-cta-short').textContent = {{ short_label | json }};
       }
+      cta.querySelector('[data-rs-price]').textContent = option.dataset.price;
+      cta.querySelector('[data-rs-price-short]').textContent = option.dataset.priceShort || option.dataset.price;
     });
     var trigger = document.querySelector('{{ section.settings.hero_selector }}');
     if (!trigger) {

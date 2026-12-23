@@ -6,8 +6,9 @@
   a swipe row of 4:5 tiles 62% of the card wide (250px at most), 12px apart.
   From 750px: heading, handle line and row share one centred 868px column
   and three tiles fill it, 20px apart; the buttons stay while there are more
-  posts than fit. A post can be a photo or a looping muted video with a
-  pause button, and links to the post (the profile by default).
+  posts than fit. A post can be a photo or a looping video with a pause
+  button and a sound button (videos start muted, as browsers only allow
+  sound after a tap); photos link to the post (the profile by default).
 
   Shares the header-pill rail, type and motion with the other home cards
   through assets/isoa-home-cards.css; the row is <isoa-ig-rail> in
@@ -84,6 +85,10 @@
               <button type="button" class="isoa-ig__play" data-play aria-pressed="false" aria-label="Pause video">
                 <svg class="isoa-ig__icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg>
                 <svg class="isoa-ig__icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>
+              </button>
+              <button type="button" class="isoa-ig__sound" data-sound aria-pressed="false" aria-label="Turn sound on">
+                <svg class="isoa-ig__icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
+                <svg class="isoa-ig__icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
               </button>
             {%- elsif b.image != blank -%}
               {%- if href != blank -%}<a class="isoa-ig__link" href="{{ href }}" target="_blank" rel="noopener">{%- endif -%}
@@ -183,7 +188,7 @@
           "type": "video",
           "id": "video",
           "label": "Video",
-          "info": "Plays muted on a loop in place of the photo."
+          "info": "Plays on a loop in place of the photo. It starts muted; shoppers tap the speaker for sound."
         },
         {
           "type": "url",

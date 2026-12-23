@@ -120,12 +120,43 @@
           button.addEventListener('click', () => (video.paused ? video.play() : video.pause()));
           sync();
         });
+
+        // Sound: browsers only let a video play with sound after a tap, so
+        // every video starts muted and the speaker turns its sound on. One
+        // video speaks at a time, and it goes quiet once it leaves the screen.
+        this.videos = [...this.querySelectorAll('.isoa-ig__tile video')];
+        const setSound = (video, on) => {
+          video.muted = !on;
+          const button = video.parentElement.querySelector('[data-sound]');
+          if (!button) return;
+          button.setAttribute('aria-pressed', String(on));
+          button.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
+        };
+        this.querySelectorAll('[data-sound]').forEach((button) => {
+          const video = button.parentElement.querySelector('video');
+          if (!video) return;
+          button.addEventListener('click', () => {
+            const on = video.muted;
+            this.videos.forEach((other) => other !== video && setSound(other, false));
+            setSound(video, on);
+            if (on && video.paused) video.play().catch(() => {});
+          });
+        });
+        if ('IntersectionObserver' in window && this.videos.length) {
+          this.hush = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting && !entry.target.muted) setSound(entry.target, false);
+            });
+          }, { threshold: 0.25 });
+          this.videos.forEach((video) => this.hush.observe(video));
+        }
         this.update();
       }
 
       disconnectedCallback() {
         this.track?.removeEventListener('scroll', this.onScroll);
         this.resize?.disconnect();
+        this.hush?.disconnect();
       }
 
       // One tile (plus the gap) per press.

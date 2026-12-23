@@ -26,7 +26,7 @@
   Pack sizes: "Variants" lists variant titles ("SET OF 2, SET OF 3"); Name,
   Text, Button and Switch labels take one value per pack size, separated by
   " | ". The number in a variant title sets how many products are drawn (1,
-  2, 3, or 5 for anything above 3). "[save]" in the pill becomes the saving
+  2, 3, 5 for 4 to 7, or 10 for 8 and up). "[save]" in the pill becomes the saving
   against the compare-at price.
 {%- endcomment -%}
 {{ 'isoa-home-cards.css' | asset_url | stylesheet_tag }}
@@ -88,6 +88,7 @@
             endif
 
             assign tall = false
+            assign slim = false
             assign art_w = 1
             assign art_h = 1
             if b.image != blank
@@ -95,10 +96,16 @@
               assign art_h = b.image.height
               if b.image.aspect_ratio < 0.75
                 assign tall = true
+              elsif b.image.aspect_ratio < 0.9
+                assign slim = true
               endif
             elsif b.art == 'mask'
               assign art_w = 541
               assign art_h = 572
+            elsif b.art == 'spotwear'
+              assign art_w = 540
+              assign art_h = 688
+              assign slim = true
             elsif b.art == 'clips'
               assign art_w = 318
               assign art_h = 612
@@ -108,6 +115,7 @@
           {%- capture art_src -%}
             {%- if b.image != blank -%}{{ b.image | image_url: width: 900 }}
             {%- elsif b.art == 'mask' -%}{{ 'isoa-cutout-recovery-mask.webp' | asset_url }}
+            {%- elsif b.art == 'spotwear' -%}{{ 'isoa-cutout-spotwear.webp' | asset_url }}
             {%- elsif b.art == 'clips' -%}{{ 'isoa-cutout-hair-clips.webp' | asset_url }}
             {%- endif -%}
           {%- endcapture -%}
@@ -122,6 +130,8 @@
                 assign n = v.title | split: ' ' | last | plus: 0
                 if n < 1
                   assign n = 1
+                elsif n > 7
+                  assign n = 10
                 elsif n > 3
                   assign n = 5
                 endif
@@ -206,7 +216,7 @@
           {%- endcapture -%}
 
           <article
-            class="isoa-offers__card{% if tall %} isoa-offers__card--tall{% endif %}"
+            class="isoa-offers__card{% if tall %} isoa-offers__card--tall{% elsif slim %} isoa-offers__card--slim{% endif %}"
             aria-label="{{ b.word | default: p.title | escape }}"
             {{ block.shopify_attributes }}
           >
@@ -386,7 +396,7 @@
 
   .isoa-offers__title {
     margin: 0 0 12px;
-    padding-left: 20px;
+    padding: 16px 0 0 20px;
     color: var(--isoa-offers-ink);
     font-size: 20px;
     font-weight: 700;
@@ -535,6 +545,23 @@
   .isoa-offers__scene--n5 .isoa-offers__obj:nth-child(3) { left: 60%; bottom: 40%; width: 40%; }
   .isoa-offers__scene--n5 .isoa-offers__obj:nth-child(4) { left: 12%; bottom: 12%; width: 42%; }
   .isoa-offers__scene--n5 .isoa-offers__obj:nth-child(5) { left: 46%; bottom: 12%; width: 42%; }
+  /* Ten: four at the back, three, then three in front. */
+  .isoa-offers__scene--n10 .isoa-offers__obj:nth-child(-n + 4) { bottom: 52%; width: 30%; }
+  .isoa-offers__scene--n10 .isoa-offers__obj:nth-child(1) { left: 0; }
+  .isoa-offers__scene--n10 .isoa-offers__obj:nth-child(2) { left: 23.3%; }
+  .isoa-offers__scene--n10 .isoa-offers__obj:nth-child(3) { left: 46.6%; }
+  .isoa-offers__scene--n10 .isoa-offers__obj:nth-child(4) { left: 70%; }
+  .isoa-offers__scene--n10 .isoa-offers__obj:nth-child(n + 5):nth-child(-n + 7) { bottom: 32%; width: 32%; }
+  .isoa-offers__scene--n10 .isoa-offers__obj:nth-child(5) { left: 6%; }
+  .isoa-offers__scene--n10 .isoa-offers__obj:nth-child(6) { left: 34%; }
+  .isoa-offers__scene--n10 .isoa-offers__obj:nth-child(7) { left: 62%; }
+  .isoa-offers__scene--n10 .isoa-offers__obj:nth-child(n + 8) { bottom: 12%; width: 34%; }
+  .isoa-offers__scene--n10 .isoa-offers__obj:nth-child(8) { left: 0; }
+  .isoa-offers__scene--n10 .isoa-offers__obj:nth-child(9) { left: 33%; }
+  .isoa-offers__scene--n10 .isoa-offers__obj:nth-child(10) { left: 66%; }
+
+  /* A slimmer cut-out (the Spotwear pack): narrower, so it stands as tall as one pouch. */
+  .isoa-offers__card--slim .isoa-offers__scene--n1 .isoa-offers__obj { left: 27%; bottom: 14%; width: 46%; }
 
   /* Piles for tall cut-outs (the clips). */
   .isoa-offers__card--tall .isoa-offers__scene--n1 .isoa-offers__obj { left: 33%; bottom: 13%; width: 34%; }
@@ -549,6 +576,13 @@
   .isoa-offers__card--tall .isoa-offers__scene--n5 .isoa-offers__obj:nth-child(3) { left: 41%; }
   .isoa-offers__card--tall .isoa-offers__scene--n5 .isoa-offers__obj:nth-child(4) { left: 61%; }
   .isoa-offers__card--tall .isoa-offers__scene--n5 .isoa-offers__obj:nth-child(5) { left: 81%; }
+  .isoa-offers__card--tall .isoa-offers__scene--n10 .isoa-offers__obj { bottom: 10%; width: 18%; }
+  .isoa-offers__card--tall .isoa-offers__scene--n10 .isoa-offers__obj:nth-child(-n + 5) { bottom: 30%; width: 17%; }
+  .isoa-offers__card--tall .isoa-offers__scene--n10 .isoa-offers__obj:nth-child(5n + 1) { left: 0; }
+  .isoa-offers__card--tall .isoa-offers__scene--n10 .isoa-offers__obj:nth-child(5n + 2) { left: 20.5%; }
+  .isoa-offers__card--tall .isoa-offers__scene--n10 .isoa-offers__obj:nth-child(5n + 3) { left: 41%; }
+  .isoa-offers__card--tall .isoa-offers__scene--n10 .isoa-offers__obj:nth-child(5n + 4) { left: 61.5%; }
+  .isoa-offers__card--tall .isoa-offers__scene--n10 .isoa-offers__obj:nth-child(5n) { left: 82%; }
 
   /* No cut-out: the product photo, its paper-white ground melted into the card. */
   .isoa-offers__photo {
@@ -694,6 +728,7 @@
   @media screen and (min-width: 1024px) {
     .isoa-offers__title {
       margin-bottom: 16px;
+      padding-top: 12px;
       padding-left: 40px;
     }
 
@@ -773,6 +808,7 @@
           "default": "mask",
           "options": [
             { "value": "mask", "label": "Recovery mask pouch" },
+            { "value": "spotwear", "label": "Spotwear pack" },
             { "value": "clips", "label": "Hair clips" },
             { "value": "photo", "label": "Product photo" }
           ]
