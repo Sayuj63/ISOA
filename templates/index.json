@@ -14,7 +14,7 @@
       "settings": {
         "image": "shopify://shop_images/04c567d2-f370-4496-b761-4029f3c79246.jpg",
         "image_position": "center top",
-        "image_mobile": "shopify://shop_images/BF58BD76-4B24-4436-97FC-760B2A3E2B23.png",
+        "image_mobile": "shopify://shop_images/652B5830-5AAD-4E67-B124-F3E31DEFD66B.png",
         "image_position_mobile": "center center",
         "headline_1": "WHEN SKINCARE",
         "headline_2": "MEETS REAL SKIN.",
@@ -410,18 +410,18 @@
       "type": "isoa-review-cta",
       "settings": {
         "button_label": "Leave a review",
-        "link": "https://okendo.reviews/?subscriberId=62cdc056-0d7d-491c-a3a1-9545326cb54b&productId=shopify-15462110527717&locale=en&okeChannel=reviews-widget-write-review-button",
-        "note": "We read\nevery\nsingle one",
-        "button_bg": "#4a4a4a",
-        "button_text": "#ffffff",
-        "note_color": "#424242",
         "review_products": [
           "recovery-mask",
           "spotwear",
           "creaseless-hair-clips"
         ],
         "menu_heading": "Which product?",
-        "okendo_subscriber_id": "62cdc056-0d7d-491c-a3a1-9545326cb54b"
+        "okendo_subscriber_id": "62cdc056-0d7d-491c-a3a1-9545326cb54b",
+        "link": "https://okendo.reviews/?subscriberId=62cdc056-0d7d-491c-a3a1-9545326cb54b&productId=shopify-15462110527717&locale=en&okeChannel=reviews-widget-write-review-button",
+        "note": "We read\nevery\nsingle one",
+        "button_bg": "#4a4a4a",
+        "button_text": "#ffffff",
+        "note_color": "#424242"
       }
     },
     "isoa_sticky_shop": {
