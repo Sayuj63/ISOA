@@ -229,7 +229,7 @@
       "settings": {
         "heading": "shop isoua",
         "switch_label": "Pack size",
-        "animate": true,
+        "animate": false,
         "card_bg": "#f5f5f5",
         "ink": "#5a5a5a",
         "accent": "#e8ad00",
