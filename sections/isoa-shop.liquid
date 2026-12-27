@@ -395,9 +395,13 @@
   }
 
   /* 32px on top reads as a new section after the proof card (client ask
-     2026-12-24: more room above SHOP ISOUA on phones); desktop keeps 12px. */
-  .isoa-offers__title {
-    margin: 0 0 12px;
+     2026-12-24: more room above SHOP ISOUA on phones); desktop keeps 12px.
+     The gap under the title (16px, 20px from 1024px; client ask 2026-12-27)
+     needs the extra .isoa-offers: isoa-home-cards.css zeroes heading margins
+     with a rule of equal weight that loads after this one, which is why the
+     title used to sit on the cards. */
+  .isoa-offers .isoa-offers__title {
+    margin: 0 0 16px;
     padding: 32px 0 0 20px;
     color: var(--isoa-offers-ink);
     font-size: 20px;
@@ -728,8 +732,8 @@
   }
 
   @media screen and (min-width: 1024px) {
-    .isoa-offers__title {
-      margin-bottom: 16px;
+    .isoa-offers .isoa-offers__title {
+      margin-bottom: 20px;
       padding-top: 12px;
       padding-left: 40px;
     }

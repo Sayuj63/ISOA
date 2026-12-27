@@ -25,6 +25,9 @@
   shrinks that whole group (all titles, or all texts) together.
   " | " in a title splits it with a thin rule (erha's "100mg gingerol |
   0 taste").
+
+  A card can show a video instead of its photo (client ask, 2026-12-27): it
+  loops silently, only while on screen, with a pause button.
 {%- endcomment -%}
 {{ 'isoa-home-cards.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'isoa-home-cards.js' | asset_url }}" defer></script>
@@ -80,7 +83,24 @@
           {{ block.shopify_attributes }}
         >
           <div class="isoa-meet__media">
-            {%- if b.image != blank -%}
+            {%- if b.video != blank -%}
+              {{
+                b.video
+                | video_tag:
+                  autoplay: true,
+                  loop: true,
+                  muted: true,
+                  playsinline: true,
+                  controls: false,
+                  preload: 'metadata',
+                  image_size: '1080x',
+                  class: 'isoa-meet__img isoa-meet__video'
+              }}
+              <button type="button" class="isoa-meet__play" data-play aria-pressed="false" aria-label="Pause video">
+                <svg class="isoa-meet__icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg>
+                <svg class="isoa-meet__icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>
+              </button>
+            {%- elsif b.image != blank -%}
               {{ b.image | image_url: width: 1080 | image_tag:
                 widths: '360, 540, 720, 900, 1080',
                 sizes: '(min-width: 1024px) calc((100vw - 110px) / 4), (min-width: 750px) calc((100vw - 90px) / 2), 84vw',
@@ -168,6 +188,48 @@
     };
     new ResizeObserver(() => fit(false)).observe(root);
     if (document.fonts) document.fonts.ready.then(() => fit(true));
+
+    /* Card videos loop silently. The button pauses one; with reduced motion
+       none autoplays. Videos scrolled out of view rest until they are back,
+       unless the shopper paused them. */
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const videos = [];
+    root.querySelectorAll('[data-play]').forEach((button) => {
+      const video = button.parentElement.querySelector('video');
+      if (!video) return;
+      const sync = () => {
+        button.setAttribute('aria-pressed', String(video.paused));
+        button.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
+      };
+      if (still) {
+        video.removeAttribute('autoplay');
+        video.pause();
+        video.dataset.held = '';
+      }
+      video.addEventListener('play', sync);
+      video.addEventListener('pause', sync);
+      button.addEventListener('click', () => {
+        if (video.paused) {
+          delete video.dataset.held;
+          video.play().catch(() => {});
+        } else {
+          video.dataset.held = '';
+          video.pause();
+        }
+      });
+      sync();
+      videos.push(video);
+    });
+    if (videos.length && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+          if ('held' in target.dataset) return;
+          if (isIntersecting) target.play().catch(() => {});
+          else target.pause();
+        });
+      }, { threshold: 0.25 });
+      videos.forEach((video) => io.observe(video));
+    }
   })();
 </script>
 
@@ -264,6 +326,37 @@
     height: 100%;
     object-fit: cover;
     transition: transform 0.9s var(--isoa-hc-ease);
+  }
+
+  .isoa-meet__play {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: color-mix(in srgb, #edeaea 85%, transparent);
+    color: var(--isoa-meet-sub);
+    cursor: pointer;
+  }
+
+  .isoa-meet__play svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .isoa-meet__play .isoa-meet__icon-play,
+  .isoa-meet__play[aria-pressed="true"] .isoa-meet__icon-pause {
+    display: none;
+  }
+
+  .isoa-meet__play[aria-pressed="true"] .isoa-meet__icon-play {
+    display: block;
   }
 
   .isoa-meet__body {
@@ -478,6 +571,7 @@
       "name": "Card",
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Photo", "info": "Square crop." },
+        { "type": "video", "id": "video", "label": "Video", "info": "Plays silently on a loop in place of the photo (square crop). Shoppers can pause it." },
         { "type": "select", "id": "icon", "label": "Drawing beside the title", "default": "none", "options": [
           { "value": "none", "label": "None" },
           { "value": "pouch", "label": "isoua pouch" }
