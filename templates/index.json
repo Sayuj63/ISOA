@@ -35,22 +35,23 @@
     "isoa_meet": {
       "type": "isoa-meet",
       "blocks": {
-        "card_1": {
-          "type": "card",
-          "settings": {
-            "video": "shopify://files/videos/9e29de4d5f2e4f518aa34554b9d45c4c.HD-1080p-2.5Mbps-81915310.mov",
-            "icon": "none",
-            "title": "one sheet, whole face",
-            "text": "upper + lower face\nforehead to chin",
-            "link": ""
-          }
-        },
         "card_2": {
           "type": "card",
           "settings": {
+            "video": "shopify://files/videos/9e29de4d5f2e4f518aa34554b9d45c4c.HD-1080p-2.5Mbps-81915310.mov",
             "icon": "pouch",
             "title": "same tech, new shape",
             "text": "hydrocolloid, as one\ntwo-piece sheet",
+            "link": ""
+          }
+        },
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/B67271DB-F0E1-40D1-BDE2-B4FFA877EB8A_81250c8b-4fc9-4174-9dce-6940db1c5a06.png",
+            "icon": "none",
+            "title": "one sheet, whole face",
+            "text": "upper + lower face\nforehead to chin",
             "link": ""
           }
         },
@@ -74,8 +75,8 @@
         }
       },
       "block_order": [
-        "card_1",
         "card_2",
+        "card_1",
         "card_3",
         "card_4"
       ],
