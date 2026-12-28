@@ -38,6 +38,7 @@
         "card_1": {
           "type": "card",
           "settings": {
+            "video": "shopify://files/videos/9e29de4d5f2e4f518aa34554b9d45c4c.HD-1080p-2.5Mbps-81915310.mov",
             "icon": "none",
             "title": "one sheet, whole face",
             "text": "upper + lower face\nforehead to chin",
