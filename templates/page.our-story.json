@@ -556,6 +556,7 @@
       "settings": {
         "body_gap": 20,
         "body_gap_mobile": 16,
+        "image": "shopify://shop_images/11ec967b-11fb-4ab6-b2a5-0fe9f3dbd650.jpg",
         "image_url": "",
         "image_position": "left",
         "image_position_mobile": "top",
