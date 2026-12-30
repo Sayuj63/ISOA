@@ -58,6 +58,7 @@
         "card_3": {
           "type": "card",
           "settings": {
+            "video": "shopify://files/videos/Introducing to you all, AEQEA’s baby skincare brand called isoua. she was NOT ready to see what .mp4",
             "icon": "none",
             "title": "1 sheet | 0 dots",
             "text": "one application,\nnot one spot at a time",
@@ -67,6 +68,7 @@
         "card_4": {
           "type": "card",
           "settings": {
+            "video": "shopify://files/videos/MEET OUR BIO-CELLULOSE MASKS 🇰🇷🤍Developed and made in Korea, our new Bio-Cellulose Sheet Mask.mov",
             "icon": "none",
             "title": "3 ingredients only",
             "text": "vegan, cruelty free,\nnon-comedogenic",
