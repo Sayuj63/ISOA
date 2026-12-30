@@ -11,6 +11,7 @@
   "sections": {
     "isoa_collection_hero": {
       "type": "isoa-banner",
+      "disabled": true,
       "settings": {
         "bundled": "collection",
         "image_alt": "Woman smiling, holding two isoua bottles up to her face",
