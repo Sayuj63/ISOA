@@ -618,6 +618,7 @@
         "slide_HkdPLK": {
           "type": "slide",
           "settings": {
+            "video": "shopify://files/videos/bulktik.com_patchfacelab_7614597374861741343.mp4",
             "image_url": "",
             "text": "<p>Collection title</p>",
             "url": ""
@@ -626,6 +627,7 @@
         "slide_K84tFT": {
           "type": "slide",
           "settings": {
+            "video": "shopify://files/videos/bulktik.com_patchfacelab_7600814958426852638.mp4",
             "image_url": "",
             "text": "<p>Collection title</p>",
             "url": ""
@@ -634,6 +636,7 @@
         "slide_ye9DMU": {
           "type": "slide",
           "settings": {
+            "video": "shopify://files/videos/Introducing to you all, AEQEA’s baby skincare brand called isoua. she was NOT ready to see what .mp4",
             "image_url": "",
             "text": "<p>Collection title</p>",
             "url": ""
@@ -642,14 +645,7 @@
         "slide_wckBqn": {
           "type": "slide",
           "settings": {
-            "image_url": "",
-            "text": "<p>Collection title</p>",
-            "url": ""
-          }
-        },
-        "slide_aiUYbT": {
-          "type": "slide",
-          "settings": {
+            "video": "shopify://files/videos/WhatsApp Video 2026-12-09 at 12.46.09 AM.mp4",
             "image_url": "",
             "text": "<p>Collection title</p>",
             "url": ""
@@ -660,8 +656,7 @@
         "slide_HkdPLK",
         "slide_K84tFT",
         "slide_ye9DMU",
-        "slide_wckBqn",
-        "slide_aiUYbT"
+        "slide_wckBqn"
       ],
       "name": "SS - Slider #5",
       "settings": {
@@ -801,6 +796,7 @@
         "inside_box_padding": 0,
         "inside_box_padding_mobile": 0,
         "content_radius": 10,
+        "image": "shopify://shop_images/WhatsApp_Image_2026-12-08_at_11.56.13_PM_1.jpg",
         "image_radius": 10,
         "image_ratio": "landscape",
         "image_size": "fill",
@@ -856,6 +852,7 @@
         "item_QcFhYc",
         "item_GFb3Qe"
       ],
+      "disabled": true,
       "name": "Interactive Benefits",
       "settings": {
         "top_heading": "LEAVES SPOTS LOOKING",
@@ -948,6 +945,8 @@
         "slide_4mVBGh": {
           "type": "slide",
           "settings": {
+            "thumbnail_image": "shopify://shop_images/BDD60356-6836-47F8-BC4F-C61D9D96A51E.png",
+            "main_image": "shopify://shop_images/BDD60356-6836-47F8-BC4F-C61D9D96A51E.png",
             "title": "For best results, apply to a clean, dry face.",
             "description": "",
             "url": ""
@@ -956,6 +955,8 @@
         "slide_JMQmVR": {
           "type": "slide",
           "settings": {
+            "thumbnail_image": "shopify://shop_images/1c855892-f910-44d2-9517-1c580456b16a.png",
+            "main_image": "shopify://shop_images/1c855892-f910-44d2-9517-1c580456b16a.png",
             "title": "Wear for 6-8 hours before removing.",
             "description": "",
             "url": ""
@@ -964,6 +965,8 @@
         "slide_z6jyAL": {
           "type": "slide",
           "settings": {
+            "thumbnail_image": "shopify://shop_images/a7c9115a-8de0-4e3a-8ecf-44bb8fd9438c.jpg",
+            "main_image": "shopify://shop_images/a7c9115a-8de0-4e3a-8ecf-44bb8fd9438c.jpg",
             "title": "isoua trick: Mask off, skincare on. Wash your face, gently ice to refresh, then follow with toner and your usual skincare or acne medication.",
             "description": "",
             "url": ""
@@ -984,6 +987,9 @@
         "layout_gap": 32,
         "layout_gap_mobile": 16,
         "image_width": 50,
+        "mobile_thumb_1": "shopify://shop_images/1c855892-f910-44d2-9517-1c580456b16a.png",
+        "mobile_thumb_2": "shopify://shop_images/BDD60356-6836-47F8-BC4F-C61D9D96A51E.png",
+        "mobile_main": "shopify://shop_images/4c590567-ed41-40f2-b0c1-fa6d00dfec2b.png",
         "content_radius": 10,
         "content_border_thickness": 0,
         "content_align": "left",
@@ -1173,6 +1179,7 @@
       ],
       "settings": {
         "heading": "clinical results",
+        "portrait": "shopify://shop_images/86b2f066-b1dd-4a26-9f6b-d6a4256824f2.jpg",
         "image_size": "fill",
         "image_size_w": 4,
         "image_size_h": 5,
