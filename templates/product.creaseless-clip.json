@@ -577,6 +577,7 @@
         "inside_box_padding": 0,
         "inside_box_padding_mobile": 0,
         "content_radius": 10,
+        "image": "shopify://shop_images/800e2a02-9808-4616-81b5-ce436976a62e.png",
         "image_radius": 10,
         "image_ratio": "landscape",
         "image_size": "fill",
