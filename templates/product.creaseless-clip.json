@@ -394,6 +394,7 @@
         "slide_HkdPLK": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/b22ba4eb-2995-4a36-af41-a5a65b06d8eb.png",
             "image_url": "",
             "text": "<p>Collection title</p>",
             "url": ""
@@ -402,6 +403,7 @@
         "slide_K84tFT": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/5109b93a-fdd1-4cb2-85b2-335a0adb422a.png",
             "image_url": "",
             "text": "<p>Collection title</p>",
             "url": ""
@@ -410,6 +412,7 @@
         "slide_ye9DMU": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/197a4c0d-d1cf-4510-8727-460f34f458d1.png",
             "image_url": "",
             "text": "<p>Collection title</p>",
             "url": ""
@@ -418,14 +421,7 @@
         "slide_wckBqn": {
           "type": "slide",
           "settings": {
-            "image_url": "",
-            "text": "<p>Collection title</p>",
-            "url": ""
-          }
-        },
-        "slide_aiUYbT": {
-          "type": "slide",
-          "settings": {
+            "image": "shopify://shop_images/80D12434-B417-43F2-A034-119F3139C96D.png",
             "image_url": "",
             "text": "<p>Collection title</p>",
             "url": ""
@@ -436,8 +432,7 @@
         "slide_HkdPLK",
         "slide_K84tFT",
         "slide_ye9DMU",
-        "slide_wckBqn",
-        "slide_aiUYbT"
+        "slide_wckBqn"
       ],
       "name": "SS - Slider #5",
       "settings": {
@@ -726,9 +721,11 @@
       "block_order": [
         "group_4HcMqi"
       ],
+      "disabled": true,
       "name": "t:names.hero_bottom_aligned",
       "settings": {
         "media_type_1": "image",
+        "image_1": "shopify://shop_images/197a4c0d-d1cf-4510-8727-460f34f458d1.png",
         "media_type_2": "image",
         "stack_media_on_mobile": false,
         "custom_mobile_media": false,
